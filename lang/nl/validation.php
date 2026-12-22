@@ -53,5 +53,6 @@ return [
         'time' => 'tijd',
         'title' => 'taak',
         'user_id' => 'persoon',
+        'weight' => 'zwaarte',
     ],
 ];

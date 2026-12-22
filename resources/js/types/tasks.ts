@@ -7,6 +7,8 @@ export type TaskRecurrence = 'daily' | 'weekly' | 'interval';
 
 export type TaskAssignment = 'person' | 'rotation' | 'anyone';
 
+export type TaskWeight = 'light' | 'normal' | 'heavy';
+
 export type Task = {
     id: number;
     title: string;
@@ -16,6 +18,7 @@ export type Task = {
     daysUntilDue: number;
     isDoneForToday: boolean;
     assignment: TaskAssignment;
+    weight: TaskWeight;
     assignee: HouseholdMember | null;
 };
 

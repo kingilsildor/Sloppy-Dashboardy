@@ -88,6 +88,7 @@ class TaskTest extends TestCase
             'unknown recurrence' => [['recurrence' => 'yearly'], 'recurrence'],
             'no interval' => [['recurrence' => 'interval'], 'interval_days'],
             'interval too short' => [['recurrence' => 'interval', 'interval_days' => 1], 'interval_days'],
+            'unknown weight' => [['weight' => 'enormous'], 'weight'],
             'invalid date' => [['due_on' => '23-12-2026'], 'due_on'],
             'nobody assigned' => [['assignment' => 'person'], 'assigned_user_id'],
             'unknown person' => [['assignment' => 'person', 'assigned_user_id' => 999], 'assigned_user_id'],
@@ -298,6 +299,7 @@ class TaskTest extends TestCase
             'title' => 'Afwassen',
             'recurrence' => 'daily',
             'due_on' => '2026-12-23',
+            'weight' => 'normal',
             'assignment' => 'anyone',
             ...$overrides,
         ];

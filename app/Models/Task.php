@@ -4,6 +4,7 @@ namespace App\Models;
 
 use App\Enums\TaskAssignment;
 use App\Enums\TaskRecurrence;
+use App\Enums\TaskWeight;
 use Carbon\CarbonImmutable;
 use Database\Factories\TaskFactory;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
@@ -22,11 +23,12 @@ use Illuminate\Support\Facades\DB;
  * @property int|null $interval_days
  * @property CarbonImmutable $due_on
  * @property TaskAssignment $assignment
+ * @property TaskWeight $weight
  * @property int|null $assigned_user_id
  * @property-read User|null $assignedUser
  * @property-read TaskCompletion|null $latestCompletion
  */
-#[Fillable(['title', 'recurrence', 'interval_days', 'due_on', 'assignment', 'assigned_user_id'])]
+#[Fillable(['title', 'recurrence', 'interval_days', 'due_on', 'assignment', 'assigned_user_id', 'weight'])]
 class Task extends Model
 {
     /** @use HasFactory<TaskFactory> */
@@ -75,6 +77,7 @@ class Task extends Model
                 'user_name' => $performer->name,
                 'due_on' => $task->due_on,
                 'completed_at' => now(),
+                'points' => $task->weight->points(),
             ]);
 
             return $task->update([
@@ -133,6 +136,7 @@ class Task extends Model
             'interval_days' => 'integer',
             'due_on' => 'immutable_date',
             'assignment' => TaskAssignment::class,
+            'weight' => TaskWeight::class,
         ];
     }
 }

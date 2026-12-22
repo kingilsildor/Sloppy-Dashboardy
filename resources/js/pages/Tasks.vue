@@ -104,7 +104,7 @@ const removeTask = (task: Task) =>
             @close="completingTask = null"
         />
 
-        <BaseDialog v-model:open="isAdding" :title="$t('tasks.add')">
+        <BaseDialog v-model:open="isAdding" :title="$t('tasks.add')" wide>
             <TaskForm
                 :members="members"
                 :today="today"
@@ -116,6 +116,7 @@ const removeTask = (task: Task) =>
             v-if="editedTask"
             :open="true"
             :title="$t('tasks.edit')"
+            wide
             @update:open="editedTask = null"
         >
             <TaskForm

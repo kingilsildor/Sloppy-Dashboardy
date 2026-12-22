@@ -16,7 +16,7 @@ class TaskCompletionController extends Controller
         $performer = User::query()->findOrFail($request->integer('user_id'));
 
         Inertia::flash('toast', $task->complete($performer, $request->string('due_on')->toString())
-            ? ['type' => 'success', 'message' => __('Done by :name.', ['name' => $performer->name])]
+            ? ['type' => 'success', 'message' => __('Done by :name, +:points points.', ['name' => $performer->name, 'points' => $task->weight->points()])]
             : ['type' => 'error', 'message' => __('This task was already updated. Check whether it still needs doing.')]);
 
         return back();

@@ -18,6 +18,7 @@ const en: typeof nl = {
         todos: 'To-do',
         timers: 'Timers and alarms',
         plants: 'Plants',
+        points: 'Points',
         settings: 'Settings',
         logout: 'Log out',
         userMenu: 'Account menu for {name}',
@@ -57,6 +58,15 @@ const en: typeof nl = {
         name: 'Which plant?',
         intervalDays: 'Water every how many days?',
         dueOn: 'Next time',
+    },
+    points: {
+        title: 'Points',
+        thisWeek: 'this week',
+        thisMonth: 'This month',
+        total: 'Total',
+        inTotal: '{points} in total',
+        explanation:
+            'You earn points with tasks: 1 for light, 3 for normal and 5 for heavy. Old tasks without a weight count as normal.',
     },
     reminders: {
         dismiss: 'Close',
@@ -126,6 +136,10 @@ const en: typeof nl = {
             intervalDays: 'Every how many days?',
             dueOn: 'Next time',
             dueOnWeekly: 'Next time (then every week on this day)',
+            weight: 'How heavy is it? (points)',
+            light: 'Light (1)',
+            normal: 'Normal (3)',
+            heavy: 'Heavy (5)',
             assignment: 'Who does it?',
             anyone: 'Whoever has time',
             rotation: 'Take turns',
@@ -173,6 +187,12 @@ const en: typeof nl = {
             more: '1 more | {count} more',
             loading: 'Loading plants…',
             failed: 'The plants are unavailable right now. We will try again shortly.',
+        },
+        points: {
+            title: 'Points',
+            all: 'All points',
+            loading: 'Loading points…',
+            failed: 'The points are unavailable right now. We will try again shortly.',
         },
         quote: {
             title: 'Bear quote of the day',

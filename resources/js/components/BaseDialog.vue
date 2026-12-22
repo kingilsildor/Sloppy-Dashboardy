@@ -12,6 +12,7 @@ import {
 defineProps<{
     title: string;
     description?: string;
+    wide?: boolean;
 }>();
 
 const isOpen = defineModel<boolean>('open', { default: false });
@@ -28,6 +29,7 @@ const isOpen = defineModel<boolean>('open', { default: false });
 
             <DialogContent
                 class="dialog"
+                :class="{ 'dialog--wide': wide }"
                 v-bind="description ? {} : { 'aria-describedby': undefined }"
             >
                 <DialogTitle>{{ title }}</DialogTitle>
@@ -57,6 +59,10 @@ const isOpen = defineModel<boolean>('open', { default: false });
     border-radius: var(--radius-md);
     background: var(--color-surface);
     transform: translateX(-50%);
+
+    &--wide {
+        width: min(850px, 100% - 40px);
+    }
 
     &__overlay {
         position: fixed;

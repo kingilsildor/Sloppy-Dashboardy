@@ -63,6 +63,10 @@ Taken zijn gedeeld: iedereen met een account ziet dezelfde lijst. Zo werkt de pl
 - Bij 'om de beurt' is degene aan de beurt die de taak het langst niet heeft gedaan.
 - Alleen de laatste keer van een taak kun je ongedaan maken. De geschiedenis staat in `task_completions` en blijft bewaard als je een taak of account verwijdert.
 
+### Punten
+
+Een taak is licht (1 punt), normaal (3) of zwaar (5). De punten worden vastgelegd in `task_completions` op het moment dat iemand de taak doet, dus een andere zwaarte verandert de geschiedenis niet. Taken van voor de punten tellen als normaal. De week begint op maandag.
+
 ### TODO-lijsten
 
 TODO's zijn eenmalig, taken herhalen. Ieder account heeft een eigen lijst en het huishouden een gedeelde. Afgevinkte items blijven tot het einde van de dag zichtbaar. Op een persoonlijk dashboard kies je bij de widget welke lijst je ziet.

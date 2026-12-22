@@ -1,6 +1,7 @@
 export * from './alarms';
 export * from './auth';
 export * from './plants';
+export * from './points';
 export * from './profiles';
 export * from './reminders';
 export * from './tasks';

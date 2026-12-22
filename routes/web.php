@@ -4,6 +4,7 @@ use App\Http\Controllers\ActiveProfileController;
 use App\Http\Controllers\AlarmController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\PlantController;
+use App\Http\Controllers\PointController;
 use App\Http\Controllers\ReminderController;
 use App\Http\Controllers\TaskCompletionController;
 use App\Http\Controllers\TaskController;
@@ -37,6 +38,8 @@ Route::middleware(['auth', 'verified'])->group(function () {
     Route::get('plants', [PlantController::class, 'index'])->name('plants.index');
     Route::get('plants/list', [PlantController::class, 'list'])->name('plants.list');
     Route::post('plants', [PlantController::class, 'store'])->name('plants.store');
+    Route::get('points', [PointController::class, 'index'])->name('points.index');
+    Route::get('points/list', [PointController::class, 'list'])->name('points.list');
     Route::get('reminders', [ReminderController::class, 'index'])->name('reminders.index');
 
     Route::missing(TaskController::missing(...))->group(function () {

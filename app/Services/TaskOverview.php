@@ -82,6 +82,7 @@ class TaskOverview
                 'daysUntilDue' => $task->daysUntilDue(),
                 'isDoneForToday' => $task->isDoneForToday(),
                 'assignment' => $task->assignment,
+                'weight' => $task->weight,
                 'assignee' => $assignee ? $this->summarizeMember($assignee) : null,
             ];
         })->all());

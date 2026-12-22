@@ -3,7 +3,7 @@
     "Password updated.": "Wachtwoord gewijzigd.",
     "Task saved.": "Taak opgeslagen.",
     "Task deleted.": "Taak verwijderd.",
-    "Done by :name.": "Gedaan door :name.",
+    "Done by :name, +:points points.": "Gedaan door :name, +:points punten.",
     "This task was already updated. Check whether it still needs doing.": "Deze taak was al bijgewerkt. Kijk even of hij nog open staat.",
     "The task is open again.": "De taak staat weer open.",
     "Only the last time a task was done can be undone.": "Alleen de laatste keer van een taak kun je ongedaan maken.",

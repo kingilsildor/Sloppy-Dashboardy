@@ -16,6 +16,7 @@ export default {
         todos: 'TODO',
         timers: 'Timers en alarmen',
         plants: 'Planten',
+        points: 'Punten',
         settings: 'Instellingen',
         logout: 'Uitloggen',
         userMenu: 'Accountmenu van {name}',
@@ -55,6 +56,15 @@ export default {
         name: 'Welke plant?',
         intervalDays: 'Om de hoeveel dagen water?',
         dueOn: 'Volgende keer',
+    },
+    points: {
+        title: 'Punten',
+        thisWeek: 'deze week',
+        thisMonth: 'Deze maand',
+        total: 'Totaal',
+        inTotal: '{points} in totaal',
+        explanation:
+            'Je verdient punten met taken: 1 voor licht, 3 voor normaal en 5 voor zwaar. Oude taken zonder zwaarte tellen als normaal.',
     },
     reminders: {
         dismiss: 'Sluiten',
@@ -124,6 +134,10 @@ export default {
             intervalDays: 'Om de hoeveel dagen?',
             dueOn: 'Volgende keer',
             dueOnWeekly: 'Volgende keer (daarna elke week op deze dag)',
+            weight: 'Hoe zwaar is het? (punten)',
+            light: 'Licht (1)',
+            normal: 'Normaal (3)',
+            heavy: 'Zwaar (5)',
             assignment: 'Wie doet het?',
             anyone: 'Wie tijd heeft',
             rotation: 'Om de beurt',
@@ -171,6 +185,12 @@ export default {
             more: 'Nog 1 | Nog {count}',
             loading: 'Planten ophalen…',
             failed: 'De planten zijn nu niet op te halen. We proberen het zo opnieuw.',
+        },
+        points: {
+            title: 'Punten',
+            all: 'Alle punten',
+            loading: 'Punten ophalen…',
+            failed: 'De punten zijn nu niet op te halen. We proberen het zo opnieuw.',
         },
         quote: {
             title: 'Berenquote van de dag',

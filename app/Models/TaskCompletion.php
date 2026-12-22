@@ -16,10 +16,11 @@ use Illuminate\Support\Facades\DB;
  * @property string $user_name
  * @property CarbonImmutable $due_on
  * @property CarbonImmutable $completed_at
+ * @property int|null $points
  * @property-read Task|null $task
  * @property-read User|null $user
  */
-#[Fillable(['task_title', 'user_id', 'user_name', 'due_on', 'completed_at'])]
+#[Fillable(['task_title', 'user_id', 'user_name', 'due_on', 'completed_at', 'points'])]
 class TaskCompletion extends Model
 {
     public $timestamps = false;

@@ -24,6 +24,7 @@ Alles wat er uiteindelijk in moet komen, verdeeld in losse features. Stand op 22
 - K3: meerdere timers tegelijk, met geluid, een pagina en een widget.
 - K4: alarmen op een vast tijdstip, eenmalig of op gekozen dagen.
 - T4: planten met een eigen schema en één melding per dag.
+- P1: punten per persoon, naar de zwaarte van taken en inclusief de geschiedenis.
 
 ## F: Fundament
 
@@ -48,12 +49,11 @@ Alles wat er uiteindelijk in moet komen, verdeeld in losse features. Stand op 22
 
 ## P: Punten en voortgang
 
-| Nr  | Feature                             | Af als                                                                                                         | Eerst af |
-| --- | ----------------------------------- | -------------------------------------------------------------------------------------------------------------- | -------- |
-| P1  | Persoonlijke punten                 | Een taak heeft een zwaarte en levert punten op, berekend uit `task_completions` zodat eerdere taken meetellen. | -        |
-| P2  | Achievements en goals (bereikt) `*` | Je stelt doelen in en ziet wat er behaald is.                                                                  | P1       |
-| P3  | Skill progress `*`                  | Je houdt de voortgang per skill bij.                                                                           | vraag 1  |
-| P4  | Days since last accident `*`        | Een teller met een resetknop en het record.                                                                    | -        |
+| Nr  | Feature                             | Af als                                        | Eerst af |
+| --- | ----------------------------------- | --------------------------------------------- | -------- |
+| P2  | Achievements en goals (bereikt) `*` | Je stelt doelen in en ziet wat er behaald is. | -        |
+| P3  | Skill progress `*`                  | Je houdt de voortgang per skill bij.          | vraag 1  |
+| P4  | Days since last accident `*`        | Een teller met een resetknop en het record.   | -        |
 
 ## V: Vermaak en nieuws
 

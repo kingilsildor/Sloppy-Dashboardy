@@ -11,6 +11,7 @@ import type {
     Task,
     TaskAssignment,
     TaskRecurrence,
+    TaskWeight,
 } from '@/types';
 
 const props = defineProps<{
@@ -28,6 +29,7 @@ const { t } = useI18n();
 const page = usePage();
 
 const recurrence = ref<TaskRecurrence>(props.task?.recurrence ?? 'daily');
+const weight = ref<TaskWeight>(props.task?.weight ?? 'normal');
 const assignment = ref<TaskAssignment>(props.task?.assignment ?? 'anyone');
 const assignedUserId = ref(
     String(props.task?.assignee?.id ?? page.props.auth.user.id),
@@ -40,6 +42,12 @@ const recurrenceOptions = computed<{ value: TaskRecurrence; label: string }[]>(
         { value: 'interval', label: t('tasks.form.interval') },
     ],
 );
+
+const weightOptions = computed<{ value: TaskWeight; label: string }[]>(() => [
+    { value: 'light', label: t('tasks.form.light') },
+    { value: 'normal', label: t('tasks.form.normal') },
+    { value: 'heavy', label: t('tasks.form.heavy') },
+]);
 
 const assignmentOptions = computed<{ value: TaskAssignment; label: string }[]>(
     () => [
@@ -59,7 +67,7 @@ const memberOptions = computed(() =>
         v-bind="task ? update.form(task.id) : store.form()"
         v-slot="{ errors, processing }"
         :options="{ preserveScroll: true, preserveState: true }"
-        class="dialog__form"
+        class="dialog__form task-form"
         @success="emit('saved')"
     >
         <TextField
@@ -108,6 +116,13 @@ const memberOptions = computed(() =>
         />
 
         <ChoiceGroup
+            v-model="weight"
+            name="weight"
+            :legend="$t('tasks.form.weight')"
+            :options="weightOptions"
+        />
+
+        <ChoiceGroup
             v-model="assignment"
             name="assignment"
             :legend="$t('tasks.form.assignment')"
@@ -137,3 +152,24 @@ const memberOptions = computed(() =>
         </div>
     </Form>
 </template>
+
+<style lang="scss">
+@use 'mixins';
+
+.task-form {
+    @include mixins.from-tablet {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        align-items: start;
+        gap: 20px 32px;
+    }
+
+    .dialog__actions {
+        position: sticky;
+        bottom: -24px;
+        grid-column: 1 / -1;
+        margin: 0 -24px -24px;
+        padding: 12px 24px 24px;
+        background: var(--color-surface);
+    }
+}
+</style>
