@@ -7,10 +7,11 @@ enum ReminderType: string
     case Timer = 'timer';
     case Alarm = 'alarm';
     case Plants = 'plants';
+    case Waste = 'waste';
 
     public function rings(): bool
     {
-        return $this !== self::Plants;
+        return $this->snoozeMinutes() !== null;
     }
 
     public function snoozeMinutes(): ?int
@@ -18,7 +19,7 @@ enum ReminderType: string
         return match ($this) {
             self::Timer => 1,
             self::Alarm => 5,
-            self::Plants => null,
+            self::Plants, self::Waste => null,
         };
     }
 }

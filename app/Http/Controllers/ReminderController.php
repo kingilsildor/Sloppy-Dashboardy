@@ -5,15 +5,17 @@ namespace App\Http\Controllers;
 use App\Models\Alarm;
 use App\Models\Plant;
 use App\Models\Reminder;
+use App\Services\WasteCalendar;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\RedirectResponse;
 
 class ReminderController extends Controller
 {
-    public function index(): JsonResponse
+    public function index(WasteCalendar $wasteCalendar): JsonResponse
     {
         Alarm::ringDue();
         Plant::remindDue();
+        $wasteCalendar->remindDue();
 
         return response()->json(Reminder::upcoming());
     }

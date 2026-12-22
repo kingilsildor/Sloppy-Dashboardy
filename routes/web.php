@@ -16,6 +16,7 @@ use App\Http\Controllers\TaskCompletionController;
 use App\Http\Controllers\TaskController;
 use App\Http\Controllers\TimerController;
 use App\Http\Controllers\TodoController;
+use App\Http\Controllers\WasteController;
 use App\Http\Controllers\WeatherController;
 use App\Http\Controllers\WidgetController;
 use Illuminate\Support\Facades\Route;
@@ -45,6 +46,10 @@ Route::middleware(['auth', 'verified'])->group(function () {
     Route::get('plants', [PlantController::class, 'index'])->name('plants.index');
     Route::get('plants/list', [PlantController::class, 'list'])->name('plants.list');
     Route::post('plants', [PlantController::class, 'store'])->name('plants.store');
+    Route::get('waste', [WasteController::class, 'index'])->name('waste.index');
+    Route::get('waste/collections', [WasteController::class, 'collections'])->name('waste.collections');
+    Route::put('waste/address', [WasteController::class, 'update'])->middleware('throttle:20,1')->name('waste.update');
+    Route::delete('waste/address', [WasteController::class, 'destroy'])->name('waste.destroy');
     Route::get('points', [PointController::class, 'index'])->name('points.index');
     Route::get('points/list', [PointController::class, 'list'])->name('points.list');
     Route::get('widgets/{widget}/tasks', [TaskController::class, 'widget'])->whereNumber('widget')->name('widgets.tasks');

@@ -21,6 +21,7 @@ enum WidgetType: string
     case Facts = 'facts';
     case News = 'news';
     case Agenda = 'agenda';
+    case Waste = 'waste';
 
     /**
      * @return array{w: int, h: int, minW: int, minH: int}
@@ -43,6 +44,7 @@ enum WidgetType: string
             self::Facts => ['w' => 4, 'h' => 3, 'minW' => 4, 'minH' => 2],
             self::News => ['w' => 5, 'h' => 3, 'minW' => 4, 'minH' => 2],
             self::Agenda => ['w' => 4, 'h' => 3, 'minW' => 3, 'minH' => 2],
+            self::Waste => ['w' => 4, 'h' => 3, 'minW' => 3, 'minH' => 2],
         };
     }
 
@@ -55,7 +57,7 @@ enum WidgetType: string
             self::Clock => ['showSeconds' => false],
             self::Weather => ['location' => null],
             self::News => ['sources' => [NewsSource::Nos->value]],
-            self::Quote, self::Timers, self::Plants, self::Points, self::Rooms, self::Recipe, self::Facts => [],
+            self::Quote, self::Timers, self::Plants, self::Points, self::Rooms, self::Recipe, self::Facts, self::Waste => [],
             self::Tasks, self::Todos, self::Goals, self::Accidents, self::Agenda => ['shared' => false],
         };
     }
@@ -82,7 +84,7 @@ enum WidgetType: string
                 'settings.sources' => ['required', 'array', 'min:1'],
                 'settings.sources.*' => ['required', 'distinct', 'in:'.implode(',', array_column(NewsSource::cases(), 'value'))],
             ],
-            self::Quote, self::Timers, self::Plants, self::Points, self::Rooms, self::Recipe, self::Facts => [
+            self::Quote, self::Timers, self::Plants, self::Points, self::Rooms, self::Recipe, self::Facts, self::Waste => [
                 'settings' => ['present', 'array', 'size:0'],
             ],
             self::Tasks, self::Todos, self::Goals, self::Accidents, self::Agenda => [

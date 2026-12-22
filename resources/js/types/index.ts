@@ -13,4 +13,5 @@ export * from './rooms';
 export * from './tasks';
 export * from './todos';
 export * from './ui';
+export * from './waste';
 export * from './widgets';

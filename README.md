@@ -97,6 +97,8 @@ Meldingen staan in de tabel `reminders` en verschijnen op elk scherm, ook over d
 
 Planten die water nodig hebben, geven één melding per dag vanaf 9:00, zonder geluid.
 
+Moet er een container naar buiten, dan komt er de avond ervoor vanaf 19:00 één melding, zonder geluid. Die verdwijnt na de ophaaldag vanzelf.
+
 Geluid duurt maximaal 5 minuten. Een browser speelt pas geluid af nadat de pagina één keer is aangeraakt: tik dus na het openen of herladen even op het scherm.
 
 ### Agenda
@@ -104,6 +106,12 @@ Geluid duurt maximaal 5 minuten. Een browser speelt pas geluid af nadat de pagin
 De agenda leest Google Agenda via het geheime iCal-adres, dus zonder Google-inlog en alleen-lezen. Koppel per agenda via Agenda in het menu, het makkelijkst vanaf een computer. Het adres staat in Google Agenda bij Instellingen, onder Agenda integreren. Wie dit adres heeft, kan de hele agenda lezen: het wordt daarom versleuteld opgeslagen en nooit meer getoond. Is het uitgelekt, stel het dan opnieuw in bij Google.
 
 Een widget op een persoonlijk dashboard toont de eigen agenda's en die van het huishouden, of alle agenda's. Afspraken worden tien minuten bewaard; is Google niet bereikbaar, dan blijven ze nog een dag staan.
+
+### Afval
+
+De ophaaldagen komen van de openbare adrespagina op mijnafvalwijzer.nl, waar de gemeente Rotterdam zelf naar verwijst. Vul het adres in via Afval in het menu. Alleen adressen met een eigen container hebben ophaaldagen.
+
+Rotterdam biedt daar geen kalenderlink aan, dus `app/Services/MijnAfvalwijzer.php` leest de pagina zelf uit, één keer per dag. Verandert de opmaak van die site, dan moet deze klasse mee. Tot die tijd blijven de laatst bekende dagen 60 dagen staan.
 
 ### Nieuws
 

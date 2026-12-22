@@ -2,8 +2,10 @@ import { useI18n } from 'vue-i18n';
 import { useDateLocale } from '@/composables/useDateLocale';
 import type { AgendaDay, AgendaEvent } from '@/types';
 
+type Day = Pick<AgendaDay, 'date' | 'daysFromToday'>;
+
 export type UseAgendaLabelsReturn = {
-    getDayLabel: (day: AgendaDay) => string;
+    getDayLabel: (day: Day) => string;
     getTimeLabel: (event: AgendaEvent) => string;
 };
 
@@ -11,7 +13,7 @@ export function useAgendaLabels(): UseAgendaLabelsReturn {
     const { t } = useI18n();
     const dateLocale = useDateLocale();
 
-    const getDayLabel = ({ date, daysFromToday }: AgendaDay) => {
+    const getDayLabel = ({ date, daysFromToday }: Day) => {
         if (daysFromToday < 2) {
             return t(daysFromToday === 0 ? 'agenda.today' : 'agenda.tomorrow');
         }

@@ -11,6 +11,7 @@ export default {
         hidePassword: 'Verberg wachtwoord',
     },
     nav: {
+        waste: 'Afval',
         calendars: 'Agenda',
         dashboard: 'Dashboard',
         tasks: 'Taken',
@@ -106,6 +107,7 @@ export default {
             timer: 'Timer afgelopen',
             alarm: 'Alarm',
             plants: 'Planten water geven',
+            waste: 'Container buiten zetten',
         },
     },
     screensaver: {
@@ -250,6 +252,21 @@ export default {
         loading: 'Agenda ophalen…',
         failed: 'De agenda is nu niet op te halen. We proberen het zo opnieuw.',
     },
+    waste: {
+        title: 'Afval',
+        intro: 'Zet de container op de ophaaldag tussen 6:00 en 8:00 buiten. De avond ervoor krijg je een melding.',
+        noAddress: 'Vul eerst jullie adres in.',
+        address: 'Adres voor de afvalkalender',
+        setAddress: 'Adres invullen',
+        editAddress: 'Adres wijzigen',
+        postcode: 'Postcode',
+        houseNumber: 'Huisnummer',
+        addition: 'Toevoeging (mag leeg)',
+        addressHelp:
+            'Het adres wordt alleen gebruikt om de ophaaldagen op te halen bij mijnafvalwijzer.nl. Adressen met wijkcontainers hebben geen ophaaldagen.',
+        loading: 'Ophaaldagen ophalen…',
+        failed: 'De afvalkalender is nu niet op te halen. We proberen het later opnieuw.',
+    },
     todos: {
         title: 'TODO',
         new: 'Nieuw op de lijst',
@@ -348,6 +365,10 @@ export default {
             title: 'Agenda',
             all: 'Hele agenda',
             more: 'Vandaag nog 1 | Vandaag nog {count}',
+        },
+        waste: {
+            title: 'Afval',
+            all: 'Alle ophaaldagen',
         },
         quote: {
             title: 'Berenquote van de dag',

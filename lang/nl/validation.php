@@ -1,6 +1,7 @@
 <?php
 
 return [
+    'alpha_dash' => 'Het veld :attribute mag alleen letters, cijfers en streepjes bevatten.',
     'between' => [
         'numeric' => 'Het veld :attribute moet tussen :min en :max liggen.',
     ],
@@ -35,21 +36,25 @@ return [
         'symbols' => 'Het veld :attribute moet minstens één leesteken bevatten.',
         'uncompromised' => 'Dit :attribute komt voor in een datalek. Kies een ander :attribute.',
     ],
+    'regex' => 'Het veld :attribute is niet goed ingevuld.',
     'required' => 'Het veld :attribute is verplicht.',
     'string' => 'Het veld :attribute moet tekst zijn.',
     'unique' => 'Dit :attribute is al in gebruik.',
 
     'attributes' => [
+        'addition' => 'toevoeging',
         'assigned_user_id' => 'persoon',
         'assignment' => 'toewijzing',
         'current_password' => 'huidig wachtwoord',
         'due_on' => 'volgende keer',
         'email' => 'e-mailadres',
+        'house_number' => 'huisnummer',
         'ingredients' => 'ingrediënten',
         'interval_days' => 'aantal dagen',
         'minutes' => 'minuten',
         'name' => 'naam',
         'password' => 'wachtwoord',
+        'postcode' => 'postcode',
         'recurrence' => 'herhaling',
         'room_id' => 'kamer',
         'servings' => 'aantal personen',

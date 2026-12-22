@@ -20,6 +20,7 @@ import { index as rooms } from '@/routes/rooms';
 import { index as tasks } from '@/routes/tasks';
 import { index as timers } from '@/routes/timers';
 import { index as todos } from '@/routes/todos';
+import { index as waste } from '@/routes/waste';
 
 const page = usePage();
 const user = computed(() => page.props.auth.user);
@@ -86,6 +87,12 @@ const submitLogout = () => {
                 <DropdownMenuItem as-child>
                     <Link :href="plants()" class="menu__item">
                         {{ $t('nav.plants') }}
+                    </Link>
+                </DropdownMenuItem>
+
+                <DropdownMenuItem as-child>
+                    <Link :href="waste()" class="menu__item">
+                        {{ $t('nav.waste') }}
                     </Link>
                 </DropdownMenuItem>
 

@@ -13,6 +13,7 @@ const en: typeof nl = {
         hidePassword: 'Hide password',
     },
     nav: {
+        waste: 'Waste',
         calendars: 'Calendar',
         dashboard: 'Dashboard',
         tasks: 'Tasks',
@@ -108,6 +109,7 @@ const en: typeof nl = {
             timer: 'Timer finished',
             alarm: 'Alarm',
             plants: 'Water the plants',
+            waste: 'Put the container outside',
         },
     },
     screensaver: {
@@ -251,6 +253,21 @@ const en: typeof nl = {
         loading: 'Loading calendar…',
         failed: 'The calendar is unavailable right now. We will try again shortly.',
     },
+    waste: {
+        title: 'Waste',
+        intro: 'Put the container outside between 6:00 and 8:00 on the collection day. You get a reminder the evening before.',
+        noAddress: 'Enter your address first.',
+        address: 'Address for the waste calendar',
+        setAddress: 'Enter address',
+        editAddress: 'Change address',
+        postcode: 'Postcode',
+        houseNumber: 'House number',
+        addition: 'Addition (optional)',
+        addressHelp:
+            'The address is only used to fetch the collection days from mijnafvalwijzer.nl. Addresses with communal containers have no collection days.',
+        loading: 'Loading collection days…',
+        failed: 'The waste calendar is unavailable right now. We will try again later.',
+    },
     todos: {
         title: 'To-do',
         new: 'New on the list',
@@ -348,6 +365,10 @@ const en: typeof nl = {
             title: 'Calendar',
             all: 'Full calendar',
             more: '1 more today | {count} more today',
+        },
+        waste: {
+            title: 'Waste',
+            all: 'All collection days',
         },
         quote: {
             title: 'Bear quote of the day',
