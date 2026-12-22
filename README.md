@@ -113,6 +113,10 @@ De ophaaldagen komen van de openbare adrespagina op mijnafvalwijzer.nl, waar de 
 
 Rotterdam biedt daar geen kalenderlink aan, dus `app/Services/MijnAfvalwijzer.php` leest de pagina zelf uit, één keer per dag. Verandert de opmaak van die site, dan moet deze klasse mee. Tot die tijd blijven de laatst bekende dagen 60 dagen staan.
 
+### Muziek challenge
+
+De widget toont https://voeryou.nl/muziek in een iframe en laadt die na middernacht opnieuw. Vegen tussen schermen werkt niet op de iframe zelf; gebruik daar de stippen onderin.
+
 ### Nieuws
 
 De koppen komen uit de RSS-feeds van NOS, NU.nl, Tweakers en BBC News en worden tien minuten bewaard. Per widget kies je de bronnen. Een bron voeg je toe in `app/Enums/NewsSource.php`, `resources/js/types/news.ts` en `resources/js/widgets/newsSources.ts`.

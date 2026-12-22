@@ -370,6 +370,9 @@ const en: typeof nl = {
             title: 'Waste',
             all: 'All collection days',
         },
+        music: {
+            title: 'Music challenge',
+        },
         quote: {
             title: 'Bear quote of the day',
             source: 'Bear',

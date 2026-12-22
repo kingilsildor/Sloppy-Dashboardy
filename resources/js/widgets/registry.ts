@@ -6,6 +6,7 @@ import ClockSettingsForm from '@/widgets/ClockSettingsForm.vue';
 import ClockWidget from '@/widgets/ClockWidget.vue';
 import FactsWidget from '@/widgets/FactsWidget.vue';
 import GoalsWidget from '@/widgets/GoalsWidget.vue';
+import MusicWidget from '@/widgets/MusicWidget.vue';
 import NewsSettingsForm from '@/widgets/NewsSettingsForm.vue';
 import NewsWidget from '@/widgets/NewsWidget.vue';
 import PlantsWidget from '@/widgets/PlantsWidget.vue';
@@ -54,6 +55,10 @@ export const widgetRegistry: Record<WidgetType, WidgetDefinition> = {
     waste: {
         title: 'widgets.waste.title',
         component: WasteWidget,
+    },
+    music: {
+        title: 'widgets.music.title',
+        component: MusicWidget,
     },
     rooms: {
         title: 'widgets.rooms.title',

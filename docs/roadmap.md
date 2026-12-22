@@ -35,6 +35,7 @@ Alles wat er uiteindelijk in moet komen, verdeeld in losse features. Stand op 22
 - V3: koppen uit NOS, NU.nl, Tweakers en BBC News, per widget te kiezen.
 - T6: Google Agenda's per persoon of voor het huishouden, via het geheime iCal-adres.
 - T7: de ophaaldagen van jullie containers, met een melding de avond ervoor.
+- V5: een widget met Muziek maand van voeryou.nl in een iframe.
 
 ## P: Punten en voortgang
 
@@ -44,10 +45,9 @@ Alles wat er uiteindelijk in moet komen, verdeeld in losse features. Stand op 22
 
 ## V: Vermaak en nieuws
 
-| Nr  | Feature                                  | Af als                                                                                                                                                                                                            | Eerst af |
-| --- | ---------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------- |
-| V4  | Nieuwe films, series en anime (Plex) `*` | Je ziet wat er nieuw is op Plex, voor jezelf of voor iedereen.                                                                                                                                                    | -        |
-| V5  | Muziek challenge                         | Een widget toont [Muziek maand](https://voeryou.nl/muziek) in een iframe: elke dag een genre met de volgende letter van het alfabet. De pagina ververst na middernacht en het genre blijft de hele dag hetzelfde. | vraag 3  |
+| Nr  | Feature                                  | Af als                                                         | Eerst af |
+| --- | ---------------------------------------- | -------------------------------------------------------------- | -------- |
+| V4  | Nieuwe films, series en anime (Plex) `*` | Je ziet wat er nieuw is op Plex, voor jezelf of voor iedereen. | -        |
 
 ## O: Onderweg
 
@@ -92,4 +92,3 @@ Deze groep wacht op Home Assistant, en dat duurt nog lang. Tot die tijd pakken w
 ## Open vragen
 
 1. Welke skills volgen we bij skill progress, en hoe houd je de voortgang bij?
-2. Kunnen we voeryou.nl aanpassen voor V5? Het genre is willekeurig en wordt onthouden in een cookie met `SameSite=Lax`, die een iframe op een ander domein niet meestuurt. Bij elke keer laden komt er dan een ander genre. De Spotify-link opent bovendien binnen de iframe en heeft `target="_blank"` nodig.

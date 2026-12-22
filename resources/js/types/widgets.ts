@@ -39,6 +39,7 @@ export type WidgetSettings = {
     news: NewsSettings;
     agenda: ScopeSettings;
     waste: never[];
+    music: never[];
 };
 
 export type WidgetType = keyof WidgetSettings;

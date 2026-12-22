@@ -151,7 +151,7 @@ class WidgetTest extends TestCase
      */
     public static function typesWithoutSettings(): array
     {
-        return ['quote' => ['quote'], 'timers' => ['timers'], 'plants' => ['plants'], 'points' => ['points'], 'rooms' => ['rooms'], 'recipe' => ['recipe'], 'facts' => ['facts'], 'waste' => ['waste']];
+        return ['quote' => ['quote'], 'timers' => ['timers'], 'plants' => ['plants'], 'points' => ['points'], 'rooms' => ['rooms'], 'recipe' => ['recipe'], 'facts' => ['facts'], 'waste' => ['waste'], 'music' => ['music']];
     }
 
     public function test_layout_is_saved(): void

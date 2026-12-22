@@ -370,6 +370,9 @@ export default {
             title: 'Afval',
             all: 'Alle ophaaldagen',
         },
+        music: {
+            title: 'Muziek challenge',
+        },
         quote: {
             title: 'Berenquote van de dag',
             source: 'Beer',
