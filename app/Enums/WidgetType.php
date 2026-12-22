@@ -25,6 +25,7 @@ enum WidgetType: string
     case Music = 'music';
     case Skills = 'skills';
     case Transit = 'transit';
+    case Plex = 'plex';
 
     /**
      * @return array{w: int, h: int, minW: int, minH: int}
@@ -50,6 +51,7 @@ enum WidgetType: string
             self::Waste => ['w' => 4, 'h' => 3, 'minW' => 3, 'minH' => 2],
             self::Music => ['w' => 6, 'h' => 4, 'minW' => 4, 'minH' => 3],
             self::Skills => ['w' => 4, 'h' => 3, 'minW' => 3, 'minH' => 2],
+            self::Plex => ['w' => 4, 'h' => 3, 'minW' => 3, 'minH' => 2],
             self::Transit => ['w' => 5, 'h' => 3, 'minW' => 4, 'minH' => 3],
         };
     }
@@ -63,6 +65,7 @@ enum WidgetType: string
             self::Clock => ['showSeconds' => false],
             self::Weather => ['location' => null],
             self::Transit => ['place' => config('app.home_place'), 'destination' => null],
+            self::Plex => ['kinds' => array_column(MediaKind::cases(), 'value')],
             self::News => ['sources' => [NewsSource::Nos->value]],
             self::Quote, self::Timers, self::Plants, self::Points, self::Rooms, self::Recipe, self::Facts, self::Waste, self::Music => [],
             self::Tasks, self::Todos, self::Goals, self::Accidents, self::Agenda, self::Skills => ['shared' => false],
@@ -96,6 +99,11 @@ enum WidgetType: string
                 'settings.destination.name' => ['required_with:settings.destination', 'string', 'max:255'],
                 'settings.destination.latitude' => ['required_with:settings.destination', 'numeric', 'between:-90,90'],
                 'settings.destination.longitude' => ['required_with:settings.destination', 'numeric', 'between:-180,180'],
+            ],
+            self::Plex => [
+                'settings' => ['required', 'array:kinds'],
+                'settings.kinds' => ['required', 'array', 'min:1'],
+                'settings.kinds.*' => ['required', 'distinct', 'in:'.implode(',', array_column(MediaKind::cases(), 'value'))],
             ],
             self::News => [
                 'settings' => ['required', 'array:sources'],

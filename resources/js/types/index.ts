@@ -5,6 +5,7 @@ export * from './auth';
 export * from './goals';
 export * from './news';
 export * from './plants';
+export * from './plex';
 export * from './points';
 export * from './profiles';
 export * from './recipes';

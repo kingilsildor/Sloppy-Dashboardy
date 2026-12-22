@@ -10,6 +10,8 @@ import MusicWidget from '@/widgets/MusicWidget.vue';
 import NewsSettingsForm from '@/widgets/NewsSettingsForm.vue';
 import NewsWidget from '@/widgets/NewsWidget.vue';
 import PlantsWidget from '@/widgets/PlantsWidget.vue';
+import PlexSettingsForm from '@/widgets/PlexSettingsForm.vue';
+import PlexWidget from '@/widgets/PlexWidget.vue';
 import PointsWidget from '@/widgets/PointsWidget.vue';
 import QuoteWidget from '@/widgets/QuoteWidget.vue';
 import RecipeWidget from '@/widgets/RecipeWidget.vue';
@@ -54,6 +56,11 @@ export const widgetRegistry: Record<WidgetType, WidgetDefinition> = {
         component: AgendaWidget,
         settingsForm: ScopeSettingsForm,
         onlyChoosesProfile: true,
+    },
+    plex: {
+        title: 'widgets.plex.title',
+        component: PlexWidget,
+        settingsForm: PlexSettingsForm,
     },
     transit: {
         title: 'widgets.transit.title',

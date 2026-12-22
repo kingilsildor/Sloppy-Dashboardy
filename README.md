@@ -133,6 +133,10 @@ De widget toont wat er binnen 800 meter vertrekt en, als je een bestemming invul
 
 De gegevens komen van [Transitous](https://transitous.org/sources/), gratis voor opensource zonder winstoogmerk. Vertrektijden worden één minuut bewaard en routes vijf minuten. Transitous vraagt om een contactadres bij elk verzoek: zet een e-mailadres of website in `TRANSITOUS_CONTACT`.
 
+### Plex
+
+De widget toont wat er nieuw is op Plex. Per widget kies je films, series en anime. Het zijn nu nog voorbeeldgegevens, herkenbaar aan het label 'Voorbeeld'. Voor een echte koppeling vervang je alleen de inhoud van `app/Services/PlexLibrary.php` en geef je `isExample` als `false` terug.
+
 ### Een widget toevoegen
 
 1. Voeg het type toe aan `app/Enums/WidgetType.php`: afmetingen, standaardinstellingen en validatie.

@@ -3,6 +3,7 @@ export default {
         cancel: 'Annuleren',
         delete: 'Verwijderen',
         save: 'Opslaan',
+        example: 'Voorbeeld',
         email: 'E-mailadres',
         name: 'Naam',
         password: 'Wachtwoord',
@@ -405,6 +406,25 @@ export default {
         waste: {
             title: 'Afval',
             all: 'Alle ophaaldagen',
+        },
+        plex: {
+            title: 'Plex',
+            heading: 'Nieuw op Plex',
+            whichKinds: 'Wat wil je zien?',
+            noKinds: 'Kies minstens één soort.',
+            episode: 'S{season} A{episode}',
+            kind: {
+                movie: 'Film',
+                series: 'Serie',
+                anime: 'Anime',
+            },
+            kinds: {
+                movie: 'Films',
+                series: 'Series',
+                anime: 'Anime',
+            },
+            loading: 'Plex ophalen…',
+            failed: 'Plex is nu niet bereikbaar. We proberen het zo opnieuw.',
         },
         transit: {
             title: 'OV',

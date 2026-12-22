@@ -5,6 +5,7 @@ const en: typeof nl = {
         cancel: 'Cancel',
         delete: 'Delete',
         save: 'Save',
+        example: 'Example',
         email: 'Email address',
         name: 'Name',
         password: 'Password',
@@ -405,6 +406,25 @@ const en: typeof nl = {
         waste: {
             title: 'Waste',
             all: 'All collection days',
+        },
+        plex: {
+            title: 'Plex',
+            heading: 'New on Plex',
+            whichKinds: 'What do you want to see?',
+            noKinds: 'Choose at least one kind.',
+            episode: 'S{season} E{episode}',
+            kind: {
+                movie: 'Movie',
+                series: 'Series',
+                anime: 'Anime',
+            },
+            kinds: {
+                movie: 'Movies',
+                series: 'Series',
+                anime: 'Anime',
+            },
+            loading: 'Loading Plex…',
+            failed: 'Plex is unavailable right now. We will try again shortly.',
         },
         transit: {
             title: 'Public transport',

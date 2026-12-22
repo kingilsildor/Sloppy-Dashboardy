@@ -1,4 +1,5 @@
 import type { NewsSource } from '@/types/news';
+import type { MediaKind } from '@/types/plex';
 import type { TransitPlace } from '@/types/transit';
 
 export type ClockSettings = {
@@ -22,6 +23,10 @@ export type NewsSettings = {
 export type TransitSettings = {
     place: TransitPlace | null;
     destination: TransitPlace | null;
+};
+
+export type PlexSettings = {
+    kinds: MediaKind[];
 };
 
 export type ScopeSettings = {
@@ -48,6 +53,7 @@ export type WidgetSettings = {
     music: never[];
     skills: ScopeSettings;
     transit: TransitSettings;
+    plex: PlexSettings;
 };
 
 export type WidgetType = keyof WidgetSettings;

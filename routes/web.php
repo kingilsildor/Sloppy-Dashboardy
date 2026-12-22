@@ -8,6 +8,7 @@ use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\GoalController;
 use App\Http\Controllers\NewsController;
 use App\Http\Controllers\PlantController;
+use App\Http\Controllers\PlexController;
 use App\Http\Controllers\PointController;
 use App\Http\Controllers\RecipeController;
 use App\Http\Controllers\ReminderController;
@@ -66,6 +67,7 @@ Route::middleware(['auth', 'verified'])->group(function () {
     Route::get('calendars/events', [CalendarController::class, 'events'])->name('calendars.events');
     Route::post('calendars', [CalendarController::class, 'store'])->middleware('throttle:20,1')->name('calendars.store');
     Route::get('widgets/{widget}/news', NewsController::class)->whereNumber('widget')->name('widgets.news');
+    Route::get('widgets/{widget}/plex', PlexController::class)->whereNumber('widget')->name('widgets.plex');
     Route::get('widgets/{widget}/goals', [GoalController::class, 'widget'])->whereNumber('widget')->name('widgets.goals');
     Route::get('goals', [GoalController::class, 'index'])->name('goals.index');
     Route::post('goals', [GoalController::class, 'store'])->name('goals.store');

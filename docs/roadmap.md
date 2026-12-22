@@ -37,13 +37,8 @@ Alles wat er uiteindelijk in moet komen, verdeeld in losse features. Stand op 22
 - T7: de ophaaldagen van jullie containers, met een melding de avond ervoor.
 - P3: skills per persoon en voor het huishouden, met levels op basis van geoefende minuten.
 - O1: OV-vertrektijden rond een plek en een eigen route, per widget in te stellen.
+- V4: nieuwe films, series en anime, per widget te kiezen. Nog met voorbeeldgegevens, want de koppeling met Plex volgt later.
 - V5: een widget met Muziek maand van voeryou.nl in een iframe.
-
-## V: Vermaak en nieuws
-
-| Nr  | Feature                                  | Af als                                                         | Eerst af |
-| --- | ---------------------------------------- | -------------------------------------------------------------- | -------- |
-| V4  | Nieuwe films, series en anime (Plex) `*` | Je ziet wat er nieuw is op Plex, voor jezelf of voor iedereen. | -        |
 
 ## O: Onderweg
 
