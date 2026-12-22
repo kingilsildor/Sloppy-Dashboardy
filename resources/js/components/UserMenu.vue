@@ -14,6 +14,7 @@ import { index as goals } from '@/routes/goals';
 import { index as plants } from '@/routes/plants';
 import { index as points } from '@/routes/points';
 import { edit } from '@/routes/profile';
+import { index as recipes } from '@/routes/recipes';
 import { index as rooms } from '@/routes/rooms';
 import { index as tasks } from '@/routes/tasks';
 import { index as timers } from '@/routes/timers';
@@ -56,6 +57,12 @@ const submitLogout = () => {
                 <DropdownMenuItem as-child>
                     <Link :href="todos()" class="menu__item">
                         {{ $t('nav.todos') }}
+                    </Link>
+                </DropdownMenuItem>
+
+                <DropdownMenuItem as-child>
+                    <Link :href="recipes()" class="menu__item">
+                        {{ $t('nav.recipes') }}
                     </Link>
                 </DropdownMenuItem>
 

@@ -1,4 +1,5 @@
 import type { Locale } from '@/i18n';
+import { getDayNumber } from '@/widgets/dayNumber';
 
 const quotes: Record<Locale, string>[] = [
     {
@@ -95,12 +96,5 @@ const quotes: Record<Locale, string>[] = [
     },
 ];
 
-const DAY = 86_400_000;
-
-export const getBearQuote = (moment: Date, locale: Locale): string => {
-    const day =
-        Date.UTC(moment.getFullYear(), moment.getMonth(), moment.getDate()) /
-        DAY;
-
-    return quotes[day % quotes.length][locale];
-};
+export const getBearQuote = (moment: Date, locale: Locale): string =>
+    quotes[getDayNumber(moment) % quotes.length][locale];

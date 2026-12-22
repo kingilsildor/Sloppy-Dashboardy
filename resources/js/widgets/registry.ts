@@ -6,6 +6,7 @@ import GoalsWidget from '@/widgets/GoalsWidget.vue';
 import PlantsWidget from '@/widgets/PlantsWidget.vue';
 import PointsWidget from '@/widgets/PointsWidget.vue';
 import QuoteWidget from '@/widgets/QuoteWidget.vue';
+import RecipeWidget from '@/widgets/RecipeWidget.vue';
 import RoomsWidget from '@/widgets/RoomsWidget.vue';
 import TasksWidget from '@/widgets/TasksWidget.vue';
 import TimersWidget from '@/widgets/TimersWidget.vue';
@@ -47,6 +48,10 @@ export const widgetRegistry: Record<WidgetType, WidgetDefinition> = {
         component: TodosWidget,
         settingsForm: ScopeSettingsForm,
         onlyChoosesProfile: true,
+    },
+    recipe: {
+        title: 'widgets.recipe.title',
+        component: RecipeWidget,
     },
     quote: {
         title: 'widgets.quote.title',

@@ -12,6 +12,7 @@ const props = withDefaults(
         error?: string;
         defaultValue?: string;
         focus?: boolean;
+        multiline?: boolean;
     }>(),
     { type: 'text' },
 );
@@ -37,7 +38,19 @@ defineExpose({ focus: focusInput });
         <label :for="id" class="text-field__label">{{ label }}</label>
 
         <div class="text-field__control">
+            <textarea
+                v-if="multiline"
+                :id="id"
+                ref="input"
+                v-bind="$attrs"
+                :defaultValue="defaultValue"
+                :name="name"
+                :aria-invalid="Boolean(error)"
+                :aria-describedby="error ? `${id}-error` : undefined"
+                class="text-field__input text-field__input--multiline"
+            />
             <input
+                v-else
                 :id="id"
                 ref="input"
                 v-bind="$attrs"
@@ -111,6 +124,14 @@ defineExpose({ focus: focusInput });
 
         &:read-only {
             color: var(--color-text-muted);
+        }
+
+        &--multiline {
+            display: block;
+            height: 170px;
+            padding: 10px 12px;
+            font: inherit;
+            resize: none;
         }
 
         &--with-toggle {

@@ -6,6 +6,7 @@ use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\GoalController;
 use App\Http\Controllers\PlantController;
 use App\Http\Controllers\PointController;
+use App\Http\Controllers\RecipeController;
 use App\Http\Controllers\ReminderController;
 use App\Http\Controllers\RoomController;
 use App\Http\Controllers\TaskCompletionController;
@@ -46,6 +47,9 @@ Route::middleware(['auth', 'verified'])->group(function () {
     Route::get('widgets/{widget}/goals', [GoalController::class, 'widget'])->whereNumber('widget')->name('widgets.goals');
     Route::get('goals', [GoalController::class, 'index'])->name('goals.index');
     Route::post('goals', [GoalController::class, 'store'])->name('goals.store');
+    Route::get('recipes', [RecipeController::class, 'index'])->name('recipes.index');
+    Route::get('recipes/list', [RecipeController::class, 'list'])->name('recipes.list');
+    Route::post('recipes', [RecipeController::class, 'store'])->name('recipes.store');
     Route::get('rooms', [RoomController::class, 'index'])->name('rooms.index');
     Route::get('rooms/list', [RoomController::class, 'list'])->name('rooms.list');
     Route::post('rooms', [RoomController::class, 'store'])->name('rooms.store');
@@ -57,6 +61,8 @@ Route::middleware(['auth', 'verified'])->group(function () {
         Route::patch('plants/{plant}', [PlantController::class, 'update'])->whereNumber('plant')->name('plants.update');
         Route::delete('plants/{plant}', [PlantController::class, 'destroy'])->whereNumber('plant')->name('plants.destroy');
         Route::post('plants/{plant}/water', [PlantController::class, 'water'])->whereNumber('plant')->name('plants.water');
+        Route::patch('recipes/{recipe}', [RecipeController::class, 'update'])->whereNumber('recipe')->name('recipes.update');
+        Route::delete('recipes/{recipe}', [RecipeController::class, 'destroy'])->whereNumber('recipe')->name('recipes.destroy');
         Route::patch('rooms/{room}', [RoomController::class, 'update'])->whereNumber('room')->name('rooms.update');
         Route::delete('rooms/{room}', [RoomController::class, 'destroy'])->whereNumber('room')->name('rooms.destroy');
         Route::patch('goals/{goal}', [GoalController::class, 'update'])->whereNumber('goal')->name('goals.update');

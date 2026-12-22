@@ -71,6 +71,10 @@ De pagina Taken en de widget tonen alles van het huishouden of alleen wat van é
 
 Een taak kan bij een kamer horen. Hoe vies een kamer is, wordt niet opgeslagen maar berekend uit de taken: een taak is schoon als hij net gedaan is en vies op de dag dat hij weer moet. Zware taken tellen zwaarder mee, met dezelfde punten als bij het scorebord.
 
+### Recepten
+
+In een recept is elke regel een ingrediënt of een stap. De widget toont elke dag een ander recept, en met de knop kies je een volgende.
+
 ### Punten
 
 Een taak is licht (1 punt), normaal (3) of zwaar (5). De punten worden vastgelegd in `task_completions` op het moment dat iemand de taak doet, dus een andere zwaarte verandert de geschiedenis niet. Taken van voor de punten tellen als normaal. De week begint op maandag.

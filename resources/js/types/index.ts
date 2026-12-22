@@ -4,6 +4,7 @@ export * from './goals';
 export * from './plants';
 export * from './points';
 export * from './profiles';
+export * from './recipes';
 export * from './reminders';
 export * from './rooms';
 export * from './tasks';
