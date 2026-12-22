@@ -411,6 +411,13 @@ export default {
             title: 'Server',
             storage: 'Opslag',
             free: '{size} vrij',
+            cores: 'Cores',
+            coresUsed: '{used} van {total} in gebruik',
+            coreShares: {
+                simulations: 'Simulaties Tycho',
+                other: 'Overig',
+                idle: 'Vrij',
+            },
             loading: 'Server ophalen…',
             failed: 'De server is nu niet bereikbaar. We proberen het zo opnieuw.',
         },

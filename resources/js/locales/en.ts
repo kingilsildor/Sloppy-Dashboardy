@@ -411,6 +411,13 @@ const en: typeof nl = {
             title: 'Server',
             storage: 'Storage',
             free: '{size} free',
+            cores: 'Cores',
+            coresUsed: '{used} of {total} in use',
+            coreShares: {
+                simulations: "Tycho's simulations",
+                other: 'Other',
+                idle: 'Free',
+            },
             loading: 'Loading server…',
             failed: 'The server is unavailable right now. We will try again shortly.',
         },

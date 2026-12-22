@@ -39,6 +39,7 @@ Alles wat er uiteindelijk in moet komen, verdeeld in losse features. Stand op 22
 - O1: OV-vertrektijden rond een plek en een eigen route, per widget in te stellen.
 - V4: nieuwe films, series en anime, per widget te kiezen. Nog met voorbeeldgegevens, want de koppeling met Plex volgt later.
 - S1: de opslag van de server, vol en vrij. Nog met voorbeeldgegevens, want de koppeling volgt later.
+- S2: de cores in gebruik en het deel voor de simulaties van Tycho. Ook nog met voorbeeldgegevens.
 - V5: een widget met Muziek maand van voeryou.nl in een iframe.
 
 ## O: Onderweg
@@ -64,10 +65,9 @@ Deze groep wacht op Home Assistant, en dat duurt nog lang. Tot die tijd pakken w
 
 ## S: Server
 
-| Nr  | Feature       | Af als                                                                       | Eerst af |
-| --- | ------------- | ---------------------------------------------------------------------------- | -------- |
-| S2  | Cores used    | Je ziet het gebruik van de cores, en welk deel de simulaties van Tycho zijn. | -        |
-| S3  | Kostenplaatje | Je ziet wat de server kost.                                                  | -        |
+| Nr  | Feature       | Af als                      | Eerst af |
+| --- | ------------- | --------------------------- | -------- |
+| S3  | Kostenplaatje | Je ziet wat de server kost. | -        |
 
 ## Voorgestelde volgorde
 

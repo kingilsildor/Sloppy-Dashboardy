@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import ExampleBadge from '@/components/ExampleBadge.vue';
+import ServerCores from '@/components/ServerCores.vue';
 import ServerStorage from '@/components/ServerStorage.vue';
 import { usePolledJson } from '@/composables/usePolledJson';
 import { stats } from '@/routes/server';
@@ -30,6 +31,7 @@ void start();
 
         <div v-else class="server-widget__sections">
             <ServerStorage :disks="data.disks" />
+            <ServerCores :cores="data.cores" />
         </div>
     </div>
 </template>

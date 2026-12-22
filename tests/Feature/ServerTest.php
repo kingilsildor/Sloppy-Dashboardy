@@ -22,6 +22,14 @@ class ServerTest extends TestCase
         }
     }
 
+    public function test_the_simulations_are_a_part_of_the_used_cores(): void
+    {
+        $cores = $this->actingAs(User::factory()->create())->getJson(route('server.stats'))->assertOk()->json('cores');
+
+        $this->assertLessThanOrEqual($cores['total'], $cores['used']);
+        $this->assertLessThanOrEqual($cores['used'], $cores['simulations']);
+    }
+
     public function test_guests_cannot_see_the_server(): void
     {
         $this->getJson(route('server.stats'))->assertUnauthorized();

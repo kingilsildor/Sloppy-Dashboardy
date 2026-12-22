@@ -5,13 +5,14 @@ namespace App\Services;
 class ServerStats
 {
     /**
-     * @return array{isExample: bool, disks: list<array{name: string, usedGigabytes: int, totalGigabytes: int}>}
+     * @return array{isExample: bool, disks: list<array{name: string, usedGigabytes: int, totalGigabytes: int}>, cores: array{total: int, used: float, simulations: float}}
      */
     public function summarize(): array
     {
         return [
             'isExample' => true,
             'disks' => $this->disks(),
+            'cores' => $this->cores(),
         ];
     }
 
@@ -25,5 +26,13 @@ class ServerStats
             ['name' => 'Media', 'usedGigabytes' => 7300, 'totalGigabytes' => 8000],
             ['name' => 'Back-up', 'usedGigabytes' => 2100, 'totalGigabytes' => 4000],
         ];
+    }
+
+    /**
+     * @return array{total: int, used: float, simulations: float}
+     */
+    private function cores(): array
+    {
+        return ['total' => 16, 'used' => 11.5, 'simulations' => 8.0];
     }
 }

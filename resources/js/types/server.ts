@@ -4,7 +4,14 @@ export type ServerDisk = {
     totalGigabytes: number;
 };
 
+export type ServerCores = {
+    total: number;
+    used: number;
+    simulations: number;
+};
+
 export type ServerStats = {
     isExample: boolean;
     disks: ServerDisk[];
+    cores: ServerCores;
 };
