@@ -126,6 +126,12 @@ export default {
         add: 'Widget toevoegen',
         configure: '{widget} instellen',
         remove: '{widget} verwijderen',
+        screens: 'Schermen',
+        screen: 'Scherm {number}',
+        newScreen: 'Nieuw scherm',
+        emptyScreen: 'Dit scherm is nog leeg. Voeg een widget toe.',
+        moveBack: '{widget} naar het vorige scherm',
+        moveForward: '{widget} naar het volgende scherm',
     },
     tasks: {
         title: 'Taken',

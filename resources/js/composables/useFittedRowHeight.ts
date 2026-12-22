@@ -1,8 +1,7 @@
 import type { Ref } from 'vue';
-import { onMounted, onUnmounted, ref } from 'vue';
+import { onMounted, onUnmounted, ref, watch } from 'vue';
 
 const MIN_ROW_HEIGHT = 60;
-const BOTTOM_SPACE = 20;
 
 const isTyping = () => document.activeElement instanceof HTMLInputElement;
 
@@ -10,6 +9,7 @@ export function useFittedRowHeight(
     element: Readonly<Ref<HTMLElement | null>>,
     rows: number,
     gap: number,
+    getBottomSpace: () => number,
 ): Ref<number> {
     const rowHeight = ref(MIN_ROW_HEIGHT);
 
@@ -19,7 +19,7 @@ export function useFittedRowHeight(
         }
 
         const top = element.value.getBoundingClientRect().top + window.scrollY;
-        const available = window.innerHeight - top - BOTTOM_SPACE;
+        const available = window.innerHeight - top - getBottomSpace();
 
         rowHeight.value = Math.max(
             MIN_ROW_HEIGHT,
@@ -31,6 +31,7 @@ export function useFittedRowHeight(
         update();
         window.addEventListener('resize', update);
     });
+    watch(getBottomSpace, update);
     onUnmounted(() => window.removeEventListener('resize', update));
 
     return rowHeight;

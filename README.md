@@ -42,6 +42,10 @@ SCSS staat in `resources/scss` (kleuren en maten in `_tokens.scss`) en in de `<s
 
 Het huishouden heeft een gedeeld dashboard en elk account een eigen. Bovenin wissel je met één tik tussen alle dashboards, zonder opnieuw in te loggen. Iedereen in huis kan elk dashboard bekijken en aanpassen; de accountinstellingen blijven die van de ingelogde gebruiker. De keuze blijft staan tot je weer wisselt. Een widget zonder `user_id` hoort bij het huishouden.
 
+### Schermen
+
+Een dashboard heeft maximaal tien schermen van 12x6. Je wisselt door te vegen of met de stippen onderin. Een nieuwe widget komt op het open scherm, of op het volgende als hij daar niet past. Bij Aanpassen verplaats je een widget met de pijlen naar een ander scherm; een scherm zonder widgets verdwijnt vanzelf.
+
 ### Individueel en huishouden
 
 Alles wat van één persoon óf van het hele huishouden kan zijn, werkt op dezelfde manier:

@@ -65,33 +65,49 @@ final readonly class Profile
         return Widget::query()->forProfile($this);
     }
 
-    public function addWidget(WidgetType $type): Widget
+    public function addWidget(WidgetType $type, int $screen = 0): ?Widget
     {
         ['w' => $w, 'h' => $h] = $type->size();
+        $screens = [...range($screen, Widget::MAX_SCREENS - 1), ...range(0, $screen)];
 
-        return Widget::query()->forceCreate([
-            'user_id' => $this->user?->id,
-            'type' => $type,
-            ...$this->firstFreeSpot($w, $h),
-            'w' => $w,
-            'h' => $h,
-            'settings' => $type->defaultSettings(),
-        ]);
+        foreach ($screens as $candidate) {
+            if ($spot = $this->firstFreeSpot($candidate, $w, $h)) {
+                return Widget::query()->forceCreate([
+                    'user_id' => $this->user?->id,
+                    'type' => $type,
+                    ...$spot,
+                    'w' => $w,
+                    'h' => $h,
+                    'settings' => $type->defaultSettings(),
+                ]);
+            }
+        }
+
+        return null;
+    }
+
+    public function moveWidget(Widget $widget, int $screen): bool
+    {
+        $spot = $this->firstFreeSpot($screen, $widget->w, $widget->h);
+
+        return $spot !== null && $widget->update($spot);
     }
 
     /**
-     * @return array{x: int, y: int}
+     * @return array{screen: int, x: int, y: int}|null
      */
-    private function firstFreeSpot(int $w, int $h): array
+    private function firstFreeSpot(int $screen, int $w, int $h): ?array
     {
-        $widgets = $this->widgets()->get();
+        $widgets = $this->widgets()->where('screen', $screen)->get();
 
-        for ($y = 0; ; $y++) {
+        for ($y = 0; $y + $h <= Widget::GRID_ROWS; $y++) {
             for ($x = 0; $x + $w <= Widget::GRID_COLUMNS; $x++) {
                 if (! $widgets->contains(fn (Widget $widget) => $widget->overlaps($x, $y, $w, $h))) {
-                    return ['x' => $x, 'y' => $y];
+                    return ['screen' => $screen, 'x' => $x, 'y' => $y];
                 }
             }
         }
+
+        return null;
     }
 }

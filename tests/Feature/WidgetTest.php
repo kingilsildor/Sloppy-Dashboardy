@@ -54,6 +54,68 @@ class WidgetTest extends TestCase
         $this->assertDatabaseHas('widgets', ['type' => 'weather', 'x' => 0, 'y' => 3]);
     }
 
+    public function test_a_widget_that_does_not_fit_goes_to_the_next_screen(): void
+    {
+        $user = User::factory()->create();
+        Widget::factory()->for($user)->create(['w' => 12, 'h' => 6]);
+
+        $this->actingAs($user)->post(route('widgets.store'), ['type' => 'clock']);
+        $this->assertDatabaseHas('widgets', ['type' => 'clock', 'screen' => 1, 'x' => 0, 'y' => 0]);
+
+        $this->post(route('widgets.store'), ['type' => 'weather', 'screen' => 3]);
+        $this->assertDatabaseHas('widgets', ['type' => 'weather', 'screen' => 3, 'x' => 0, 'y' => 0]);
+
+        $this->post(route('widgets.store'), ['type' => 'clock', 'screen' => 10])->assertSessionHasErrors('screen');
+    }
+
+    public function test_nothing_is_added_when_every_screen_is_full(): void
+    {
+        $user = User::factory()->create();
+
+        foreach (range(0, 9) as $screen) {
+            Widget::factory()->for($user)->create(['screen' => $screen, 'w' => 12, 'h' => 6]);
+        }
+
+        $this->actingAs($user)->post(route('widgets.store'), ['type' => 'clock', 'screen' => 4])->assertRedirect();
+
+        $this->assertDatabaseCount('widgets', 10);
+    }
+
+    public function test_widgets_move_to_a_free_spot_on_another_screen(): void
+    {
+        $widget = Widget::factory()->create(['w' => 5, 'h' => 2]);
+        $other = Widget::factory()->for($widget->user)->create(['screen' => 1, 'w' => 7, 'h' => 6]);
+        $this->actingAs($widget->user);
+
+        $this->put(route('widgets.move', $widget), ['screen' => 1])->assertRedirect();
+        $this->assertDatabaseHas('widgets', ['id' => $widget->id, 'screen' => 1, 'x' => 7, 'y' => 0]);
+
+        $this->put(route('widgets.move', $other), ['screen' => 0]);
+        Widget::factory()->for($widget->user)->create(['screen' => 1, 'x' => 0, 'w' => 7, 'h' => 6]);
+        $this->put(route('widgets.move', $other), ['screen' => 1])->assertRedirect();
+        $this->assertSame(0, $other->refresh()->screen);
+
+        $this->actingAs(User::factory()->create())->put(route('widgets.move', $widget), ['screen' => 0])->assertNotFound();
+    }
+
+    public function test_existing_widgets_below_the_first_screen_move_to_new_screens(): void
+    {
+        $user = User::factory()->create();
+        $first = Widget::factory()->for($user)->create(['y' => 0, 'w' => 12, 'h' => 5]);
+        $second = Widget::factory()->for($user)->create(['y' => 5, 'w' => 7, 'h' => 3]);
+        $third = Widget::factory()->for($user)->create(['y' => 8, 'w' => 7, 'h' => 3]);
+        $fourth = Widget::factory()->for($user)->create(['y' => 11, 'w' => 7, 'h' => 3]);
+        $migration = require database_path('migrations/2026_12_23_060000_add_screen_to_widgets.php');
+
+        $migration->down();
+        $migration->up();
+
+        $this->assertSame([0, 0, 0], array_values($first->refresh()->only(['screen', 'x', 'y'])));
+        $this->assertSame([1, 0, 0], array_values($second->refresh()->only(['screen', 'x', 'y'])));
+        $this->assertSame([1, 0, 3], array_values($third->refresh()->only(['screen', 'x', 'y'])));
+        $this->assertSame([2, 0, 0], array_values($fourth->refresh()->only(['screen', 'x', 'y'])));
+    }
+
     public function test_unknown_widget_types_are_rejected(): void
     {
         $this->actingAs(User::factory()->create())

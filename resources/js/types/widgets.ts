@@ -44,6 +44,7 @@ export type WidgetPosition = {
 export type Widget<Type extends WidgetType = WidgetType> = WidgetPosition & {
     id: number;
     type: Type;
+    screen: number;
     settings: WidgetSettings[Type];
     minW: number;
     minH: number;

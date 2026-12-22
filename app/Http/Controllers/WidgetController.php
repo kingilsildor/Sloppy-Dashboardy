@@ -5,17 +5,23 @@ namespace App\Http\Controllers;
 use App\Enums\WidgetType;
 use App\Http\Requests\Widgets\WidgetLayoutRequest;
 use App\Http\Requests\Widgets\WidgetStoreRequest;
+use App\Models\Widget;
 use App\Support\Profile;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Arr;
 use Illuminate\Support\Facades\DB;
+use Inertia\Inertia;
 
 class WidgetController extends Controller
 {
     public function store(WidgetStoreRequest $request): RedirectResponse
     {
-        Profile::active($request)->addWidget($request->enum('type', WidgetType::class));
+        $widget = Profile::active($request)->addWidget($request->enum('type', WidgetType::class), $request->integer('screen'));
+
+        if ($widget === null) {
+            $this->flashFullScreen();
+        }
 
         return back();
     }
@@ -25,6 +31,19 @@ class WidgetController extends Controller
         $widget = Profile::active($request)->widgets()->findOrFail($widget);
 
         $widget->update($request->validate($widget->type->settingsRules()));
+
+        return back();
+    }
+
+    public function move(Request $request, int $widget): RedirectResponse
+    {
+        $profile = Profile::active($request);
+        $widget = $profile->widgets()->findOrFail($widget);
+        $request->validate(['screen' => ['required', 'integer', 'between:0,'.(Widget::MAX_SCREENS - 1)]]);
+
+        if (! $profile->moveWidget($widget, $request->integer('screen'))) {
+            $this->flashFullScreen();
+        }
 
         return back();
     }
@@ -50,5 +69,10 @@ class WidgetController extends Controller
         });
 
         return back();
+    }
+
+    private function flashFullScreen(): void
+    {
+        Inertia::flash('toast', ['type' => 'error', 'message' => __('There is no room for this widget.')]);
     }
 }

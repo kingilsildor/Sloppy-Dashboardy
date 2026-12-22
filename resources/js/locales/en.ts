@@ -128,6 +128,12 @@ const en: typeof nl = {
         add: 'Add widget',
         configure: 'Configure {widget}',
         remove: 'Remove {widget}',
+        screens: 'Screens',
+        screen: 'Screen {number}',
+        newScreen: 'New screen',
+        emptyScreen: 'This screen is still empty. Add a widget.',
+        moveBack: 'Move {widget} to the previous screen',
+        moveForward: 'Move {widget} to the next screen',
     },
     tasks: {
         title: 'Tasks',

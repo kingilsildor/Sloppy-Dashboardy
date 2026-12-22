@@ -8,41 +8,125 @@ import {
     DropdownMenuRoot,
     DropdownMenuTrigger,
 } from 'reka-ui';
-import { ref } from 'vue';
+import { computed, nextTick, ref, useTemplateRef } from 'vue';
 import BaseButton from '@/components/BaseButton.vue';
 import ProfileSwitcher from '@/components/ProfileSwitcher.vue';
+import ScreenPager from '@/components/ScreenPager.vue';
 import WidgetGrid from '@/components/WidgetGrid.vue';
-import { store } from '@/routes/widgets';
+import { useOpenScreen } from '@/composables/useOpenScreen';
+import { useSwipe } from '@/composables/useSwipe';
+import { move, store } from '@/routes/widgets';
 import type { Profile, Widget, WidgetType } from '@/types';
 import { widgetRegistry } from '@/widgets/registry';
 
-defineProps<{
+const props = defineProps<{
     profiles: Profile[];
     activeProfile: Profile;
     widgets: Widget[];
     widgetTypes: WidgetType[];
     columns: number;
     rows: number;
+    maxScreens: number;
 }>();
 
 const isEditing = ref(false);
+const dashboard = useTemplateRef('dashboard');
+const chosenScreen = useOpenScreen(() => props.activeProfile);
 
-const addWidget = (type: WidgetType) =>
-    router.post(
-        store.url(),
-        { type },
+const usedScreens = computed(() => [
+    ...new Set(props.widgets.map(({ screen }) => screen)),
+]);
+const openScreen = computed({
+    get: () =>
+        isEditing.value || usedScreens.value.includes(chosenScreen.value)
+            ? chosenScreen.value
+            : Math.min(...usedScreens.value, props.maxScreens),
+    set: (screen) => (chosenScreen.value = screen),
+});
+const screens = computed(() =>
+    [...new Set([...usedScreens.value, openScreen.value])].toSorted(
+        (a, b) => a - b,
+    ),
+);
+const newScreen = computed(() => {
+    const screen = Math.max(...screens.value) + 1;
+
+    return isEditing.value && screen < props.maxScreens ? screen : null;
+});
+const hasPager = computed(() => isEditing.value || screens.value.length > 1);
+const visibleWidgets = computed(() =>
+    props.widgets.filter(({ screen }) => screen === openScreen.value),
+);
+
+const getNeighbour = (step: 1 | -1) =>
+    screens.value[screens.value.indexOf(openScreen.value) + step] ?? null;
+
+useSwipe(dashboard, (step) => {
+    const screen = getNeighbour(step);
+
+    if (!isEditing.value && screen !== null) {
+        openScreen.value = screen;
+    }
+});
+
+const startEditing = () => {
+    chosenScreen.value = props.widgets.length > 0 ? openScreen.value : 0;
+    isEditing.value = true;
+};
+
+const showNewestWidget = async (previousCount: number) => {
+    await nextTick();
+    startEditing();
+
+    if (props.widgets.length > previousCount) {
+        openScreen.value = props.widgets.reduce((a, b) =>
+            a.id > b.id ? a : b,
+        ).screen;
+    }
+};
+
+const moveWidget = ({ id }: Widget, screen: number) =>
+    router.put(
+        move.url(id),
+        { screen },
         {
             preserveScroll: true,
             preserveState: true,
-            onSuccess: () => (isEditing.value = true),
+            onSuccess: async () => {
+                await nextTick();
+                openScreen.value =
+                    props.widgets.find((widget) => widget.id === id)?.screen ??
+                    openScreen.value;
+            },
         },
     );
+
+const addWidget = (type: WidgetType) => {
+    const previousCount = props.widgets.length;
+
+    router.post(
+        store.url(),
+        {
+            type,
+            screen: props.widgets.length > 0 ? openScreen.value : 0,
+        },
+        {
+            preserveScroll: true,
+            preserveState: true,
+            onSuccess: () => void showNewestWidget(previousCount),
+        },
+    );
+};
 </script>
 
 <template>
     <Head :title="$t('dashboard.title')" />
 
-    <div class="dashboard">
+    <div
+        ref="dashboard"
+        class="dashboard"
+        :class="{ 'dashboard--with-pager': hasPager && widgets.length > 0 }"
+    >
         <h1 class="visually-hidden">{{ $t('dashboard.title') }}</h1>
 
         <Teleport to="#app-header-profiles" defer>
@@ -62,7 +146,7 @@ const addWidget = (type: WidgetType) =>
 
                 <DropdownMenuPortal>
                     <DropdownMenuContent
-                        class="menu"
+                        class="menu menu--columns"
                         align="end"
                         :side-offset="8"
                     >
@@ -81,7 +165,7 @@ const addWidget = (type: WidgetType) =>
             <BaseButton
                 v-if="isEditing || widgets.length > 0"
                 :variant="isEditing ? 'primary' : 'secondary'"
-                @click="isEditing = !isEditing"
+                @click="isEditing ? (isEditing = false) : startEditing()"
             >
                 {{ isEditing ? $t('dashboard.done') : $t('dashboard.edit') }}
             </BaseButton>
@@ -94,19 +178,41 @@ const addWidget = (type: WidgetType) =>
                     : $t('dashboard.empty')
             }}
         </p>
+        <p v-else-if="visibleWidgets.length === 0" class="dashboard__empty">
+            {{ $t('dashboard.emptyScreen') }}
+        </p>
         <WidgetGrid
             v-else
-            :widgets="widgets"
+            :key="openScreen"
+            :widgets="visibleWidgets"
             :columns="columns"
             :rows="rows"
             :is-editing="isEditing"
             :is-household="activeProfile.id === null"
+            :has-pager="hasPager"
+            :previous-screen="getNeighbour(-1)"
+            :next-screen="getNeighbour(1) ?? newScreen"
+            @move="moveWidget"
+        />
+
+        <ScreenPager
+            v-if="hasPager && widgets.length > 0"
+            v-model="openScreen"
+            :screens="screens"
+            :new-screen="newScreen"
         />
     </div>
 </template>
 
 <style lang="scss">
 .dashboard {
+    min-height: calc(100dvh - 95px);
+    touch-action: pan-y;
+
+    &--with-pager {
+        min-height: calc(100dvh - 100px);
+    }
+
     &__add {
         display: flex;
         align-items: center;

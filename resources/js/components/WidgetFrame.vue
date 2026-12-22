@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Settings, X } from '@lucide/vue';
+import { ArrowLeft, ArrowRight, Settings, X } from '@lucide/vue';
 import { computed } from 'vue';
 import type { Widget } from '@/types';
 import { widgetRegistry } from '@/widgets/registry';
@@ -8,11 +8,15 @@ const props = defineProps<{
     widget: Widget;
     isEditing: boolean;
     isHousehold: boolean;
+    canMoveBack: boolean;
+    canMoveForward: boolean;
 }>();
 
 const emit = defineEmits<{
     configure: [];
     remove: [];
+    moveBack: [];
+    moveForward: [];
 }>();
 
 const canBeConfigured = computed(() => {
@@ -38,6 +42,32 @@ const canBeConfigured = computed(() => {
         </div>
 
         <div v-if="isEditing" class="widget-frame__actions">
+            <button
+                v-if="canMoveBack"
+                type="button"
+                class="widget-frame__action"
+                :aria-label="
+                    $t('dashboard.moveBack', {
+                        widget: $t(widgetRegistry[widget.type].title),
+                    })
+                "
+                @click="emit('moveBack')"
+            >
+                <ArrowLeft :size="20" />
+            </button>
+            <button
+                v-if="canMoveForward"
+                type="button"
+                class="widget-frame__action"
+                :aria-label="
+                    $t('dashboard.moveForward', {
+                        widget: $t(widgetRegistry[widget.type].title),
+                    })
+                "
+                @click="emit('moveForward')"
+            >
+                <ArrowRight :size="20" />
+            </button>
             <button
                 v-if="canBeConfigured"
                 type="button"

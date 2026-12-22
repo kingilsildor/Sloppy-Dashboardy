@@ -13,6 +13,7 @@ use Illuminate\Database\Eloquent\Model;
  * @property int $id
  * @property int|null $user_id
  * @property WidgetType $type
+ * @property int $screen
  * @property int $x
  * @property int $y
  * @property int $w
@@ -20,7 +21,7 @@ use Illuminate\Database\Eloquent\Model;
  * @property array<string, mixed> $settings
  * @property-read User|null $user
  */
-#[Fillable(['type', 'x', 'y', 'w', 'h', 'settings'])]
+#[Fillable(['type', 'screen', 'x', 'y', 'w', 'h', 'settings'])]
 class Widget extends Model
 {
     /** @use HasFactory<WidgetFactory> */
@@ -29,6 +30,8 @@ class Widget extends Model
     public const int GRID_COLUMNS = 12;
 
     public const int GRID_ROWS = 6;
+
+    public const int MAX_SCREENS = 10;
 
     public function overlaps(int $x, int $y, int $w, int $h): bool
     {

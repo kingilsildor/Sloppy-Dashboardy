@@ -14,6 +14,8 @@ import { widgetRegistry } from '@/widgets/registry';
 
 const STACKED_ROW_HEIGHT = 80;
 const GAP = 16;
+const BOTTOM_SPACE = 20;
+const PAGER_SPACE = 25;
 
 const props = defineProps<{
     widgets: Widget[];
@@ -21,10 +23,19 @@ const props = defineProps<{
     rows: number;
     isEditing: boolean;
     isHousehold: boolean;
+    hasPager: boolean;
+    previousScreen: number | null;
+    nextScreen: number | null;
+}>();
+
+const emit = defineEmits<{
+    move: [widget: Widget, screen: number];
 }>();
 
 const grid = useTemplateRef('grid');
-const rowHeight = useFittedRowHeight(grid, props.rows, GAP);
+const rowHeight = useFittedRowHeight(grid, props.rows, GAP, () =>
+    props.hasPager ? PAGER_SPACE : BOTTOM_SPACE,
+);
 const isWide = useMediaQuery('(min-width: 700px)');
 const visitOptions = { preserveScroll: true, preserveState: true };
 
@@ -145,6 +156,12 @@ const persistLayout = (items: Layout) => {
 const removeWidget = (widget: Widget) =>
     router.delete(destroy.url(widget.id), visitOptions);
 
+const moveWidget = (widget: Widget, screen: number | null) => {
+    if (screen !== null) {
+        emit('move', widget, screen);
+    }
+};
+
 const configuredId = ref<number | null>(null);
 const configuredWidget = computed(() =>
     props.widgets.find(({ id }) => id === configuredId.value),
@@ -203,6 +220,10 @@ const saveSettings = (settings: WidgetSettings[Widget['type']]) => {
                     :widget="widget"
                     :is-editing="isEditing"
                     :is-household="isHousehold"
+                    :can-move-back="previousScreen !== null"
+                    :can-move-forward="nextScreen !== null"
+                    @move-back="moveWidget(widget, previousScreen)"
+                    @move-forward="moveWidget(widget, nextScreen)"
                     @configure="configuredId = widget.id"
                     @remove="removeWidget(widget)"
                 />
@@ -220,6 +241,10 @@ const saveSettings = (settings: WidgetSettings[Widget['type']]) => {
                     :widget="widget"
                     :is-editing="isEditing"
                     :is-household="isHousehold"
+                    :can-move-back="previousScreen !== null"
+                    :can-move-forward="nextScreen !== null"
+                    @move-back="moveWidget(widget, previousScreen)"
+                    @move-forward="moveWidget(widget, nextScreen)"
                     @configure="configuredId = widget.id"
                     @remove="removeWidget(widget)"
                 />

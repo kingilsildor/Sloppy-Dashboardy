@@ -20,9 +20,10 @@ class DashboardController extends Controller
             'activeProfile' => $profile->summary(),
             'columns' => Widget::GRID_COLUMNS,
             'rows' => Widget::GRID_ROWS,
+            'maxScreens' => Widget::MAX_SCREENS,
             'widgetTypes' => array_column(WidgetType::cases(), 'value'),
             'widgets' => $profile->widgets()->orderBy('id')->get()->map(fn (Widget $widget) => [
-                ...$widget->only(['id', 'type', 'x', 'y', 'w', 'h', 'settings']),
+                ...$widget->only(['id', 'type', 'screen', 'x', 'y', 'w', 'h', 'settings']),
                 'minW' => $widget->type->size()['minW'],
                 'minH' => $widget->type->size()['minH'],
             ]),

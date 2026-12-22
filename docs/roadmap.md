@@ -31,12 +31,12 @@ Alles wat er uiteindelijk in moet komen, verdeeld in losse features. Stand op 22
 - T5: recepten met ingrediënten en bereiding, en elke dag een ander recept in de widget.
 - P4: een teller voor days since last accident, met record, per persoon en voor het huishouden.
 - V2: elke dag twee andere feitjes, in het Nederlands en Engels.
+- F4: meerdere schermen per dashboard, om doorheen te vegen.
 
 ## F: Fundament
 
-| Nr  | Feature           | Af als                                                                                    | Eerst af |
-| --- | ----------------- | ----------------------------------------------------------------------------------------- | -------- |
-| F4  | Meerdere schermen | Een dashboard kan meer dan één scherm hebben, omdat niet alles in het grid van 12x6 past. | -        |
+| Nr  | Feature | Af als | Eerst af |
+| --- | ------- | ------ | -------- |
 
 ## K: Klok
 
@@ -96,10 +96,9 @@ Deze groep wacht op Home Assistant, en dat duurt nog lang. Tot die tijd pakken w
 
 ## Voorgestelde volgorde
 
-1. F4, zodra het scherm vol raakt.
-2. T7, zodra de bron voor jullie gemeente bekend is.
-3. T6, zodra bekend is welke agenda jullie gebruiken.
-4. H1 t/m H8 pas als Home Assistant er is.
+1. T7, zodra de bron voor jullie gemeente bekend is.
+2. T6, zodra bekend is welke agenda jullie gebruiken.
+3. H1 t/m H8 pas als Home Assistant er is.
 
 ## Aannames
 
