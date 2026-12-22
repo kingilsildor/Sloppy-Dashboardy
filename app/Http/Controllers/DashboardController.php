@@ -16,7 +16,7 @@ class DashboardController extends Controller
         $profile = Profile::active($request);
 
         return Inertia::render('Dashboard', [
-            'profiles' => [Profile::household()->summary(), Profile::of($request->user())->summary()],
+            'profiles' => Profile::all()->map->summary(),
             'activeProfile' => $profile->summary(),
             'columns' => Widget::GRID_COLUMNS,
             'rows' => Widget::GRID_ROWS,

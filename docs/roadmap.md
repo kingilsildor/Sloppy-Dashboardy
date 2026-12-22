@@ -14,12 +14,12 @@ Alles wat er uiteindelijk in moet komen, verdeeld in losse features. Stand op 22
 - Een eigen dashboard per account.
 - Gedeelde huishoudtaken: herhalen, toewijzen, om de beurt en geschiedenis.
 - F1: een algemeen dashboard van het huishouden, naast dat van ieder account.
+- F2: wisselen tussen alle profielen zonder uit te loggen.
 
 ## F: Fundament
 
 | Nr  | Feature                       | Af als                                                                                                   | Eerst af |
 | --- | ----------------------------- | -------------------------------------------------------------------------------------------------------- | -------- |
-| F2  | Quick profile switch          | Je wisselt op de tablet tussen de profielen en algemeen, zonder uit te loggen.                           | -        |
 | F3  | Individueel en huishouden `*` | Er is één vaste manier om iets persoonlijk of gedeeld te maken, voor het eerst gebruikt in T1.           | -        |
 | F4  | Meerdere schermen             | Een dashboard kan meer dan één scherm hebben, omdat niet alles in het grid van 12x6 past.                | -        |
 | F5  | Meldingen                     | Er is een vaste plek voor meldingen op de tablet, en de server kan ze op een gepland moment klaarzetten. | -        |
@@ -105,11 +105,11 @@ K1, K2, V1 en V2 zijn klein en kunnen er altijd tussendoor. F4 is nodig zodra he
 
 ## Aannames
 
+- Wisselen van profiel gaat met één tik, zonder pincode. Accountinstellingen blijven die van de ingelogde gebruiker.
 - CO2 gaat over de luchtkwaliteit in huis, niet over uitstoot.
 - Storage, kostenplaatje en cores used horen bij server stats.
 
 ## Open vragen
 
 1. Welke skills volgen we bij skill progress, en hoe houd je de voortgang bij?
-2. Moet wisselen van profiel (F2) een pincode vragen, of is één tik genoeg?
-3. Kunnen we voeryou.nl aanpassen voor V5? Het genre is willekeurig en wordt onthouden in een cookie met `SameSite=Lax`, die een iframe op een ander domein niet meestuurt. Bij elke keer laden komt er dan een ander genre. De Spotify-link opent bovendien binnen de iframe en heeft `target="_blank"` nodig.
+2. Kunnen we voeryou.nl aanpassen voor V5? Het genre is willekeurig en wordt onthouden in een cookie met `SameSite=Lax`, die een iframe op een ander domein niet meestuurt. Bij elke keer laden komt er dan een ander genre. De Spotify-link opent bovendien binnen de iframe en heeft `target="_blank"` nodig.

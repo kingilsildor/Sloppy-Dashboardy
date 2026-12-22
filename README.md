@@ -40,7 +40,7 @@ SCSS staat in `resources/scss` (kleuren en maten in `_tokens.scss`) en in de `<s
 
 ### Dashboards
 
-Het huishouden heeft een gedeeld dashboard en elk account een eigen. Bovenin wissel je daartussen; de keuze blijft staan tot je weer wisselt. Een widget zonder `user_id` hoort bij het huishouden.
+Het huishouden heeft een gedeeld dashboard en elk account een eigen. Bovenin wissel je met één tik tussen alle dashboards, zonder opnieuw in te loggen. Iedereen in huis kan elk dashboard bekijken en aanpassen; de accountinstellingen blijven die van de ingelogde gebruiker. De keuze blijft staan tot je weer wisselt. Een widget zonder `user_id` hoort bij het huishouden.
 
 ### Taken
 

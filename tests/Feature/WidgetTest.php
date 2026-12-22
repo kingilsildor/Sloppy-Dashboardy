@@ -122,7 +122,7 @@ class WidgetTest extends TestCase
         ];
     }
 
-    public function test_widgets_of_others_cannot_be_touched(): void
+    public function test_widgets_outside_the_open_dashboard_cannot_be_touched(): void
     {
         $widget = Widget::factory()->weather()->create();
         $original = $widget->refresh()->getAttributes();
@@ -182,6 +182,34 @@ class WidgetTest extends TestCase
         User::factory()->create()->delete();
 
         $this->assertModelExists($widget);
+    }
+
+    public function test_the_dashboard_of_every_household_member_can_be_opened(): void
+    {
+        $user = User::factory()->create();
+        $widget = Widget::factory()->create();
+
+        $this->actingAs($user)
+            ->put(route('profile.activate'), ['user_id' => $widget->user_id])
+            ->assertRedirect(route('dashboard'));
+
+        $this->get(route('dashboard'))->assertInertia(fn (Assert $page) => $page
+            ->has('profiles', 3)
+            ->where('auth.user.id', $user->id)
+            ->where('activeProfile.id', $widget->user_id)
+            ->where('widgets.0.id', $widget->id));
+        $this->patch(route('widgets.update', $widget), ['settings' => ['showSeconds' => true]])->assertRedirect();
+        $this->assertTrue($widget->refresh()->settings['showSeconds']);
+    }
+
+    public function test_a_removed_profile_falls_back_to_the_own_dashboard(): void
+    {
+        [$user, $other] = User::factory()->count(2)->create();
+        $this->actingAs($user)->put(route('profile.activate'), ['user_id' => $other->id]);
+        $other->delete();
+
+        $this->get(route('dashboard'))->assertInertia(fn (Assert $page) => $page->where('activeProfile.id', $user->id));
+        $this->put(route('profile.activate'), ['user_id' => $other->id])->assertSessionHasErrors('user_id');
     }
 
     public function test_guests_cannot_add_widgets(): void

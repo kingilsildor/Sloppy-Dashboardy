@@ -7,6 +7,7 @@ use App\Models\User;
 use App\Models\Widget;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Http\Request;
+use Illuminate\Support\Collection;
 
 final readonly class Profile
 {
@@ -26,11 +27,21 @@ final readonly class Profile
         return new self(null);
     }
 
+    /**
+     * @return Collection<int, self>
+     */
+    public static function all(): Collection
+    {
+        return User::query()->orderBy('id')->get()->toBase()->map(self::of(...))->prepend(self::household());
+    }
+
     public static function active(Request $request): self
     {
-        return $request->session()->get(self::SESSION_KEY) === self::HOUSEHOLD
+        $key = $request->session()->get(self::SESSION_KEY);
+
+        return $key === self::HOUSEHOLD
             ? self::household()
-            : self::of($request->user());
+            : self::of(User::query()->whereKey($key)->first() ?? $request->user());
     }
 
     public function activate(Request $request): void
