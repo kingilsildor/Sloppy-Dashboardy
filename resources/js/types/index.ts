@@ -10,6 +10,7 @@ export * from './profiles';
 export * from './recipes';
 export * from './reminders';
 export * from './rooms';
+export * from './skills';
 export * from './tasks';
 export * from './todos';
 export * from './ui';

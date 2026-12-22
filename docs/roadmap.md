@@ -35,13 +35,8 @@ Alles wat er uiteindelijk in moet komen, verdeeld in losse features. Stand op 22
 - V3: koppen uit NOS, NU.nl, Tweakers en BBC News, per widget te kiezen.
 - T6: Google Agenda's per persoon of voor het huishouden, via het geheime iCal-adres.
 - T7: de ophaaldagen van jullie containers, met een melding de avond ervoor.
+- P3: skills per persoon en voor het huishouden, met levels op basis van geoefende minuten.
 - V5: een widget met Muziek maand van voeryou.nl in een iframe.
-
-## P: Punten en voortgang
-
-| Nr  | Feature            | Af als                               | Eerst af |
-| --- | ------------------ | ------------------------------------ | -------- |
-| P3  | Skill progress `*` | Je houdt de voortgang per skill bij. | vraag 1  |
 
 ## V: Vermaak en nieuws
 
@@ -88,7 +83,3 @@ Deze groep wacht op Home Assistant, en dat duurt nog lang. Tot die tijd pakken w
 - Wisselen van profiel gaat met één tik, zonder pincode. Accountinstellingen blijven die van de ingelogde gebruiker.
 - CO2 gaat over de luchtkwaliteit in huis, niet over uitstoot.
 - Storage, kostenplaatje en cores used horen bij server stats.
-
-## Open vragen
-
-1. Welke skills volgen we bij skill progress, en hoe houd je de voortgang bij?

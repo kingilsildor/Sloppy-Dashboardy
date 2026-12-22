@@ -3,6 +3,7 @@ defineProps<{
     name: string;
     legend: string;
     options: { value: Value; label: string }[];
+    required?: boolean;
 }>();
 
 const model = defineModel<Value>({ required: true });
@@ -23,6 +24,7 @@ const model = defineModel<Value>({ required: true });
                     type="radio"
                     :name="name"
                     :value="option.value"
+                    :required="required"
                     class="choice-group__input"
                 />
                 {{ option.label }}

@@ -40,6 +40,7 @@ export type WidgetSettings = {
     agenda: ScopeSettings;
     waste: never[];
     music: never[];
+    skills: ScopeSettings;
 };
 
 export type WidgetType = keyof WidgetSettings;

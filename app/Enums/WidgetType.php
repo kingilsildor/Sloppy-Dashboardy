@@ -23,6 +23,7 @@ enum WidgetType: string
     case Agenda = 'agenda';
     case Waste = 'waste';
     case Music = 'music';
+    case Skills = 'skills';
 
     /**
      * @return array{w: int, h: int, minW: int, minH: int}
@@ -47,6 +48,7 @@ enum WidgetType: string
             self::Agenda => ['w' => 4, 'h' => 3, 'minW' => 3, 'minH' => 2],
             self::Waste => ['w' => 4, 'h' => 3, 'minW' => 3, 'minH' => 2],
             self::Music => ['w' => 6, 'h' => 4, 'minW' => 4, 'minH' => 3],
+            self::Skills => ['w' => 4, 'h' => 3, 'minW' => 3, 'minH' => 2],
         };
     }
 
@@ -60,7 +62,7 @@ enum WidgetType: string
             self::Weather => ['location' => null],
             self::News => ['sources' => [NewsSource::Nos->value]],
             self::Quote, self::Timers, self::Plants, self::Points, self::Rooms, self::Recipe, self::Facts, self::Waste, self::Music => [],
-            self::Tasks, self::Todos, self::Goals, self::Accidents, self::Agenda => ['shared' => false],
+            self::Tasks, self::Todos, self::Goals, self::Accidents, self::Agenda, self::Skills => ['shared' => false],
         };
     }
 
@@ -89,7 +91,7 @@ enum WidgetType: string
             self::Quote, self::Timers, self::Plants, self::Points, self::Rooms, self::Recipe, self::Facts, self::Waste, self::Music => [
                 'settings' => ['present', 'array', 'size:0'],
             ],
-            self::Tasks, self::Todos, self::Goals, self::Accidents, self::Agenda => [
+            self::Tasks, self::Todos, self::Goals, self::Accidents, self::Agenda, self::Skills => [
                 'settings' => ['required', 'array:shared'],
                 'settings.shared' => ['required', 'boolean'],
             ],

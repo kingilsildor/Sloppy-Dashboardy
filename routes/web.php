@@ -12,6 +12,8 @@ use App\Http\Controllers\PointController;
 use App\Http\Controllers\RecipeController;
 use App\Http\Controllers\ReminderController;
 use App\Http\Controllers\RoomController;
+use App\Http\Controllers\SkillController;
+use App\Http\Controllers\SkillPracticeController;
 use App\Http\Controllers\TaskCompletionController;
 use App\Http\Controllers\TaskController;
 use App\Http\Controllers\TimerController;
@@ -63,6 +65,9 @@ Route::middleware(['auth', 'verified'])->group(function () {
     Route::get('widgets/{widget}/goals', [GoalController::class, 'widget'])->whereNumber('widget')->name('widgets.goals');
     Route::get('goals', [GoalController::class, 'index'])->name('goals.index');
     Route::post('goals', [GoalController::class, 'store'])->name('goals.store');
+    Route::get('widgets/{widget}/skills', [SkillController::class, 'widget'])->whereNumber('widget')->name('widgets.skills');
+    Route::get('skills', [SkillController::class, 'index'])->name('skills.index');
+    Route::post('skills', [SkillController::class, 'store'])->name('skills.store');
     Route::get('recipes', [RecipeController::class, 'index'])->name('recipes.index');
     Route::get('recipes/list', [RecipeController::class, 'list'])->name('recipes.list');
     Route::post('recipes', [RecipeController::class, 'store'])->name('recipes.store');
@@ -85,6 +90,10 @@ Route::middleware(['auth', 'verified'])->group(function () {
         Route::delete('rooms/{room}', [RoomController::class, 'destroy'])->whereNumber('room')->name('rooms.destroy');
         Route::patch('goals/{goal}', [GoalController::class, 'update'])->whereNumber('goal')->name('goals.update');
         Route::delete('goals/{goal}', [GoalController::class, 'destroy'])->whereNumber('goal')->name('goals.destroy');
+        Route::patch('skills/{skill}', [SkillController::class, 'update'])->whereNumber('skill')->name('skills.update');
+        Route::delete('skills/{skill}', [SkillController::class, 'destroy'])->whereNumber('skill')->name('skills.destroy');
+        Route::post('skills/{skill}/practices', [SkillPracticeController::class, 'store'])->whereNumber('skill')->name('skills.practices.store');
+        Route::delete('skill-practices/{practice}', [SkillPracticeController::class, 'destroy'])->whereNumber('practice')->name('skills.practices.destroy');
         Route::post('reminders/{reminder}/snooze', [ReminderController::class, 'snooze'])->whereNumber('reminder')->name('reminders.snooze');
         Route::delete('reminders/{reminder}', [ReminderController::class, 'destroy'])->whereNumber('reminder')->name('reminders.destroy');
 

@@ -87,6 +87,12 @@ Een taak is licht (1 punt), normaal (3) of zwaar (5). De punten worden vastgeleg
 
 Een doel met punten telt vanaf het moment dat je het toevoegt; een doel zonder punten vink je zelf af. Achievements volgen uit `task_completions` en worden niet apart opgeslagen: herstel je een taak, dan klopt ook de achievement weer. Nieuwe achievements voeg je toe in `app/Enums/Achievement.php`.
 
+### Skills
+
+Een skill is van één persoon of van het hele huishouden. Tik op een skill om geoefende minuten toe te voegen; bij een skill van het huishouden kies je wie er geoefend heeft. Elke oefening is een eigen rij in `skill_practices`. Op de pagina Skills maak je de laatste tien ongedaan.
+
+Het level wordt niet opgeslagen maar berekend uit het totaal aan minuten, in `app/Support/SkillLevel.php`. Van level 1 naar 2 kost een uur, en elk volgend level kost een uur meer: level 3 bereik je na 3 uur in totaal, level 5 na 10 uur en level 10 na 45 uur.
+
 ### TODO-lijsten
 
 TODO's zijn eenmalig, taken herhalen. Ieder account heeft een eigen lijst en het huishouden een gedeelde. Afgevinkte items blijven tot het einde van de dag zichtbaar. Op een persoonlijk dashboard kies je bij de widget welke lijst je ziet.

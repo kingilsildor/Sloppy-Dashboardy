@@ -14,6 +14,7 @@ import PointsWidget from '@/widgets/PointsWidget.vue';
 import QuoteWidget from '@/widgets/QuoteWidget.vue';
 import RecipeWidget from '@/widgets/RecipeWidget.vue';
 import RoomsWidget from '@/widgets/RoomsWidget.vue';
+import SkillsWidget from '@/widgets/SkillsWidget.vue';
 import TasksWidget from '@/widgets/TasksWidget.vue';
 import TimersWidget from '@/widgets/TimersWidget.vue';
 import ScopeSettingsForm from '@/widgets/ScopeSettingsForm.vue';
@@ -108,6 +109,12 @@ export const widgetRegistry: Record<WidgetType, WidgetDefinition> = {
     goals: {
         title: 'widgets.goals.title',
         component: GoalsWidget,
+        settingsForm: ScopeSettingsForm,
+        onlyChoosesProfile: true,
+    },
+    skills: {
+        title: 'widgets.skills.title',
+        component: SkillsWidget,
         settingsForm: ScopeSettingsForm,
         onlyChoosesProfile: true,
     },
