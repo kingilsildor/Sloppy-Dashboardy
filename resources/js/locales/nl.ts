@@ -18,6 +18,9 @@ export default {
         logout: 'Uitloggen',
         userMenu: 'Accountmenu van {name}',
     },
+    screensaver: {
+        wake: 'Tik om verder te gaan',
+    },
     profiles: {
         label: 'Dashboard kiezen',
         household: 'Huishouden',
@@ -185,6 +188,9 @@ export default {
             dark: 'Donker',
             system: 'Systeem',
             language: 'Taal',
+            screensaver: 'Screensaver na (alleen op dit apparaat)',
+            screensaverOff: 'Uit',
+            screensaverMinutes: '{minutes} minuten',
         },
         deleteAccount: {
             title: 'Account verwijderen',

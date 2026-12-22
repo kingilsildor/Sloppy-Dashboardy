@@ -20,6 +20,9 @@ const en: typeof nl = {
         logout: 'Log out',
         userMenu: 'Account menu for {name}',
     },
+    screensaver: {
+        wake: 'Tap to continue',
+    },
     profiles: {
         label: 'Choose a dashboard',
         household: 'Household',
@@ -187,6 +190,9 @@ const en: typeof nl = {
             dark: 'Dark',
             system: 'System',
             language: 'Language',
+            screensaver: 'Screensaver after (on this device only)',
+            screensaverOff: 'Off',
+            screensaverMinutes: '{minutes} minutes',
         },
         deleteAccount: {
             title: 'Delete account',

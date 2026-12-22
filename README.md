@@ -50,6 +50,10 @@ Alles wat van één persoon óf van het hele huishouden kan zijn, werkt op dezel
 2. Gebruik de trait `App\Concerns\BelongsToProfile` in het model.
 3. Haal gegevens op met `Model::query()->forProfile($profile)`. `Profile::active($request)` is het dashboard dat open staat.
 
+### Screensaver
+
+Na 15 minuten zonder aanraking vult de klok het scherm. Per apparaat aan te passen of uit te zetten bij Instellingen > Weergave.
+
 ### Taken
 
 Taken zijn gedeeld: iedereen met een account ziet dezelfde lijst. Zo werkt de planning:

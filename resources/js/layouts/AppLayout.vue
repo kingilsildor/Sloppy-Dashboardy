@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { Link } from '@inertiajs/vue3';
 import FlashToast from '@/components/FlashToast.vue';
+import ScreenSaver from '@/components/ScreenSaver.vue';
 import UserMenu from '@/components/UserMenu.vue';
 import { dashboard } from '@/routes';
 </script>
@@ -26,6 +27,7 @@ import { dashboard } from '@/routes';
     </div>
 
     <FlashToast />
+    <ScreenSaver />
 </template>
 
 <style lang="scss">
