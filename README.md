@@ -99,6 +99,10 @@ Planten die water nodig hebben, geven één melding per dag vanaf 9:00, zonder g
 
 Geluid duurt maximaal 5 minuten. Een browser speelt pas geluid af nadat de pagina één keer is aangeraakt: tik dus na het openen of herladen even op het scherm.
 
+### Nieuws
+
+De koppen komen uit de RSS-feeds van NOS, NU.nl, Tweakers en BBC News en worden tien minuten bewaard. Per widget kies je de bronnen. Een bron voeg je toe in `app/Enums/NewsSource.php`, `resources/js/types/news.ts` en `resources/js/widgets/newsSources.ts`.
+
 ### Een widget toevoegen
 
 1. Voeg het type toe aan `app/Enums/WidgetType.php`: afmetingen, standaardinstellingen en validatie.

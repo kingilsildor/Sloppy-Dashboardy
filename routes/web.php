@@ -5,6 +5,7 @@ use App\Http\Controllers\ActiveProfileController;
 use App\Http\Controllers\AlarmController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\GoalController;
+use App\Http\Controllers\NewsController;
 use App\Http\Controllers\PlantController;
 use App\Http\Controllers\PointController;
 use App\Http\Controllers\RecipeController;
@@ -48,6 +49,7 @@ Route::middleware(['auth', 'verified'])->group(function () {
     Route::get('widgets/{widget}/tasks', [TaskController::class, 'widget'])->whereNumber('widget')->name('widgets.tasks');
     Route::get('widgets/{widget}/accidents', [AccidentController::class, 'show'])->whereNumber('widget')->name('widgets.accidents');
     Route::post('widgets/{widget}/accidents', [AccidentController::class, 'store'])->whereNumber('widget')->name('widgets.accidents.store');
+    Route::get('widgets/{widget}/news', NewsController::class)->whereNumber('widget')->name('widgets.news');
     Route::get('widgets/{widget}/goals', [GoalController::class, 'widget'])->whereNumber('widget')->name('widgets.goals');
     Route::get('goals', [GoalController::class, 'index'])->name('goals.index');
     Route::post('goals', [GoalController::class, 'store'])->name('goals.store');

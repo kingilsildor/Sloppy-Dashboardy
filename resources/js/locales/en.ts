@@ -311,6 +311,14 @@ const en: typeof nl = {
             title: 'Facts of today',
             intro: 'Did you know?',
         },
+        news: {
+            title: 'News',
+            sources: 'Which sources?',
+            noSources: 'Choose at least one source.',
+            readMore: 'Read more on {source}',
+            loading: 'Loading news…',
+            failed: 'The news is unavailable right now. We will try again shortly.',
+        },
         quote: {
             title: 'Bear quote of the day',
             source: 'Bear',

@@ -1,3 +1,5 @@
+import type { NewsSource } from '@/types/news';
+
 export type ClockSettings = {
     showSeconds: boolean;
 };
@@ -10,6 +12,10 @@ export type WeatherLocation = {
 
 export type WeatherSettings = {
     location: WeatherLocation | null;
+};
+
+export type NewsSettings = {
+    sources: NewsSource[];
 };
 
 export type ScopeSettings = {
@@ -30,6 +36,7 @@ export type WidgetSettings = {
     recipe: never[];
     accidents: ScopeSettings;
     facts: never[];
+    news: NewsSettings;
 };
 
 export type WidgetType = keyof WidgetSettings;

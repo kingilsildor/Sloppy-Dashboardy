@@ -311,6 +311,14 @@ export default {
             title: 'Feitjes van vandaag',
             intro: 'Wist je dat?',
         },
+        news: {
+            title: 'Nieuws',
+            sources: 'Welke bronnen?',
+            noSources: 'Kies minstens één bron.',
+            readMore: 'Verder lezen op {source}',
+            loading: 'Nieuws ophalen…',
+            failed: 'Het nieuws is nu niet op te halen. We proberen het zo opnieuw.',
+        },
         quote: {
             title: 'Berenquote van de dag',
             source: 'Beer',

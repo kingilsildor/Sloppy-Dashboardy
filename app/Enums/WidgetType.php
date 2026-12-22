@@ -19,6 +19,7 @@ enum WidgetType: string
     case Recipe = 'recipe';
     case Accidents = 'accidents';
     case Facts = 'facts';
+    case News = 'news';
 
     /**
      * @return array{w: int, h: int, minW: int, minH: int}
@@ -39,6 +40,7 @@ enum WidgetType: string
             self::Recipe => ['w' => 4, 'h' => 2, 'minW' => 4, 'minH' => 2],
             self::Accidents => ['w' => 4, 'h' => 3, 'minW' => 3, 'minH' => 2],
             self::Facts => ['w' => 4, 'h' => 3, 'minW' => 4, 'minH' => 2],
+            self::News => ['w' => 5, 'h' => 3, 'minW' => 4, 'minH' => 2],
         };
     }
 
@@ -50,6 +52,7 @@ enum WidgetType: string
         return match ($this) {
             self::Clock => ['showSeconds' => false],
             self::Weather => ['location' => null],
+            self::News => ['sources' => [NewsSource::Nos->value]],
             self::Quote, self::Timers, self::Plants, self::Points, self::Rooms, self::Recipe, self::Facts => [],
             self::Tasks, self::Todos, self::Goals, self::Accidents => ['shared' => false],
         };
@@ -71,6 +74,11 @@ enum WidgetType: string
                 'settings.location.name' => ['required', 'string', 'max:255'],
                 'settings.location.latitude' => ['required', 'numeric', 'between:-90,90'],
                 'settings.location.longitude' => ['required', 'numeric', 'between:-180,180'],
+            ],
+            self::News => [
+                'settings' => ['required', 'array:sources'],
+                'settings.sources' => ['required', 'array', 'min:1'],
+                'settings.sources.*' => ['required', 'distinct', 'in:'.implode(',', array_column(NewsSource::cases(), 'value'))],
             ],
             self::Quote, self::Timers, self::Plants, self::Points, self::Rooms, self::Recipe, self::Facts => [
                 'settings' => ['present', 'array', 'size:0'],

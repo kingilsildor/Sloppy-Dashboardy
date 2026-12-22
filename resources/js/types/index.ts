@@ -2,6 +2,7 @@ export * from './accidents';
 export * from './alarms';
 export * from './auth';
 export * from './goals';
+export * from './news';
 export * from './plants';
 export * from './points';
 export * from './profiles';

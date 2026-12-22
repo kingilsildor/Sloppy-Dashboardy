@@ -32,6 +32,7 @@ Alles wat er uiteindelijk in moet komen, verdeeld in losse features. Stand op 22
 - P4: een teller voor days since last accident, met record, per persoon en voor het huishouden.
 - V2: elke dag twee andere feitjes, in het Nederlands en Engels.
 - F4: meerdere schermen per dashboard, om doorheen te vegen.
+- V3: koppen uit NOS, NU.nl, Tweakers en BBC News, per widget te kiezen.
 
 ## F: Fundament
 
@@ -60,7 +61,6 @@ Alles wat er uiteindelijk in moet komen, verdeeld in losse features. Stand op 22
 
 | Nr  | Feature                                  | Af als                                                                                                                                                                                                            | Eerst af |
 | --- | ---------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------- |
-| V3  | Nieuws                                   | De koppen uit gekozen bronnen verversen vanzelf.                                                                                                                                                                  | -        |
 | V4  | Nieuwe films, series en anime (Plex) `*` | Je ziet wat er nieuw is op Plex, voor jezelf of voor iedereen.                                                                                                                                                    | -        |
 | V5  | Muziek challenge                         | Een widget toont [Muziek maand](https://voeryou.nl/muziek) in een iframe: elke dag een genre met de volgende letter van het alfabet. De pagina ververst na middernacht en het genre blijft de hele dag hetzelfde. | vraag 3  |
 

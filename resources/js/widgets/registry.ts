@@ -5,6 +5,8 @@ import ClockSettingsForm from '@/widgets/ClockSettingsForm.vue';
 import ClockWidget from '@/widgets/ClockWidget.vue';
 import FactsWidget from '@/widgets/FactsWidget.vue';
 import GoalsWidget from '@/widgets/GoalsWidget.vue';
+import NewsSettingsForm from '@/widgets/NewsSettingsForm.vue';
+import NewsWidget from '@/widgets/NewsWidget.vue';
 import PlantsWidget from '@/widgets/PlantsWidget.vue';
 import PointsWidget from '@/widgets/PointsWidget.vue';
 import QuoteWidget from '@/widgets/QuoteWidget.vue';
@@ -64,6 +66,11 @@ export const widgetRegistry: Record<WidgetType, WidgetDefinition> = {
     facts: {
         title: 'widgets.facts.title',
         component: FactsWidget,
+    },
+    news: {
+        title: 'widgets.news.title',
+        component: NewsWidget,
+        settingsForm: NewsSettingsForm,
     },
     quote: {
         title: 'widgets.quote.title',
