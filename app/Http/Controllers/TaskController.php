@@ -2,11 +2,14 @@
 
 namespace App\Http\Controllers;
 
+use App\Enums\WidgetType;
 use App\Http\Requests\Tasks\TaskRequest;
 use App\Models\Task;
 use App\Services\TaskOverview;
+use App\Support\Profile;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\RedirectResponse;
+use Illuminate\Http\Request;
 use Inertia\Inertia;
 use Inertia\Response;
 
@@ -30,11 +33,15 @@ class TaskController extends Controller
         ]);
     }
 
-    public function today(TaskOverview $overview): JsonResponse
+    public function widget(Request $request, TaskOverview $overview, int $widget): JsonResponse
     {
+        $widget = Profile::active($request)->widgets()->where('type', WidgetType::Tasks)->findOrFail($widget);
+        $profile = $widget->settings['shared'] ? Profile::household() : $widget->profile();
+
         return response()->json([
-            'tasks' => $overview->openTasks(),
-            'completions' => $overview->completionsOfToday(),
+            'profile' => $profile->summary(),
+            'tasks' => $overview->openTasks($profile),
+            'completions' => $overview->completionsOfToday($profile),
             'members' => $overview->members(),
         ]);
     }

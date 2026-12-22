@@ -27,6 +27,7 @@ Alles wat er uiteindelijk in moet komen, verdeeld in losse features. Stand op 22
 - P1: punten per persoon, naar de zwaarte van taken en inclusief de geschiedenis.
 - P2: doelen en achievements, per persoon en voor het huishouden.
 - T2: taken per kamer, met per kamer hoe vies het is.
+- T3: eigen taken per persoon, naast die van het huishouden.
 
 ## F: Fundament
 
@@ -41,12 +42,11 @@ Alles wat er uiteindelijk in moet komen, verdeeld in losse features. Stand op 22
 
 ## T: Taken en huishouden
 
-| Nr  | Feature                                | Af als                                                                  | Eerst af |
-| --- | -------------------------------------- | ----------------------------------------------------------------------- | -------- |
-| T3  | Huishoudtaken per persoon `*` (Sweepy) | Iedereen ziet de eigen taken apart, naast die van het huishouden.       | -        |
-| T5  | Recepten                               | Er is een pagina met recepten en een widget die er een toont.           | -        |
-| T6  | Agenda                                 | De afspraken van vandaag en de komende dagen staan in een widget.       | -        |
-| T7  | Afval(wijzer)                          | Je ziet welke bak wanneer buiten moet, met een melding de avond ervoor. | -        |
+| Nr  | Feature       | Af als                                                                  | Eerst af |
+| --- | ------------- | ----------------------------------------------------------------------- | -------- |
+| T5  | Recepten      | Er is een pagina met recepten en een widget die er een toont.           | -        |
+| T6  | Agenda        | De afspraken van vandaag en de komende dagen staan in een widget.       | -        |
+| T7  | Afval(wijzer) | Je ziet welke bak wanneer buiten moet, met een melding de avond ervoor. | -        |
 
 ## P: Punten en voortgang
 
@@ -97,8 +97,8 @@ Deze groep wacht op Home Assistant, en dat duurt nog lang. Tot die tijd pakken w
 ## Voorgestelde volgorde
 
 1. F4, zodra het scherm vol raakt.
-2. T2 en T3, om Sweepy af te maken.
-3. T7, zodra de bron voor jullie gemeente bekend is.
+2. T7, zodra de bron voor jullie gemeente bekend is.
+3. T5 en T6, die nergens op wachten.
 4. H1 t/m H8 pas als Home Assistant er is.
 
 V2 en P4 zijn klein en kunnen er altijd tussendoor.

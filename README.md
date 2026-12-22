@@ -63,6 +63,10 @@ Taken zijn gedeeld: iedereen met een account ziet dezelfde lijst. Zo werkt de pl
 - Bij 'om de beurt' is degene aan de beurt die de taak het langst niet heeft gedaan.
 - Alleen de laatste keer van een taak kun je ongedaan maken. De geschiedenis staat in `task_completions` en blijft bewaard als je een taak of account verwijdert.
 
+### Taken per persoon
+
+De pagina Taken en de widget tonen alles van het huishouden of alleen wat van één persoon is: taken die vast op naam staan en taken waarvoor die persoon nu aan de beurt is. Taken voor 'wie tijd heeft' staan alleen bij het huishouden.
+
 ### Kamers
 
 Een taak kan bij een kamer horen. Hoe vies een kamer is, wordt niet opgeslagen maar berekend uit de taken: een taak is schoon als hij net gedaan is en vies op de dag dat hij weer moet. Zware taken tellen zwaarder mee, met dezelfde punten als bij het scorebord.

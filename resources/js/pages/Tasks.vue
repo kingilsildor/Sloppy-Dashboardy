@@ -1,9 +1,11 @@
 <script setup lang="ts">
 import { Head, router, usePoll } from '@inertiajs/vue3';
 import { Pencil } from '@lucide/vue';
-import { ref } from 'vue';
+import { computed, ref } from 'vue';
+import { useI18n } from 'vue-i18n';
 import BaseButton from '@/components/BaseButton.vue';
 import BaseDialog from '@/components/BaseDialog.vue';
+import ChoiceGroup from '@/components/ChoiceGroup.vue';
 import TaskCompletionDialog from '@/components/TaskCompletionDialog.vue';
 import TaskCompletionItem from '@/components/TaskCompletionItem.vue';
 import TaskForm from '@/components/TaskForm.vue';
@@ -11,7 +13,7 @@ import TaskItem from '@/components/TaskItem.vue';
 import { destroy } from '@/routes/tasks';
 import type { HouseholdMember, Room, Task, TaskCompletion } from '@/types';
 
-defineProps<{
+const props = defineProps<{
     tasks: Task[];
     completions: TaskCompletion[];
     members: HouseholdMember[];
@@ -19,6 +21,8 @@ defineProps<{
     today: string;
 }>();
 
+const { t } = useI18n();
+const selectedMember = ref('household');
 const isAdding = ref(false);
 const completingTask = ref<Task | null>(null);
 const editedTask = ref<Task | null>(null);
@@ -26,6 +30,21 @@ const removedTask = ref<Task | null>(null);
 const isRemoving = ref(false);
 
 usePoll(60_000);
+
+const memberOptions = computed(() => [
+    { value: 'household', label: t('profiles.household') },
+    ...props.members.map(({ id, name }) => ({
+        value: String(id),
+        label: name,
+    })),
+]);
+const visibleTasks = computed(() =>
+    selectedMember.value === 'household'
+        ? props.tasks
+        : props.tasks.filter(
+              ({ assignee }) => String(assignee?.id) === selectedMember.value,
+          ),
+);
 
 const askToRemove = () => {
     removedTask.value = editedTask.value;
@@ -57,13 +76,22 @@ const removeTask = (task: Task) =>
         <section class="tasks-page__panel">
             <h1>{{ $t('tasks.title') }}</h1>
 
-            <p v-if="tasks.length === 0" class="tasks-page__empty">
-                {{ $t('tasks.empty') }}
+            <ChoiceGroup
+                v-model="selectedMember"
+                name="member"
+                :legend="$t('profiles.scope')"
+                :options="memberOptions"
+            />
+
+            <p v-if="visibleTasks.length === 0" class="tasks-page__empty">
+                {{
+                    $t(tasks.length === 0 ? 'tasks.empty' : 'tasks.emptyPerson')
+                }}
             </p>
 
             <ul v-else class="tasks-page__list">
                 <li
-                    v-for="task in tasks"
+                    v-for="task in visibleTasks"
                     :key="task.id"
                     class="tasks-page__row"
                 >

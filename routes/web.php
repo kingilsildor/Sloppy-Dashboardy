@@ -42,6 +42,7 @@ Route::middleware(['auth', 'verified'])->group(function () {
     Route::post('plants', [PlantController::class, 'store'])->name('plants.store');
     Route::get('points', [PointController::class, 'index'])->name('points.index');
     Route::get('points/list', [PointController::class, 'list'])->name('points.list');
+    Route::get('widgets/{widget}/tasks', [TaskController::class, 'widget'])->whereNumber('widget')->name('widgets.tasks');
     Route::get('widgets/{widget}/goals', [GoalController::class, 'widget'])->whereNumber('widget')->name('widgets.goals');
     Route::get('goals', [GoalController::class, 'index'])->name('goals.index');
     Route::post('goals', [GoalController::class, 'store'])->name('goals.store');
@@ -67,7 +68,6 @@ Route::middleware(['auth', 'verified'])->group(function () {
         Route::delete('todos/{todo}', [TodoController::class, 'destroy'])->whereNumber('todo')->name('todos.destroy');
 
         Route::get('tasks', [TaskController::class, 'index'])->name('tasks.index');
-        Route::get('tasks/today', [TaskController::class, 'today'])->name('tasks.today');
         Route::post('tasks', [TaskController::class, 'store'])->name('tasks.store');
         Route::patch('tasks/{task}', [TaskController::class, 'update'])->whereNumber('task')->name('tasks.update');
         Route::delete('tasks/{task}', [TaskController::class, 'destroy'])->whereNumber('task')->name('tasks.destroy');

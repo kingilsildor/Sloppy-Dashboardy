@@ -6,8 +6,10 @@ use App\Models\Room;
 use App\Models\Task;
 use App\Models\TaskCompletion;
 use App\Models\User;
+use App\Support\Profile;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Collection;
+use Illuminate\Support\Collection as BaseCollection;
 
 class TaskOverview
 {
@@ -52,9 +54,9 @@ class TaskOverview
     /**
      * @return list<array<string, mixed>>
      */
-    public function openTasks(): array
+    public function openTasks(Profile $profile): array
     {
-        return $this->summarizeTasks(Task::query()->whereDate('due_on', '<=', Task::today()->toDateString()));
+        return $this->summarizeTasks(Task::query()->whereDate('due_on', '<=', Task::today()->toDateString()), $profile->user);
     }
 
     /**
@@ -68,22 +70,24 @@ class TaskOverview
     /**
      * @return list<array<string, mixed>>
      */
-    public function completionsOfToday(): array
+    public function completionsOfToday(Profile $profile): array
     {
         $startOfDay = now(config()->string('app.household_timezone'))->startOfDay()->utc();
 
-        return $this->summarizeCompletions(TaskCompletion::query()->where('completed_at', '>=', $startOfDay));
+        return $this->summarizeCompletions(TaskCompletion::query()
+            ->where('completed_at', '>=', $startOfDay)
+            ->when($profile->user, fn (Builder $query) => $query->where('user_id', $profile->user?->id)));
     }
 
     /**
      * @param  Builder<Task>  $query
      * @return list<array<string, mixed>>
      */
-    private function summarizeTasks(Builder $query): array
+    private function summarizeTasks(Builder $query, ?User $assignedTo = null): array
     {
         $tasks = $query->with(['assignedUser', 'latestCompletion', 'room'])->orderBy('due_on')->orderBy('title')->get();
 
-        return array_values($tasks->map(function (Task $task) {
+        return array_values($tasks->toBase()->map(function (Task $task) {
             $assignee = $task->assignee($this->members);
 
             return [
@@ -99,7 +103,7 @@ class TaskOverview
                 'room' => $task->room?->only(['id', 'name']),
                 'assignee' => $assignee ? $this->summarizeMember($assignee) : null,
             ];
-        })->all());
+        })->when($assignedTo, fn (BaseCollection $tasks) => $tasks->where('assignee.id', $assignedTo?->id))->all());
     }
 
     /**

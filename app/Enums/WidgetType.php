@@ -44,8 +44,8 @@ enum WidgetType: string
         return match ($this) {
             self::Clock => ['showSeconds' => false],
             self::Weather => ['location' => null],
-            self::Tasks, self::Quote, self::Timers, self::Plants, self::Points, self::Rooms => [],
-            self::Todos, self::Goals => ['shared' => false],
+            self::Quote, self::Timers, self::Plants, self::Points, self::Rooms => [],
+            self::Tasks, self::Todos, self::Goals => ['shared' => false],
         };
     }
 
@@ -66,10 +66,10 @@ enum WidgetType: string
                 'settings.location.latitude' => ['required', 'numeric', 'between:-90,90'],
                 'settings.location.longitude' => ['required', 'numeric', 'between:-180,180'],
             ],
-            self::Tasks, self::Quote, self::Timers, self::Plants, self::Points, self::Rooms => [
+            self::Quote, self::Timers, self::Plants, self::Points, self::Rooms => [
                 'settings' => ['present', 'array', 'size:0'],
             ],
-            self::Todos, self::Goals => [
+            self::Tasks, self::Todos, self::Goals => [
                 'settings' => ['required', 'array:shared'],
                 'settings.shared' => ['required', 'boolean'],
             ],

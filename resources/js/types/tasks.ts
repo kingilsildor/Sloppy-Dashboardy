@@ -1,3 +1,4 @@
+import type { Profile } from '@/types/profiles';
 import type { Room } from '@/types/rooms';
 
 export type HouseholdMember = {
@@ -34,6 +35,7 @@ export type TaskCompletion = {
 };
 
 export type TasksOfToday = {
+    profile: Profile;
     tasks: Task[];
     completions: TaskCompletion[];
     members: HouseholdMember[];

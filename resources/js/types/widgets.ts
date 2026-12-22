@@ -19,7 +19,7 @@ export type ScopeSettings = {
 export type WidgetSettings = {
     clock: ClockSettings;
     weather: WeatherSettings;
-    tasks: never[];
+    tasks: ScopeSettings;
     todos: ScopeSettings;
     quote: never[];
     timers: never[];

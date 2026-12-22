@@ -1,24 +1,33 @@
 <script setup lang="ts">
-import { computed, ref, useTemplateRef } from 'vue';
+import { computed, ref, useTemplateRef, watch } from 'vue';
 import TaskCompletionDialog from '@/components/TaskCompletionDialog.vue';
 import TaskCompletionItem from '@/components/TaskCompletionItem.vue';
 import TaskItem from '@/components/TaskItem.vue';
 import WidgetHeader from '@/components/WidgetHeader.vue';
 import { useElementSize } from '@/composables/useElementSize';
 import { usePolledJson } from '@/composables/usePolledJson';
-import { index, today } from '@/routes/tasks';
-import type { Task, TasksOfToday } from '@/types';
+import { index } from '@/routes/tasks';
+import { tasks } from '@/routes/widgets';
+import type { Task, TasksOfToday, Widget } from '@/types';
 
 const ITEM_HEIGHT = 50;
 const GAP = 4;
 const TWO_COLUMNS_WIDTH = 600;
 
+const props = defineProps<{
+    widget: Widget<'tasks'>;
+}>();
+
 const { data, hasFailed, start } = usePolledJson<TasksOfToday>(
-    today.url(),
+    tasks.url(props.widget.id),
     60_000,
 );
 
-void start();
+watch(
+    () => props.widget.settings.shared,
+    () => void start(),
+    { immediate: true },
+);
 
 const list = useTemplateRef('list');
 const { width, height } = useElementSize(list);
@@ -52,7 +61,13 @@ const completingTask = ref<Task | null>(null);
     <div class="tasks-widget">
         <WidgetHeader
             :href="index.url()"
-            :title="$t('widgets.tasks.title')"
+            :title="
+                data?.profile.name
+                    ? $t('widgets.tasks.personalTitle', {
+                          name: data.profile.name,
+                      })
+                    : $t('widgets.tasks.title')
+            "
             :link-text="
                 hiddenCount > 0
                     ? $t('widgets.tasks.more', hiddenCount)

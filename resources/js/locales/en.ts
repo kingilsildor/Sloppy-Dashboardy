@@ -134,6 +134,7 @@ const en: typeof nl = {
         edit: 'Edit task',
         editTask: 'Edit {task}',
         empty: 'There are no tasks yet. Add the first one.',
+        emptyPerson: 'This person has no tasks of their own right now.',
         completeTask: 'Mark {task} as done',
         doneForToday: '{task} is done for today',
         whoDidIt: 'Who did it?',
@@ -213,6 +214,7 @@ const en: typeof nl = {
         },
         tasks: {
             title: 'Tasks',
+            personalTitle: 'Tasks for {name}',
             all: 'All tasks',
             more: '1 more task | {count} more tasks',
             done: 'Everything is done for today.',

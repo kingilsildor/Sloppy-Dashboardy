@@ -132,6 +132,7 @@ export default {
         edit: 'Taak wijzigen',
         editTask: '{task} wijzigen',
         empty: 'Er zijn nog geen taken. Voeg de eerste toe.',
+        emptyPerson: 'Deze persoon heeft nu geen eigen taken.',
         completeTask: '{task} afvinken',
         doneForToday: '{task} is vandaag gedaan',
         whoDidIt: 'Wie heeft het gedaan?',
@@ -212,6 +213,7 @@ export default {
         },
         tasks: {
             title: 'Taken',
+            personalTitle: 'Taken van {name}',
             all: 'Alle taken',
             more: 'Nog 1 taak | Nog {count} taken',
             done: 'Alles is gedaan voor vandaag.',

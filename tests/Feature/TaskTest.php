@@ -7,6 +7,7 @@ use App\Enums\TaskRecurrence;
 use App\Models\Task;
 use App\Models\TaskCompletion;
 use App\Models\User;
+use App\Models\Widget;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Testing\TestResponse;
 use Inertia\Testing\AssertableInertia as Assert;
@@ -20,12 +21,15 @@ class TaskTest extends TestCase
 
     private User $user;
 
+    private Widget $widget;
+
     protected function setUp(): void
     {
         parent::setUp();
 
         $this->travelTo('2026-12-23 12:00:00');
         $this->user = User::factory()->create(['name' => 'Anna']);
+        $this->widget = Widget::factory()->for($this->user)->create(['type' => 'tasks', 'settings' => ['shared' => true]]);
         $this->actingAs($this->user);
     }
 
@@ -128,7 +132,7 @@ class TaskTest extends TestCase
         Task::factory()->create(['due_on' => '2026-12-23']);
         Task::factory()->create(['due_on' => '2026-12-24']);
 
-        $this->getJson(route('tasks.today'))
+        $this->getJson(route('widgets.tasks', $this->widget))
             ->assertJsonCount(2, 'tasks')
             ->assertJsonPath('tasks.0.daysUntilDue', -2)
             ->assertJsonPath('tasks.1.daysUntilDue', 0);
@@ -138,17 +142,17 @@ class TaskTest extends TestCase
     {
         $this->travelTo('2026-12-23 22:30:00');
         $task = Task::factory()->create(['due_on' => '2026-12-23']);
-        $this->getJson(route('tasks.today'))->assertJsonPath('tasks.0.daysUntilDue', 0);
+        $this->getJson(route('widgets.tasks', $this->widget))->assertJsonPath('tasks.0.daysUntilDue', 0);
 
         $this->travelTo('2026-12-23 23:30:00');
-        $this->getJson(route('tasks.today'))->assertJsonPath('tasks.0.daysUntilDue', -1);
+        $this->getJson(route('widgets.tasks', $this->widget))->assertJsonPath('tasks.0.daysUntilDue', -1);
 
         $this->complete($task, $this->user);
         $this->assertSame('2026-12-25', $task->refresh()->due_on->toDateString());
-        $this->getJson(route('tasks.today'))->assertJsonCount(1, 'completions');
+        $this->getJson(route('widgets.tasks', $this->widget))->assertJsonCount(1, 'completions');
 
         $this->travelTo('2026-12-24 23:30:00');
-        $this->getJson(route('tasks.today'))->assertJsonCount(0, 'completions');
+        $this->getJson(route('widgets.tasks', $this->widget))->assertJsonCount(0, 'completions');
     }
 
     public function test_the_chosen_person_is_recorded_instead_of_the_logged_in_user(): void
@@ -210,6 +214,40 @@ class TaskTest extends TestCase
 
         $bob->delete();
         $this->assertTurn($this->user);
+    }
+
+    public function test_the_widget_shows_the_personal_or_the_household_tasks(): void
+    {
+        $bob = User::factory()->create();
+        $own = Task::factory()->create(['title' => 'Eigen', 'assignment' => TaskAssignment::Person, 'assigned_user_id' => $this->user->id]);
+        $turn = Task::factory()->create(['title' => 'Om de beurt', 'assignment' => TaskAssignment::Rotation]);
+        Task::factory()->create(['title' => 'Van Bob', 'assignment' => TaskAssignment::Person, 'assigned_user_id' => $bob->id]);
+        $anyone = Task::factory()->create(['title' => 'Wie tijd heeft']);
+
+        $this->getJson(route('widgets.tasks', $this->widget))->assertJsonCount(4, 'tasks')->assertJsonPath('profile.id', null);
+
+        $this->patch(route('widgets.update', $this->widget), ['settings' => ['shared' => false]])->assertSessionHasNoErrors();
+        $this->getJson(route('widgets.tasks', $this->widget))
+            ->assertJsonCount(2, 'tasks')
+            ->assertJsonPath('tasks.0.id', $own->id)
+            ->assertJsonPath('tasks.1.id', $turn->id)
+            ->assertJsonPath('profile.id', $this->user->id);
+
+        $this->complete($turn, $this->user);
+        $this->complete($anyone, $bob);
+        $this->getJson(route('widgets.tasks', $this->widget))
+            ->assertJsonCount(1, 'tasks')
+            ->assertJsonCount(1, 'completions')
+            ->assertJsonPath('completions.0.title', 'Om de beurt');
+    }
+
+    public function test_existing_task_widgets_keep_showing_the_household(): void
+    {
+        $this->widget->update(['settings' => []]);
+
+        (require database_path('migrations/2026_12_23_030000_add_scope_to_task_widgets.php'))->up();
+
+        $this->assertSame(['shared' => true], $this->widget->refresh()->settings);
     }
 
     public function test_a_completion_can_be_undone(): void
@@ -278,7 +316,7 @@ class TaskTest extends TestCase
         auth()->logout();
 
         $this->get(route('tasks.index'))->assertRedirect(route('login'));
-        $this->getJson(route('tasks.today'))->assertUnauthorized();
+        $this->getJson(route('widgets.tasks', $this->widget))->assertUnauthorized();
         $this->post(route('tasks.store'), $this->input())->assertRedirect(route('login'));
         $this->patch(route('tasks.update', $task), $this->input())->assertRedirect(route('login'));
         $this->delete(route('tasks.destroy', $task))->assertRedirect(route('login'));

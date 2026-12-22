@@ -35,6 +35,8 @@ export const widgetRegistry: Record<WidgetType, WidgetDefinition> = {
     tasks: {
         title: 'widgets.tasks.title',
         component: TasksWidget,
+        settingsForm: ScopeSettingsForm,
+        onlyChoosesProfile: true,
     },
     rooms: {
         title: 'widgets.rooms.title',
