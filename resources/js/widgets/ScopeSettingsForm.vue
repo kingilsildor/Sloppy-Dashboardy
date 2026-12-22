@@ -3,17 +3,17 @@ import { computed, ref } from 'vue';
 import { useI18n } from 'vue-i18n';
 import BaseButton from '@/components/BaseButton.vue';
 import ChoiceGroup from '@/components/ChoiceGroup.vue';
-import type { TodosSettings } from '@/types';
+import type { ScopeSettings } from '@/types';
 
 type Scope = 'personal' | 'household';
 
 const props = defineProps<{
-    settings: TodosSettings;
+    settings: ScopeSettings;
     isSaving: boolean;
 }>();
 
 const emit = defineEmits<{
-    save: [settings: TodosSettings];
+    save: [settings: ScopeSettings];
 }>();
 
 const { t } = useI18n();
@@ -33,7 +33,7 @@ const options = computed<{ value: Scope; label: string }[]>(() => [
         <ChoiceGroup
             v-model="scope"
             name="scope"
-            :legend="$t('widgets.todos.scope')"
+            :legend="$t('profiles.scope')"
             :options="options"
         />
 

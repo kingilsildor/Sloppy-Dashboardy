@@ -10,6 +10,7 @@ import {
 import { computed } from 'vue';
 import { getInitials } from '@/composables/useInitials';
 import { logout } from '@/routes';
+import { index as goals } from '@/routes/goals';
 import { index as plants } from '@/routes/plants';
 import { index as points } from '@/routes/points';
 import { edit } from '@/routes/profile';
@@ -66,6 +67,12 @@ const submitLogout = () => {
                 <DropdownMenuItem as-child>
                     <Link :href="points()" class="menu__item">
                         {{ $t('nav.points') }}
+                    </Link>
+                </DropdownMenuItem>
+
+                <DropdownMenuItem as-child>
+                    <Link :href="goals()" class="menu__item">
+                        {{ $t('nav.goals') }}
                     </Link>
                 </DropdownMenuItem>
 

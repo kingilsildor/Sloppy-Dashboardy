@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Enums\TaskWeight;
 use Carbon\CarbonImmutable;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Model;
@@ -24,6 +25,11 @@ use Illuminate\Support\Facades\DB;
 class TaskCompletion extends Model
 {
     public $timestamps = false;
+
+    public function earnedPoints(): int
+    {
+        return $this->points ?? TaskWeight::Normal->points();
+    }
 
     public function canBeUndone(): bool
     {

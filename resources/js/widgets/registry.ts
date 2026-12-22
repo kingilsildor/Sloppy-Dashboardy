@@ -2,12 +2,13 @@ import type { Component } from 'vue';
 import type { WidgetType } from '@/types';
 import ClockSettingsForm from '@/widgets/ClockSettingsForm.vue';
 import ClockWidget from '@/widgets/ClockWidget.vue';
+import GoalsWidget from '@/widgets/GoalsWidget.vue';
 import PlantsWidget from '@/widgets/PlantsWidget.vue';
 import PointsWidget from '@/widgets/PointsWidget.vue';
 import QuoteWidget from '@/widgets/QuoteWidget.vue';
 import TasksWidget from '@/widgets/TasksWidget.vue';
 import TimersWidget from '@/widgets/TimersWidget.vue';
-import TodosSettingsForm from '@/widgets/TodosSettingsForm.vue';
+import ScopeSettingsForm from '@/widgets/ScopeSettingsForm.vue';
 import TodosWidget from '@/widgets/TodosWidget.vue';
 import WeatherSettingsForm from '@/widgets/WeatherSettingsForm.vue';
 import WeatherWidget from '@/widgets/WeatherWidget.vue';
@@ -37,7 +38,7 @@ export const widgetRegistry: Record<WidgetType, WidgetDefinition> = {
     todos: {
         title: 'widgets.todos.title',
         component: TodosWidget,
-        settingsForm: TodosSettingsForm,
+        settingsForm: ScopeSettingsForm,
         onlyChoosesProfile: true,
     },
     quote: {
@@ -55,5 +56,11 @@ export const widgetRegistry: Record<WidgetType, WidgetDefinition> = {
     points: {
         title: 'widgets.points.title',
         component: PointsWidget,
+    },
+    goals: {
+        title: 'widgets.goals.title',
+        component: GoalsWidget,
+        settingsForm: ScopeSettingsForm,
+        onlyChoosesProfile: true,
     },
 };

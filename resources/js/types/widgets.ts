@@ -12,7 +12,7 @@ export type WeatherSettings = {
     location: WeatherLocation | null;
 };
 
-export type TodosSettings = {
+export type ScopeSettings = {
     shared: boolean;
 };
 
@@ -20,11 +20,12 @@ export type WidgetSettings = {
     clock: ClockSettings;
     weather: WeatherSettings;
     tasks: never[];
-    todos: TodosSettings;
+    todos: ScopeSettings;
     quote: never[];
     timers: never[];
     plants: never[];
     points: never[];
+    goals: ScopeSettings;
 };
 
 export type WidgetType = keyof WidgetSettings;

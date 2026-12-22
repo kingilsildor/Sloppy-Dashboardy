@@ -3,6 +3,7 @@
 use App\Http\Controllers\ActiveProfileController;
 use App\Http\Controllers\AlarmController;
 use App\Http\Controllers\DashboardController;
+use App\Http\Controllers\GoalController;
 use App\Http\Controllers\PlantController;
 use App\Http\Controllers\PointController;
 use App\Http\Controllers\ReminderController;
@@ -40,6 +41,9 @@ Route::middleware(['auth', 'verified'])->group(function () {
     Route::post('plants', [PlantController::class, 'store'])->name('plants.store');
     Route::get('points', [PointController::class, 'index'])->name('points.index');
     Route::get('points/list', [PointController::class, 'list'])->name('points.list');
+    Route::get('widgets/{widget}/goals', [GoalController::class, 'widget'])->whereNumber('widget')->name('widgets.goals');
+    Route::get('goals', [GoalController::class, 'index'])->name('goals.index');
+    Route::post('goals', [GoalController::class, 'store'])->name('goals.store');
     Route::get('reminders', [ReminderController::class, 'index'])->name('reminders.index');
 
     Route::missing(TaskController::missing(...))->group(function () {
@@ -48,6 +52,8 @@ Route::middleware(['auth', 'verified'])->group(function () {
         Route::patch('plants/{plant}', [PlantController::class, 'update'])->whereNumber('plant')->name('plants.update');
         Route::delete('plants/{plant}', [PlantController::class, 'destroy'])->whereNumber('plant')->name('plants.destroy');
         Route::post('plants/{plant}/water', [PlantController::class, 'water'])->whereNumber('plant')->name('plants.water');
+        Route::patch('goals/{goal}', [GoalController::class, 'update'])->whereNumber('goal')->name('goals.update');
+        Route::delete('goals/{goal}', [GoalController::class, 'destroy'])->whereNumber('goal')->name('goals.destroy');
         Route::post('reminders/{reminder}/snooze', [ReminderController::class, 'snooze'])->whereNumber('reminder')->name('reminders.snooze');
         Route::delete('reminders/{reminder}', [ReminderController::class, 'destroy'])->whereNumber('reminder')->name('reminders.destroy');
 
