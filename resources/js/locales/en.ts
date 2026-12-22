@@ -19,9 +19,15 @@ const en: typeof nl = {
         logout: 'Log out',
         userMenu: 'Account menu for {name}',
     },
+    profiles: {
+        label: 'Choose a dashboard',
+        household: 'Household',
+    },
     dashboard: {
         title: 'Dashboard',
         empty: 'Your dashboard is still empty. Add your first widget.',
+        emptyHousehold:
+            'The household dashboard is still empty. Add the first widget.',
         edit: 'Edit',
         done: 'Done',
         add: 'Add widget',

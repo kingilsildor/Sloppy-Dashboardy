@@ -6,6 +6,7 @@ use App\Concerns\PasswordValidationRules;
 use App\Concerns\ProfileValidationRules;
 use App\Enums\WidgetType;
 use App\Models\User;
+use App\Support\Profile;
 use Illuminate\Support\Facades\Validator;
 use Laravel\Fortify\Contracts\CreatesNewUsers;
 
@@ -33,8 +34,9 @@ class CreateNewUser implements CreatesNewUsers
             'password' => $input['password'],
         ]);
 
-        $user->addWidget(WidgetType::Clock);
-        $user->addWidget(WidgetType::Weather);
+        $profile = Profile::of($user);
+        $profile->addWidget(WidgetType::Clock);
+        $profile->addWidget(WidgetType::Weather);
 
         return $user;
     }

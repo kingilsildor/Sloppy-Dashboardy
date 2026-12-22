@@ -10,12 +10,15 @@ import {
 } from 'reka-ui';
 import { ref } from 'vue';
 import BaseButton from '@/components/BaseButton.vue';
+import ProfileSwitcher from '@/components/ProfileSwitcher.vue';
 import WidgetGrid from '@/components/WidgetGrid.vue';
 import { store } from '@/routes/widgets';
-import type { Widget, WidgetType } from '@/types';
+import type { Profile, Widget, WidgetType } from '@/types';
 import { widgetRegistry } from '@/widgets/registry';
 
 defineProps<{
+    profiles: Profile[];
+    activeProfile: Profile;
     widgets: Widget[];
     widgetTypes: WidgetType[];
     columns: number;
@@ -41,6 +44,10 @@ const addWidget = (type: WidgetType) =>
 
     <div class="dashboard">
         <h1 class="visually-hidden">{{ $t('dashboard.title') }}</h1>
+
+        <Teleport to="#app-header-profiles" defer>
+            <ProfileSwitcher :profiles="profiles" :active="activeProfile" />
+        </Teleport>
 
         <Teleport to="#app-header-actions" defer>
             <DropdownMenuRoot v-if="isEditing || widgets.length === 0">
@@ -81,7 +88,11 @@ const addWidget = (type: WidgetType) =>
         </Teleport>
 
         <p v-if="widgets.length === 0" class="dashboard__empty">
-            {{ $t('dashboard.empty') }}
+            {{
+                activeProfile.id === null
+                    ? $t('dashboard.emptyHousehold')
+                    : $t('dashboard.empty')
+            }}
         </p>
         <WidgetGrid
             v-else

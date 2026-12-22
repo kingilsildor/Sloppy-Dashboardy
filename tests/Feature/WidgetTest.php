@@ -154,6 +154,36 @@ class WidgetTest extends TestCase
         $this->assertModelMissing($widget);
     }
 
+    public function test_household_widgets_are_shared_between_accounts(): void
+    {
+        [$first, $second] = User::factory()->count(2)->create();
+        Widget::factory()->for($first)->create();
+
+        $this->actingAs($first)->put(route('profile.activate'), ['user_id' => null])->assertRedirect(route('dashboard'));
+        $this->post(route('widgets.store'), ['type' => 'clock'])->assertSessionHasNoErrors();
+        $widget = Widget::query()->whereNull('user_id')->sole();
+
+        $this->flushSession();
+        $this->actingAs($second)->put(route('profile.activate'), ['user_id' => null]);
+
+        $this->get(route('dashboard'))->assertInertia(fn (Assert $page) => $page
+            ->where('activeProfile.id', null)
+            ->has('widgets', 1)
+            ->where('widgets.0.id', $widget->id));
+
+        $this->put(route('profile.activate'), ['user_id' => $second->id]);
+        $this->get(route('dashboard'))->assertInertia(fn (Assert $page) => $page->has('widgets', 0));
+    }
+
+    public function test_household_widgets_stay_when_an_account_is_removed(): void
+    {
+        $widget = Widget::factory()->household()->create();
+
+        User::factory()->create()->delete();
+
+        $this->assertModelExists($widget);
+    }
+
     public function test_guests_cannot_add_widgets(): void
     {
         $this->post(route('widgets.store'), ['type' => WidgetType::Clock->value])->assertRedirect(route('login'));

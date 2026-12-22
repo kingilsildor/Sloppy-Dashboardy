@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\ActiveProfileController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\TaskCompletionController;
 use App\Http\Controllers\TaskController;
@@ -11,6 +12,7 @@ Route::redirect('/', '/dashboard')->name('home');
 
 Route::middleware(['auth', 'verified'])->group(function () {
     Route::get('dashboard', DashboardController::class)->name('dashboard');
+    Route::put('profile/active', ActiveProfileController::class)->name('profile.activate');
 
     Route::put('widgets/layout', [WidgetController::class, 'layout'])->name('widgets.layout');
     Route::post('widgets', [WidgetController::class, 'store'])->name('widgets.store');

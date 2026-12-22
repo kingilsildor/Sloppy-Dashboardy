@@ -38,6 +38,10 @@ Registreren staat standaard uit. Zet `REGISTRATION_ENABLED=true` in `.env`, maak
 
 SCSS staat in `resources/scss` (kleuren en maten in `_tokens.scss`) en in de `<style lang="scss">` van elk Vue-component. Vertalingen staan in `resources/js/locales` en `lang`.
 
+### Dashboards
+
+Het huishouden heeft een gedeeld dashboard en elk account een eigen. Bovenin wissel je daartussen; de keuze blijft staan tot je weer wisselt. Een widget zonder `user_id` hoort bij het huishouden.
+
 ### Taken
 
 Taken zijn gedeeld: iedereen met een account ziet dezelfde lijst. Zo werkt de planning:

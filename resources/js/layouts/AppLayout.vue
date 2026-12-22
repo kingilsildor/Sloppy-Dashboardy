@@ -12,6 +12,8 @@ import { dashboard } from '@/routes';
                 Sloppy Dashboardy
             </Link>
 
+            <div id="app-header-profiles" class="app-layout__profiles" />
+
             <div class="app-layout__actions">
                 <div id="app-header-actions" class="app-layout__actions" />
                 <UserMenu />
@@ -42,6 +44,11 @@ import { dashboard } from '@/routes';
         justify-content: space-between;
         gap: 12px 20px;
         padding: 12px 0;
+    }
+
+    &__profiles {
+        flex-grow: 1;
+        min-width: 0;
     }
 
     &__actions {

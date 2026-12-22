@@ -11,7 +11,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 /**
  * @property int $id
- * @property int $user_id
+ * @property int|null $user_id
  * @property WidgetType $type
  * @property int $x
  * @property int $y

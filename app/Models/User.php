@@ -2,7 +2,6 @@
 
 namespace App\Models;
 
-use App\Enums\WidgetType;
 use Database\Factories\UserFactory;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Attributes\Hidden;
@@ -35,35 +34,6 @@ class User extends Authenticatable
     public function widgets(): HasMany
     {
         return $this->hasMany(Widget::class);
-    }
-
-    public function addWidget(WidgetType $type): Widget
-    {
-        ['w' => $w, 'h' => $h] = $type->size();
-
-        return $this->widgets()->create([
-            'type' => $type,
-            ...$this->firstFreeSpot($w, $h),
-            'w' => $w,
-            'h' => $h,
-            'settings' => $type->defaultSettings(),
-        ]);
-    }
-
-    /**
-     * @return array{x: int, y: int}
-     */
-    private function firstFreeSpot(int $w, int $h): array
-    {
-        $widgets = $this->widgets()->get();
-
-        for ($y = 0; ; $y++) {
-            for ($x = 0; $x + $w <= Widget::GRID_COLUMNS; $x++) {
-                if (! $widgets->contains(fn (Widget $widget) => $widget->overlaps($x, $y, $w, $h))) {
-                    return ['x' => $x, 'y' => $y];
-                }
-            }
-        }
     }
 
     /**

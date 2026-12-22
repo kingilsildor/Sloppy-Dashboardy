@@ -17,9 +17,15 @@ export default {
         logout: 'Uitloggen',
         userMenu: 'Accountmenu van {name}',
     },
+    profiles: {
+        label: 'Dashboard kiezen',
+        household: 'Huishouden',
+    },
     dashboard: {
         title: 'Dashboard',
         empty: 'Je dashboard is nog leeg. Voeg je eerste widget toe.',
+        emptyHousehold:
+            'Het dashboard van het huishouden is nog leeg. Voeg de eerste widget toe.',
         edit: 'Aanpassen',
         done: 'Klaar',
         add: 'Widget toevoegen',

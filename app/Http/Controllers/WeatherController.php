@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Enums\WidgetType;
 use App\Services\OpenMeteo;
+use App\Support\Profile;
 use Illuminate\Http\Client\ConnectionException;
 use Illuminate\Http\Client\RequestException;
 use Illuminate\Http\JsonResponse;
@@ -15,7 +16,7 @@ class WeatherController extends Controller
 
     public function show(Request $request, int $widget): JsonResponse
     {
-        $widget = $request->user()->widgets()->where('type', WidgetType::Weather)->findOrFail($widget);
+        $widget = Profile::active($request)->widgets()->where('type', WidgetType::Weather)->findOrFail($widget);
         $location = $widget->settings['location'] ?? abort(404);
 
         try {

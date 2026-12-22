@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Enums\WidgetType;
 use App\Http\Requests\Widgets\WidgetLayoutRequest;
 use App\Http\Requests\Widgets\WidgetStoreRequest;
+use App\Support\Profile;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Arr;
@@ -14,14 +15,14 @@ class WidgetController extends Controller
 {
     public function store(WidgetStoreRequest $request): RedirectResponse
     {
-        $request->user()->addWidget($request->enum('type', WidgetType::class));
+        Profile::active($request)->addWidget($request->enum('type', WidgetType::class));
 
         return back();
     }
 
     public function update(Request $request, int $widget): RedirectResponse
     {
-        $widget = $request->user()->widgets()->findOrFail($widget);
+        $widget = Profile::active($request)->widgets()->findOrFail($widget);
 
         $widget->update($request->validate($widget->type->settingsRules()));
 
@@ -30,7 +31,7 @@ class WidgetController extends Controller
 
     public function destroy(Request $request, int $widget): RedirectResponse
     {
-        $request->user()->widgets()->findOrFail($widget)->delete();
+        Profile::active($request)->widgets()->findOrFail($widget)->delete();
 
         return back();
     }
@@ -40,9 +41,11 @@ class WidgetController extends Controller
         /** @var list<array{id: int, x: int, y: int, w: int, h: int}> $positions */
         $positions = $request->validated('widgets');
 
-        DB::transaction(function () use ($request, $positions) {
+        $profile = Profile::active($request);
+
+        DB::transaction(function () use ($profile, $positions) {
             foreach ($positions as $position) {
-                $request->user()->widgets()->whereKey($position['id'])->update(Arr::except($position, 'id'));
+                $profile->widgets()->whereKey($position['id'])->update(Arr::except($position, 'id'));
             }
         });
 

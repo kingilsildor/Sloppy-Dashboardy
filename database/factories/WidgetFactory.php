@@ -28,6 +28,11 @@ class WidgetFactory extends Factory
         ];
     }
 
+    public function household(): static
+    {
+        return $this->state(['user_id' => null]);
+    }
+
     public function weather(): static
     {
         return $this->state([
