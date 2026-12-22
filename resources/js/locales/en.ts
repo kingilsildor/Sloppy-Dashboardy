@@ -20,6 +20,14 @@ const en: typeof nl = {
         logout: 'Log out',
         userMenu: 'Account menu for {name}',
     },
+    reminders: {
+        dismiss: 'Done',
+        snooze: '+{minutes} min',
+        more: '1 more reminder | {count} more reminders',
+        types: {
+            timer: 'Timer finished',
+        },
+    },
     screensaver: {
         wake: 'Tap to continue',
     },

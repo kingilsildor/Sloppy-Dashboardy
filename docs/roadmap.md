@@ -20,20 +20,20 @@ Alles wat er uiteindelijk in moet komen, verdeeld in losse features. Stand op 22
 - K1: de klok wordt elke minuut mede mogelijk gemaakt door een ander merk.
 - K2: een screensaver met klok en datum, per apparaat in te stellen.
 - V1: elke dag een andere berenquote, in het Nederlands en Engels.
+- F5: meldingen op elk scherm, die de server vooraf klaarzet.
 
 ## F: Fundament
 
-| Nr  | Feature           | Af als                                                                                                   | Eerst af |
-| --- | ----------------- | -------------------------------------------------------------------------------------------------------- | -------- |
-| F4  | Meerdere schermen | Een dashboard kan meer dan één scherm hebben, omdat niet alles in het grid van 12x6 past.                | -        |
-| F5  | Meldingen         | Er is een vaste plek voor meldingen op de tablet, en de server kan ze op een gepland moment klaarzetten. | -        |
+| Nr  | Feature           | Af als                                                                                    | Eerst af |
+| --- | ----------------- | ----------------------------------------------------------------------------------------- | -------- |
+| F4  | Meerdere schermen | Een dashboard kan meer dan één scherm hebben, omdat niet alles in het grid van 12x6 past. | -        |
 
 ## K: Klok
 
 | Nr  | Feature | Af als                                                                | Eerst af |
 | --- | ------- | --------------------------------------------------------------------- | -------- |
-| K3  | Timers  | Er kunnen meerdere timers tegelijk lopen, met geluid op de tablet.    | F5       |
-| K4  | Alarmen | Een alarm gaat af op een vast tijdstip, eenmalig of op gekozen dagen. | F5, K3   |
+| K3  | Timers  | Er kunnen meerdere timers tegelijk lopen, met geluid op de tablet.    | -        |
+| K4  | Alarmen | Een alarm gaat af op een vast tijdstip, eenmalig of op gekozen dagen. | K3       |
 
 ## T: Taken en huishouden
 
@@ -41,10 +41,10 @@ Alles wat er uiteindelijk in moet komen, verdeeld in losse features. Stand op 22
 | --- | -------------------------------------- | ----------------------------------------------------------------------- | -------- |
 | T2  | Huishoudtaken per kamer (Sweepy)       | Taken horen bij een kamer, en je ziet per kamer hoe vies het is.        | -        |
 | T3  | Huishoudtaken per persoon `*` (Sweepy) | Iedereen ziet de eigen taken apart, naast die van het huishouden.       | -        |
-| T4  | Planten water geven                    | Elke plant heeft een schema en geeft een melding als het tijd is.       | F5       |
+| T4  | Planten water geven                    | Elke plant heeft een schema en geeft een melding als het tijd is.       | -        |
 | T5  | Recepten                               | Er is een pagina met recepten en een widget die er een toont.           | -        |
 | T6  | Agenda                                 | De afspraken van vandaag en de komende dagen staan in een widget.       | -        |
-| T7  | Afval(wijzer)                          | Je ziet welke bak wanneer buiten moet, met een melding de avond ervoor. | F5       |
+| T7  | Afval(wijzer)                          | Je ziet welke bak wanneer buiten moet, met een melding de avond ervoor. | -        |
 
 ## P: Punten en voortgang
 

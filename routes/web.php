@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\ActiveProfileController;
 use App\Http\Controllers\DashboardController;
+use App\Http\Controllers\ReminderController;
 use App\Http\Controllers\TaskCompletionController;
 use App\Http\Controllers\TaskController;
 use App\Http\Controllers\TodoController;
@@ -27,7 +28,12 @@ Route::middleware(['auth', 'verified'])->group(function () {
     Route::get('todos', [TodoController::class, 'index'])->name('todos.index');
     Route::post('todos', [TodoController::class, 'store'])->name('todos.store');
 
+    Route::get('reminders', [ReminderController::class, 'index'])->name('reminders.index');
+
     Route::missing(TaskController::missing(...))->group(function () {
+        Route::post('reminders/{reminder}/snooze', [ReminderController::class, 'snooze'])->whereNumber('reminder')->name('reminders.snooze');
+        Route::delete('reminders/{reminder}', [ReminderController::class, 'destroy'])->whereNumber('reminder')->name('reminders.destroy');
+
         Route::patch('todos/{todo}', [TodoController::class, 'update'])->whereNumber('todo')->name('todos.update');
         Route::delete('todos/{todo}', [TodoController::class, 'destroy'])->whereNumber('todo')->name('todos.destroy');
 

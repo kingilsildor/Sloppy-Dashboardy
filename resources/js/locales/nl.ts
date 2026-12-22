@@ -18,6 +18,14 @@ export default {
         logout: 'Uitloggen',
         userMenu: 'Accountmenu van {name}',
     },
+    reminders: {
+        dismiss: 'Klaar',
+        snooze: '+{minutes} min',
+        more: 'Nog 1 melding | Nog {count} meldingen',
+        types: {
+            timer: 'Timer afgelopen',
+        },
+    },
     screensaver: {
         wake: 'Tik om verder te gaan',
     },
