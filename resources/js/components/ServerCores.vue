@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { computed } from 'vue';
+import ServerSection from '@/components/ServerSection.vue';
 import { useDateLocale } from '@/composables/useDateLocale';
 import type { ServerCores } from '@/types';
 
@@ -29,8 +30,7 @@ const shares = computed(() => [
 </script>
 
 <template>
-    <section class="server-cores">
-        <h3>{{ $t('widgets.server.cores') }}</h3>
+    <ServerSection :title="$t('widgets.server.cores')">
         <p class="server-cores__used">
             {{
                 $t('widgets.server.coresUsed', {
@@ -65,13 +65,11 @@ const shares = computed(() => [
                 <span>{{ formatCores(share) }}</span>
             </li>
         </ul>
-    </section>
+    </ServerSection>
 </template>
 
 <style lang="scss">
 .server-cores {
-    min-width: 0;
-
     &__used {
         font-weight: 600;
         line-height: 1.5;

@@ -139,7 +139,7 @@ De widget toont wat er nieuw is op Plex. Per widget kies je films, series en ani
 
 ### Server
 
-De widget toont hoe het met de server gaat. Het zijn nu nog voorbeeldgegevens, herkenbaar aan het label 'Voorbeeld'. Voor een echte koppeling vervang je alleen de inhoud van `app/Services/ServerStats.php` en geef je `isExample` als `false` terug. Een schijf die voor minstens 90% vol is, kleurt rood.
+De widget toont de opslag, de cores in gebruik (met het deel voor de simulaties van Tycho) en de kosten per maand. Het zijn nu nog voorbeeldgegevens, herkenbaar aan het label 'Voorbeeld'. Voor een echte koppeling vervang je alleen de inhoud van `app/Services/ServerStats.php` en geef je `isExample` als `false` terug. Een schijf die voor minstens 90% vol is, kleurt rood.
 
 ### Een widget toevoegen
 

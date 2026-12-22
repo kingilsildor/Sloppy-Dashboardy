@@ -411,6 +411,12 @@ const en: typeof nl = {
             title: 'Server',
             storage: 'Storage',
             free: '{size} free',
+            costs: 'Costs per month',
+            costKinds: {
+                electricity: 'Electricity',
+                backup: 'Backup',
+                domain: 'Domain',
+            },
             cores: 'Cores',
             coresUsed: '{used} of {total} in use',
             coreShares: {

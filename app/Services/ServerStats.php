@@ -5,7 +5,7 @@ namespace App\Services;
 class ServerStats
 {
     /**
-     * @return array{isExample: bool, disks: list<array{name: string, usedGigabytes: int, totalGigabytes: int}>, cores: array{total: int, used: float, simulations: float}}
+     * @return array{isExample: bool, disks: list<array{name: string, usedGigabytes: int, totalGigabytes: int}>, cores: array{total: int, used: float, simulations: float}, monthlyCosts: list<array{key: string, cents: int}>}
      */
     public function summarize(): array
     {
@@ -13,6 +13,7 @@ class ServerStats
             'isExample' => true,
             'disks' => $this->disks(),
             'cores' => $this->cores(),
+            'monthlyCosts' => $this->monthlyCosts(),
         ];
     }
 
@@ -34,5 +35,17 @@ class ServerStats
     private function cores(): array
     {
         return ['total' => 16, 'used' => 11.5, 'simulations' => 8.0];
+    }
+
+    /**
+     * @return list<array{key: string, cents: int}>
+     */
+    private function monthlyCosts(): array
+    {
+        return [
+            ['key' => 'electricity', 'cents' => 2850],
+            ['key' => 'backup', 'cents' => 600],
+            ['key' => 'domain', 'cents' => 125],
+        ];
     }
 }

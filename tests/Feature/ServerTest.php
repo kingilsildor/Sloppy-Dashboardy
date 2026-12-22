@@ -30,6 +30,14 @@ class ServerTest extends TestCase
         $this->assertLessThanOrEqual($cores['used'], $cores['simulations']);
     }
 
+    public function test_the_monthly_costs_are_listed_in_cents(): void
+    {
+        $costs = $this->actingAs(User::factory()->create())->getJson(route('server.stats'))->assertOk()->json('monthlyCosts');
+
+        $this->assertSame(['electricity', 'backup', 'domain'], array_column($costs, 'key'));
+        $this->assertContainsOnlyInt(array_column($costs, 'cents'));
+    }
+
     public function test_guests_cannot_see_the_server(): void
     {
         $this->getJson(route('server.stats'))->assertUnauthorized();

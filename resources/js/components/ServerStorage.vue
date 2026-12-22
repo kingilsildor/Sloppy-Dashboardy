@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import ServerSection from '@/components/ServerSection.vue';
 import { useDateLocale } from '@/composables/useDateLocale';
 import type { ServerDisk } from '@/types';
 
@@ -26,8 +27,7 @@ const isNearlyFull = ({ usedGigabytes, totalGigabytes }: ServerDisk) =>
 </script>
 
 <template>
-    <section class="server-storage">
-        <h3>{{ $t('widgets.server.storage') }}</h3>
+    <ServerSection :title="$t('widgets.server.storage')">
         <ul class="server-storage__disks">
             <li
                 v-for="disk in disks"
@@ -53,13 +53,11 @@ const isNearlyFull = ({ usedGigabytes, totalGigabytes }: ServerDisk) =>
                 />
             </li>
         </ul>
-    </section>
+    </ServerSection>
 </template>
 
 <style lang="scss">
 .server-storage {
-    min-width: 0;
-
     &__disks {
         margin: 0;
         padding: 0;

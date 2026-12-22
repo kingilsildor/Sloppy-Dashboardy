@@ -411,6 +411,12 @@ export default {
             title: 'Server',
             storage: 'Opslag',
             free: '{size} vrij',
+            costs: 'Kosten per maand',
+            costKinds: {
+                electricity: 'Stroom',
+                backup: 'Back-up',
+                domain: 'Domein',
+            },
             cores: 'Cores',
             coresUsed: '{used} van {total} in gebruik',
             coreShares: {
