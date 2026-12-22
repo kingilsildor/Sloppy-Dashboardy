@@ -26,6 +26,7 @@ enum WidgetType: string
     case Skills = 'skills';
     case Transit = 'transit';
     case Plex = 'plex';
+    case Server = 'server';
 
     /**
      * @return array{w: int, h: int, minW: int, minH: int}
@@ -51,6 +52,7 @@ enum WidgetType: string
             self::Waste => ['w' => 4, 'h' => 3, 'minW' => 3, 'minH' => 2],
             self::Music => ['w' => 6, 'h' => 4, 'minW' => 4, 'minH' => 3],
             self::Skills => ['w' => 4, 'h' => 3, 'minW' => 3, 'minH' => 2],
+            self::Server => ['w' => 8, 'h' => 3, 'minW' => 6, 'minH' => 3],
             self::Plex => ['w' => 4, 'h' => 3, 'minW' => 3, 'minH' => 2],
             self::Transit => ['w' => 5, 'h' => 3, 'minW' => 4, 'minH' => 3],
         };
@@ -67,7 +69,7 @@ enum WidgetType: string
             self::Transit => ['place' => config('app.home_place'), 'destination' => null],
             self::Plex => ['kinds' => array_column(MediaKind::cases(), 'value')],
             self::News => ['sources' => [NewsSource::Nos->value]],
-            self::Quote, self::Timers, self::Plants, self::Points, self::Rooms, self::Recipe, self::Facts, self::Waste, self::Music => [],
+            self::Quote, self::Timers, self::Plants, self::Points, self::Rooms, self::Recipe, self::Facts, self::Waste, self::Music, self::Server => [],
             self::Tasks, self::Todos, self::Goals, self::Accidents, self::Agenda, self::Skills => ['shared' => false],
         };
     }
@@ -110,7 +112,7 @@ enum WidgetType: string
                 'settings.sources' => ['required', 'array', 'min:1'],
                 'settings.sources.*' => ['required', 'distinct', 'in:'.implode(',', array_column(NewsSource::cases(), 'value'))],
             ],
-            self::Quote, self::Timers, self::Plants, self::Points, self::Rooms, self::Recipe, self::Facts, self::Waste, self::Music => [
+            self::Quote, self::Timers, self::Plants, self::Points, self::Rooms, self::Recipe, self::Facts, self::Waste, self::Music, self::Server => [
                 'settings' => ['present', 'array', 'size:0'],
             ],
             self::Tasks, self::Todos, self::Goals, self::Accidents, self::Agenda, self::Skills => [

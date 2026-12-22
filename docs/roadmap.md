@@ -38,6 +38,7 @@ Alles wat er uiteindelijk in moet komen, verdeeld in losse features. Stand op 22
 - P3: skills per persoon en voor het huishouden, met levels op basis van geoefende minuten.
 - O1: OV-vertrektijden rond een plek en een eigen route, per widget in te stellen.
 - V4: nieuwe films, series en anime, per widget te kiezen. Nog met voorbeeldgegevens, want de koppeling met Plex volgt later.
+- S1: de opslag van de server, vol en vrij. Nog met voorbeeldgegevens, want de koppeling volgt later.
 - V5: een widget met Muziek maand van voeryou.nl in een iframe.
 
 ## O: Onderweg
@@ -65,9 +66,8 @@ Deze groep wacht op Home Assistant, en dat duurt nog lang. Tot die tijd pakken w
 
 | Nr  | Feature       | Af als                                                                       | Eerst af |
 | --- | ------------- | ---------------------------------------------------------------------------- | -------- |
-| S1  | Storage       | Je ziet hoeveel opslag vol en vrij is.                                       | -        |
-| S2  | Cores used    | Je ziet het gebruik van de cores, en welk deel de simulaties van Tycho zijn. | S1       |
-| S3  | Kostenplaatje | Je ziet wat de server kost.                                                  | S1       |
+| S2  | Cores used    | Je ziet het gebruik van de cores, en welk deel de simulaties van Tycho zijn. | -        |
+| S3  | Kostenplaatje | Je ziet wat de server kost.                                                  | -        |
 
 ## Voorgestelde volgorde
 

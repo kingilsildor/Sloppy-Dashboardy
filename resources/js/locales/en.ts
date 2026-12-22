@@ -407,6 +407,13 @@ const en: typeof nl = {
             title: 'Waste',
             all: 'All collection days',
         },
+        server: {
+            title: 'Server',
+            storage: 'Storage',
+            free: '{size} free',
+            loading: 'Loading server…',
+            failed: 'The server is unavailable right now. We will try again shortly.',
+        },
         plex: {
             title: 'Plex',
             heading: 'New on Plex',

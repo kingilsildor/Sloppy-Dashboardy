@@ -54,6 +54,7 @@ export type WidgetSettings = {
     skills: ScopeSettings;
     transit: TransitSettings;
     plex: PlexSettings;
+    server: never[];
 };
 
 export type WidgetType = keyof WidgetSettings;

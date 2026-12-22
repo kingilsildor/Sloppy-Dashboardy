@@ -16,6 +16,7 @@ import PointsWidget from '@/widgets/PointsWidget.vue';
 import QuoteWidget from '@/widgets/QuoteWidget.vue';
 import RecipeWidget from '@/widgets/RecipeWidget.vue';
 import RoomsWidget from '@/widgets/RoomsWidget.vue';
+import ServerWidget from '@/widgets/ServerWidget.vue';
 import SkillsWidget from '@/widgets/SkillsWidget.vue';
 import TasksWidget from '@/widgets/TasksWidget.vue';
 import TimersWidget from '@/widgets/TimersWidget.vue';
@@ -56,6 +57,10 @@ export const widgetRegistry: Record<WidgetType, WidgetDefinition> = {
         component: AgendaWidget,
         settingsForm: ScopeSettingsForm,
         onlyChoosesProfile: true,
+    },
+    server: {
+        title: 'widgets.server.title',
+        component: ServerWidget,
     },
     plex: {
         title: 'widgets.plex.title',

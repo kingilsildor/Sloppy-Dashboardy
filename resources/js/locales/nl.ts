@@ -407,6 +407,13 @@ export default {
             title: 'Afval',
             all: 'Alle ophaaldagen',
         },
+        server: {
+            title: 'Server',
+            storage: 'Opslag',
+            free: '{size} vrij',
+            loading: 'Server ophalen…',
+            failed: 'De server is nu niet bereikbaar. We proberen het zo opnieuw.',
+        },
         plex: {
             title: 'Plex',
             heading: 'Nieuw op Plex',

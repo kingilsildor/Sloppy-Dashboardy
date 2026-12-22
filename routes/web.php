@@ -13,6 +13,7 @@ use App\Http\Controllers\PointController;
 use App\Http\Controllers\RecipeController;
 use App\Http\Controllers\ReminderController;
 use App\Http\Controllers\RoomController;
+use App\Http\Controllers\ServerController;
 use App\Http\Controllers\SkillController;
 use App\Http\Controllers\SkillPracticeController;
 use App\Http\Controllers\TaskCompletionController;
@@ -67,6 +68,7 @@ Route::middleware(['auth', 'verified'])->group(function () {
     Route::get('calendars/events', [CalendarController::class, 'events'])->name('calendars.events');
     Route::post('calendars', [CalendarController::class, 'store'])->middleware('throttle:20,1')->name('calendars.store');
     Route::get('widgets/{widget}/news', NewsController::class)->whereNumber('widget')->name('widgets.news');
+    Route::get('server/stats', ServerController::class)->name('server.stats');
     Route::get('widgets/{widget}/plex', PlexController::class)->whereNumber('widget')->name('widgets.plex');
     Route::get('widgets/{widget}/goals', [GoalController::class, 'widget'])->whereNumber('widget')->name('widgets.goals');
     Route::get('goals', [GoalController::class, 'index'])->name('goals.index');

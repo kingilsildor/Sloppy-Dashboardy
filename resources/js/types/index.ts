@@ -11,6 +11,7 @@ export * from './profiles';
 export * from './recipes';
 export * from './reminders';
 export * from './rooms';
+export * from './server';
 export * from './skills';
 export * from './tasks';
 export * from './todos';

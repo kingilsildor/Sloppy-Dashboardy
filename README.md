@@ -137,6 +137,10 @@ De gegevens komen van [Transitous](https://transitous.org/sources/), gratis voor
 
 De widget toont wat er nieuw is op Plex. Per widget kies je films, series en anime. Het zijn nu nog voorbeeldgegevens, herkenbaar aan het label 'Voorbeeld'. Voor een echte koppeling vervang je alleen de inhoud van `app/Services/PlexLibrary.php` en geef je `isExample` als `false` terug.
 
+### Server
+
+De widget toont hoe het met de server gaat. Het zijn nu nog voorbeeldgegevens, herkenbaar aan het label 'Voorbeeld'. Voor een echte koppeling vervang je alleen de inhoud van `app/Services/ServerStats.php` en geef je `isExample` als `false` terug. Een schijf die voor minstens 90% vol is, kleurt rood.
+
 ### Een widget toevoegen
 
 1. Voeg het type toe aan `app/Enums/WidgetType.php`: afmetingen, standaardinstellingen en validatie.
