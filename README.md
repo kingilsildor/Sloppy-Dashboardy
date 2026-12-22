@@ -99,6 +99,12 @@ Planten die water nodig hebben, geven één melding per dag vanaf 9:00, zonder g
 
 Geluid duurt maximaal 5 minuten. Een browser speelt pas geluid af nadat de pagina één keer is aangeraakt: tik dus na het openen of herladen even op het scherm.
 
+### Agenda
+
+De agenda leest Google Agenda via het geheime iCal-adres, dus zonder Google-inlog en alleen-lezen. Koppel per agenda via Agenda in het menu, het makkelijkst vanaf een computer. Het adres staat in Google Agenda bij Instellingen, onder Agenda integreren. Wie dit adres heeft, kan de hele agenda lezen: het wordt daarom versleuteld opgeslagen en nooit meer getoond. Is het uitgelekt, stel het dan opnieuw in bij Google.
+
+Een widget op een persoonlijk dashboard toont de eigen agenda's en die van het huishouden, of alle agenda's. Afspraken worden tien minuten bewaard; is Google niet bereikbaar, dan blijven ze nog een dag staan.
+
 ### Nieuws
 
 De koppen komen uit de RSS-feeds van NOS, NU.nl, Tweakers en BBC News en worden tien minuten bewaard. Per widget kies je de bronnen. Een bron voeg je toe in `app/Enums/NewsSource.php`, `resources/js/types/news.ts` en `resources/js/widgets/newsSources.ts`.

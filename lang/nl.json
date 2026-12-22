@@ -3,6 +3,8 @@
     "Password updated.": "Wachtwoord gewijzigd.",
     "Task saved.": "Taak opgeslagen.",
     "Task deleted.": "Taak verwijderd.",
+    "This is not an iCal address of Google Calendar.": "Dit is geen iCal-adres van Google Agenda.",
+    "Google does not return a calendar for this address. Check whether you copied all of it.": "Google geeft geen agenda terug voor dit adres. Controleer of je het helemaal hebt gekopieerd.",
     "There is no room for this widget.": "Er is geen plek voor deze widget.",
     "Done by :name, +:points points.": "Gedaan door :name, +:points punten.",
     "This task was already updated. Check whether it still needs doing.": "Deze taak was al bijgewerkt. Kijk even of hij nog open staat.",

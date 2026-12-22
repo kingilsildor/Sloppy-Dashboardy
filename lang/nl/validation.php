@@ -56,6 +56,7 @@ return [
         'steps' => 'bereiding',
         'time' => 'tijd',
         'title' => 'taak',
+        'url' => 'iCal-adres',
         'user_id' => 'persoon',
         'weight' => 'zwaarte',
     ],

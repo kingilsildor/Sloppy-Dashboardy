@@ -33,6 +33,7 @@ Alles wat er uiteindelijk in moet komen, verdeeld in losse features. Stand op 22
 - V2: elke dag twee andere feitjes, in het Nederlands en Engels.
 - F4: meerdere schermen per dashboard, om doorheen te vegen.
 - V3: koppen uit NOS, NU.nl, Tweakers en BBC News, per widget te kiezen.
+- T6: Google Agenda's per persoon of voor het huishouden, via het geheime iCal-adres.
 
 ## F: Fundament
 
@@ -48,7 +49,6 @@ Alles wat er uiteindelijk in moet komen, verdeeld in losse features. Stand op 22
 
 | Nr  | Feature       | Af als                                                                  | Eerst af |
 | --- | ------------- | ----------------------------------------------------------------------- | -------- |
-| T6  | Agenda        | De afspraken van vandaag en de komende dagen staan in een widget.       | -        |
 | T7  | Afval(wijzer) | Je ziet welke bak wanneer buiten moet, met een melding de avond ervoor. | -        |
 
 ## P: Punten en voortgang
@@ -97,8 +97,7 @@ Deze groep wacht op Home Assistant, en dat duurt nog lang. Tot die tijd pakken w
 ## Voorgestelde volgorde
 
 1. T7, zodra de bron voor jullie gemeente bekend is.
-2. T6, zodra bekend is welke agenda jullie gebruiken.
-3. H1 t/m H8 pas als Home Assistant er is.
+2. H1 t/m H8 pas als Home Assistant er is.
 
 ## Aannames
 

@@ -1,6 +1,7 @@
 import type { Component } from 'vue';
 import type { WidgetType } from '@/types';
 import AccidentsWidget from '@/widgets/AccidentsWidget.vue';
+import AgendaWidget from '@/widgets/AgendaWidget.vue';
 import ClockSettingsForm from '@/widgets/ClockSettingsForm.vue';
 import ClockWidget from '@/widgets/ClockWidget.vue';
 import FactsWidget from '@/widgets/FactsWidget.vue';
@@ -40,6 +41,12 @@ export const widgetRegistry: Record<WidgetType, WidgetDefinition> = {
     tasks: {
         title: 'widgets.tasks.title',
         component: TasksWidget,
+        settingsForm: ScopeSettingsForm,
+        onlyChoosesProfile: true,
+    },
+    agenda: {
+        title: 'widgets.agenda.title',
+        component: AgendaWidget,
         settingsForm: ScopeSettingsForm,
         onlyChoosesProfile: true,
     },

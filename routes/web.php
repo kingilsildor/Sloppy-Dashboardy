@@ -3,6 +3,7 @@
 use App\Http\Controllers\AccidentController;
 use App\Http\Controllers\ActiveProfileController;
 use App\Http\Controllers\AlarmController;
+use App\Http\Controllers\CalendarController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\GoalController;
 use App\Http\Controllers\NewsController;
@@ -49,6 +50,10 @@ Route::middleware(['auth', 'verified'])->group(function () {
     Route::get('widgets/{widget}/tasks', [TaskController::class, 'widget'])->whereNumber('widget')->name('widgets.tasks');
     Route::get('widgets/{widget}/accidents', [AccidentController::class, 'show'])->whereNumber('widget')->name('widgets.accidents');
     Route::post('widgets/{widget}/accidents', [AccidentController::class, 'store'])->whereNumber('widget')->name('widgets.accidents.store');
+    Route::get('widgets/{widget}/agenda', [CalendarController::class, 'widget'])->whereNumber('widget')->name('widgets.agenda');
+    Route::get('calendars', [CalendarController::class, 'index'])->name('calendars.index');
+    Route::get('calendars/events', [CalendarController::class, 'events'])->name('calendars.events');
+    Route::post('calendars', [CalendarController::class, 'store'])->middleware('throttle:20,1')->name('calendars.store');
     Route::get('widgets/{widget}/news', NewsController::class)->whereNumber('widget')->name('widgets.news');
     Route::get('widgets/{widget}/goals', [GoalController::class, 'widget'])->whereNumber('widget')->name('widgets.goals');
     Route::get('goals', [GoalController::class, 'index'])->name('goals.index');
@@ -64,6 +69,8 @@ Route::middleware(['auth', 'verified'])->group(function () {
     Route::missing(TaskController::missing(...))->group(function () {
         Route::patch('alarms/{alarm}', [AlarmController::class, 'update'])->whereNumber('alarm')->name('alarms.update');
         Route::delete('alarms/{alarm}', [AlarmController::class, 'destroy'])->whereNumber('alarm')->name('alarms.destroy');
+        Route::patch('calendars/{calendar}', [CalendarController::class, 'update'])->whereNumber('calendar')->middleware('throttle:20,1')->name('calendars.update');
+        Route::delete('calendars/{calendar}', [CalendarController::class, 'destroy'])->whereNumber('calendar')->name('calendars.destroy');
         Route::patch('plants/{plant}', [PlantController::class, 'update'])->whereNumber('plant')->name('plants.update');
         Route::delete('plants/{plant}', [PlantController::class, 'destroy'])->whereNumber('plant')->name('plants.destroy');
         Route::post('plants/{plant}/water', [PlantController::class, 'water'])->whereNumber('plant')->name('plants.water');

@@ -10,6 +10,7 @@ import {
 import { computed } from 'vue';
 import { getInitials } from '@/composables/useInitials';
 import { logout } from '@/routes';
+import { index as calendars } from '@/routes/calendars';
 import { index as goals } from '@/routes/goals';
 import { index as plants } from '@/routes/plants';
 import { index as points } from '@/routes/points';
@@ -39,8 +40,18 @@ const submitLogout = () => {
         </DropdownMenuTrigger>
 
         <DropdownMenuPortal>
-            <DropdownMenuContent class="menu" align="end" :side-offset="8">
+            <DropdownMenuContent
+                class="menu menu--columns"
+                align="end"
+                :side-offset="8"
+            >
                 <p class="user-menu__name">{{ user.name }}</p>
+
+                <DropdownMenuItem as-child>
+                    <Link :href="calendars()" class="menu__item">
+                        {{ $t('nav.calendars') }}
+                    </Link>
+                </DropdownMenuItem>
 
                 <DropdownMenuItem as-child>
                     <Link :href="tasks()" class="menu__item">
@@ -128,6 +139,7 @@ const submitLogout = () => {
     }
 
     &__name {
+        grid-column: 1 / -1;
         padding: 8px 12px;
         overflow: hidden;
         color: var(--color-text-muted);
