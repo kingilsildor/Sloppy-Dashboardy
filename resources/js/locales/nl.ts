@@ -14,9 +14,21 @@ export default {
         dashboard: 'Dashboard',
         tasks: 'Taken',
         todos: 'TODO',
+        timers: 'Timers',
         settings: 'Instellingen',
         logout: 'Uitloggen',
         userMenu: 'Accountmenu van {name}',
+    },
+    timers: {
+        title: 'Timers',
+        add: 'Nieuwe timer',
+        empty: 'Er loopt geen timer.',
+        minutes: '{minutes} min',
+        duration: 'Minuten',
+        name: 'Waarvoor? (mag leeg)',
+        start: 'Starten',
+        extend: '1 minuut erbij',
+        cancel: 'Timer stoppen',
     },
     reminders: {
         dismiss: 'Klaar',
@@ -119,6 +131,11 @@ export default {
             scope: 'Welke lijst?',
             loading: 'Lijst ophalen…',
             failed: 'De lijst is nu niet op te halen. We proberen het zo opnieuw.',
+        },
+        timers: {
+            title: 'Timers',
+            all: 'Alles',
+            more: 'Nog 1 | Nog {count}',
         },
         quote: {
             title: 'Berenquote van de dag',

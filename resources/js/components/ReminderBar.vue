@@ -60,6 +60,7 @@ useRinging(
                 <BaseButton
                     v-if="reminder.snoozeMinutes"
                     variant="secondary"
+                    class="reminder-bar__action"
                     @click="snooze(reminder)"
                 >
                     {{
@@ -68,7 +69,10 @@ useRinging(
                         })
                     }}
                 </BaseButton>
-                <BaseButton @click="dismiss(reminder)">
+                <BaseButton
+                    class="reminder-bar__action"
+                    @click="dismiss(reminder)"
+                >
                     {{ $t('reminders.dismiss') }}
                 </BaseButton>
             </li>
@@ -138,6 +142,11 @@ useRinging(
         overflow-wrap: anywhere;
         -webkit-box-orient: vertical;
         -webkit-line-clamp: 2;
+    }
+
+    &__action {
+        flex-shrink: 0;
+        white-space: nowrap;
     }
 
     &__more {

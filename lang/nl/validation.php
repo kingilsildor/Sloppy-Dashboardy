@@ -46,6 +46,7 @@ return [
         'due_on' => 'volgende keer',
         'email' => 'e-mailadres',
         'interval_days' => 'aantal dagen',
+        'minutes' => 'minuten',
         'name' => 'naam',
         'password' => 'wachtwoord',
         'recurrence' => 'herhaling',

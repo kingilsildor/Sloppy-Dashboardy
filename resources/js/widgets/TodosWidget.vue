@@ -2,6 +2,7 @@
 import { Plus } from '@lucide/vue';
 import { computed, ref, useTemplateRef, watch } from 'vue';
 import BaseDialog from '@/components/BaseDialog.vue';
+import IconButton from '@/components/IconButton.vue';
 import TodoForm from '@/components/TodoForm.vue';
 import TodoItem from '@/components/TodoItem.vue';
 import WidgetHeader from '@/components/WidgetHeader.vue';
@@ -66,15 +67,13 @@ const hiddenCount = computed(
                     : $t('widgets.todos.all')
             "
         >
-            <button
+            <IconButton
                 v-if="data"
-                type="button"
-                class="todos-widget__add"
-                :aria-label="$t('todos.new')"
+                :label="$t('todos.new')"
                 @click="isAdding = true"
             >
                 <Plus :size="20" />
-            </button>
+            </IconButton>
         </WidgetHeader>
 
         <p v-if="hasFailed" class="todos-widget__message">
@@ -110,8 +109,6 @@ const hiddenCount = computed(
 </template>
 
 <style lang="scss">
-@use 'mixins';
-
 .todos-widget {
     display: flex;
     flex-direction: column;
@@ -119,30 +116,6 @@ const hiddenCount = computed(
 
     .widget-frame.is-editing & {
         pointer-events: none;
-    }
-
-    &__add {
-        display: grid;
-        flex-shrink: 0;
-        place-items: center;
-        width: 45px;
-        height: 45px;
-        padding: 0;
-        border: 0;
-        border-radius: var(--radius-sm);
-        background: none;
-        color: var(--color-accent);
-        cursor: pointer;
-
-        @include mixins.focus-ring;
-
-        @include mixins.hover {
-            background: var(--color-background);
-        }
-
-        &:active {
-            background: var(--color-border);
-        }
     }
 
     &__message {

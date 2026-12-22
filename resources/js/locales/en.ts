@@ -16,9 +16,21 @@ const en: typeof nl = {
         dashboard: 'Dashboard',
         tasks: 'Tasks',
         todos: 'To-do',
+        timers: 'Timers',
         settings: 'Settings',
         logout: 'Log out',
         userMenu: 'Account menu for {name}',
+    },
+    timers: {
+        title: 'Timers',
+        add: 'New timer',
+        empty: 'No timer is running.',
+        minutes: '{minutes} min',
+        duration: 'Minutes',
+        name: 'What for? (optional)',
+        start: 'Start',
+        extend: 'Add 1 minute',
+        cancel: 'Stop timer',
     },
     reminders: {
         dismiss: 'Done',
@@ -121,6 +133,11 @@ const en: typeof nl = {
             scope: 'Which list?',
             loading: 'Loading list…',
             failed: 'The list is unavailable right now. We will try again shortly.',
+        },
+        timers: {
+            title: 'Timers',
+            all: 'All',
+            more: '1 more | {count} more',
         },
         quote: {
             title: 'Bear quote of the day',

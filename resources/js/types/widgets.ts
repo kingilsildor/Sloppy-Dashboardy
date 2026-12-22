@@ -22,6 +22,7 @@ export type WidgetSettings = {
     tasks: never[];
     todos: TodosSettings;
     quote: never[];
+    timers: never[];
 };
 
 export type WidgetType = keyof WidgetSettings;

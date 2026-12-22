@@ -21,6 +21,7 @@ Alles wat er uiteindelijk in moet komen, verdeeld in losse features. Stand op 22
 - K2: een screensaver met klok en datum, per apparaat in te stellen.
 - V1: elke dag een andere berenquote, in het Nederlands en Engels.
 - F5: meldingen op elk scherm, die de server vooraf klaarzet.
+- K3: meerdere timers tegelijk, met geluid, een pagina en een widget.
 
 ## F: Fundament
 
@@ -32,8 +33,7 @@ Alles wat er uiteindelijk in moet komen, verdeeld in losse features. Stand op 22
 
 | Nr  | Feature | Af als                                                                | Eerst af |
 | --- | ------- | --------------------------------------------------------------------- | -------- |
-| K3  | Timers  | Er kunnen meerdere timers tegelijk lopen, met geluid op de tablet.    | -        |
-| K4  | Alarmen | Een alarm gaat af op een vast tijdstip, eenmalig of op gekozen dagen. | K3       |
+| K4  | Alarmen | Een alarm gaat af op een vast tijdstip, eenmalig of op gekozen dagen. | -        |
 
 ## T: Taken en huishouden
 

@@ -5,6 +5,7 @@ use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\ReminderController;
 use App\Http\Controllers\TaskCompletionController;
 use App\Http\Controllers\TaskController;
+use App\Http\Controllers\TimerController;
 use App\Http\Controllers\TodoController;
 use App\Http\Controllers\WeatherController;
 use App\Http\Controllers\WidgetController;
@@ -28,6 +29,8 @@ Route::middleware(['auth', 'verified'])->group(function () {
     Route::get('todos', [TodoController::class, 'index'])->name('todos.index');
     Route::post('todos', [TodoController::class, 'store'])->name('todos.store');
 
+    Route::get('timers', [TimerController::class, 'index'])->name('timers.index');
+    Route::post('timers', [TimerController::class, 'store'])->name('timers.store');
     Route::get('reminders', [ReminderController::class, 'index'])->name('reminders.index');
 
     Route::missing(TaskController::missing(...))->group(function () {

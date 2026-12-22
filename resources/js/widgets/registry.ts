@@ -4,6 +4,7 @@ import ClockSettingsForm from '@/widgets/ClockSettingsForm.vue';
 import ClockWidget from '@/widgets/ClockWidget.vue';
 import QuoteWidget from '@/widgets/QuoteWidget.vue';
 import TasksWidget from '@/widgets/TasksWidget.vue';
+import TimersWidget from '@/widgets/TimersWidget.vue';
 import TodosSettingsForm from '@/widgets/TodosSettingsForm.vue';
 import TodosWidget from '@/widgets/TodosWidget.vue';
 import WeatherSettingsForm from '@/widgets/WeatherSettingsForm.vue';
@@ -40,5 +41,9 @@ export const widgetRegistry: Record<WidgetType, WidgetDefinition> = {
     quote: {
         title: 'widgets.quote.title',
         component: QuoteWidget,
+    },
+    timers: {
+        title: 'widgets.timers.title',
+        component: TimersWidget,
     },
 };
