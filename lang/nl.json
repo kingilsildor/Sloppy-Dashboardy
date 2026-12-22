@@ -1,0 +1,16 @@
+{
+    "Profile updated.": "Profiel opgeslagen.",
+    "Password updated.": "Wachtwoord gewijzigd.",
+    "The page expired, please try again.": "De pagina was verlopen, probeer het opnieuw.",
+    "Reset Password Notification": "Wachtwoord opnieuw instellen",
+    "Reset Password": "Wachtwoord opnieuw instellen",
+    "Reset your password": "Wachtwoord opnieuw instellen",
+    "You are receiving this email because we received a password reset request for your account.": "Je ontvangt deze mail omdat er een nieuw wachtwoord is aangevraagd voor je account.",
+    "This password reset link will expire in :count minutes.": "Deze link verloopt over :count minuten.",
+    "If you did not request a password reset, no further action is required.": "Heb je dit niet aangevraagd, dan hoef je niets te doen.",
+    "All rights reserved.": "Alle rechten voorbehouden.",
+    "Hello!": "Hoi!",
+    "Regards,": "Groeten,",
+    "If you're having trouble clicking the \":actionText\" button, copy and paste the URL below\ninto your web browser:": "Werkt de knop \":actionText\" niet? Kopieer dan deze link\nnaar je browser:",
+    "The :attribute must be at least :length characters.": "Het veld :attribute moet minstens :length tekens bevatten."
+}

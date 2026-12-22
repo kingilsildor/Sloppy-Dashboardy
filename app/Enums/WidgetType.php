@@ -1,0 +1,53 @@
+<?php
+
+namespace App\Enums;
+
+use Illuminate\Contracts\Validation\ValidationRule;
+
+enum WidgetType: string
+{
+    case Clock = 'clock';
+    case Weather = 'weather';
+
+    /**
+     * @return array{w: int, h: int, minW: int, minH: int}
+     */
+    public function size(): array
+    {
+        return match ($this) {
+            self::Clock => ['w' => 5, 'h' => 3, 'minW' => 3, 'minH' => 2],
+            self::Weather => ['w' => 7, 'h' => 3, 'minW' => 3, 'minH' => 2],
+        };
+    }
+
+    /**
+     * @return array<string, mixed>
+     */
+    public function defaultSettings(): array
+    {
+        return match ($this) {
+            self::Clock => ['showSeconds' => false],
+            self::Weather => ['location' => null],
+        };
+    }
+
+    /**
+     * @return array<string, array<int, ValidationRule|string>>
+     */
+    public function settingsRules(): array
+    {
+        return match ($this) {
+            self::Clock => [
+                'settings' => ['required', 'array:showSeconds'],
+                'settings.showSeconds' => ['required', 'boolean'],
+            ],
+            self::Weather => [
+                'settings' => ['required', 'array:location'],
+                'settings.location' => ['required', 'array:name,latitude,longitude'],
+                'settings.location.name' => ['required', 'string', 'max:255'],
+                'settings.location.latitude' => ['required', 'numeric', 'between:-90,90'],
+                'settings.location.longitude' => ['required', 'numeric', 'between:-180,180'],
+            ],
+        };
+    }
+}

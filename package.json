@@ -1,0 +1,43 @@
+{
+    "$schema": "https://www.schemastore.org/package.json",
+    "private": true,
+    "type": "module",
+    "scripts": {
+        "build": "vp build",
+        "dev": "vp dev",
+        "types:check": "vue-tsc --noEmit",
+        "lint": "vp check && vue-tsc --noEmit",
+        "lint:fix": "vp check --fix"
+    },
+    "dependencies": {
+        "@inertiajs/vite": "^3.0.0",
+        "@inertiajs/vue3": "^3.0.0",
+        "@lucide/vue": "^1.17.0",
+        "grid-layout-plus": "^1.1.1",
+        "laravel-vite-plugin": "^3.0.0",
+        "reka-ui": "^2.9.8",
+        "vue": "^3.5.13",
+        "vue-i18n": "^11.5.3"
+    },
+    "devDependencies": {
+        "@laravel/vite-plugin-wayfinder": "^0.1.3",
+        "@types/node": "^22.13.5",
+        "@vitejs/plugin-vue": "^6.0.0",
+        "concurrently": "^10.0.3",
+        "sass-embedded": "^2.3.0",
+        "typescript": "^5.2.2",
+        "vite": "npm:@voidzero-dev/vite-plus-core@8.3.8001",
+        "vite-plus": "1.8.0",
+        "vue-tsc": "^3.3.13"
+    },
+    "optionalDependencies": {
+        "@laravel/multiplex": "^0.4.1",
+        "@rollup/rollup-linux-x64-gnu": "4.9.5",
+        "@rollup/rollup-win32-x64-msvc": "4.9.5",
+        "lightningcss-linux-x64-gnu": "^1.29.1",
+        "lightningcss-win32-x64-msvc": "^1.29.1"
+    },
+    "overrides": {
+        "vite": "npm:@voidzero-dev/vite-plus-core@8.3.8001"
+    }
+}

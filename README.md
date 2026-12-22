@@ -2,3 +2,45 @@
 Our home assist dashboard
 
 Link to doc -> https://docs.google.com/document/d/1iEM39j7F7beZci3gcLaQqMAjLIx9UQcgp3_fqPbK5s0/edit?usp=sharing
+
+## Lokaal draaien
+
+Nodig: PHP 8.4+, Composer, Node 22+ en Bun.
+
+```bash
+composer setup
+composer dev
+```
+
+De app draait dan op http://localhost:8000. Lokaal gebruikt hij SQLite; resetmails komen in `storage/logs/laravel.log`.
+
+### Op de tablet
+
+Het dashboard is gemaakt voor een liggende tablet: 12 kolommen en 6 rijen vullen precies het scherm. Zo open je het op een tablet in hetzelfde netwerk:
+
+```bash
+bun run build
+php artisan serve --host=0.0.0.0
+```
+
+Ga op de tablet naar `http://<ip-adres van je computer>:8000`. Als schermvullende app installeren kan alleen via HTTPS.
+
+### Accounts
+
+Registreren staat standaard uit. Zet `REGISTRATION_ENABLED=true` in `.env`, maak de accounts aan op `/register` en zet hem daarna terug op `false`. Draait de app met `php artisan config:cache`, voer dat commando na elke wijziging opnieuw uit.
+
+### Controles
+
+- `composer test`: Pint, PHPStan en de tests
+- `bun run lint`: opmaak, lint en types van de frontend
+
+SCSS staat in `resources/scss` (kleuren en maten in `_tokens.scss`) en in de `<style lang="scss">` van elk Vue-component. Vertalingen staan in `resources/js/locales` en `lang`.
+
+### Een widget toevoegen
+
+1. Voeg het type toe aan `app/Enums/WidgetType.php`: afmetingen, standaardinstellingen en validatie.
+2. Voeg de instellingen toe aan `WidgetSettings` in `resources/js/types/widgets.ts`.
+3. Maak in `resources/js/widgets` een component voor de widget en een formulier voor de instellingen, en registreer beide in `registry.ts`.
+4. Zet de titel en teksten in `resources/js/locales`.
+
+Het weer komt van [Open-Meteo](https://open-meteo.com/) (gratis voor niet-commercieel gebruik, met bronvermelding).

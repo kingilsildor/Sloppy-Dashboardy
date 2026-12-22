@@ -1,0 +1,151 @@
+<?php
+
+namespace Tests\Feature;
+
+use App\Enums\WidgetType;
+use App\Models\User;
+use App\Models\Widget;
+use Illuminate\Foundation\Testing\RefreshDatabase;
+use Inertia\Testing\AssertableInertia as Assert;
+use PHPUnit\Framework\Attributes\DataProvider;
+use Tests\TestCase;
+
+class WidgetTest extends TestCase
+{
+    use RefreshDatabase;
+
+    public function test_new_accounts_start_with_a_clock_and_weather_widget(): void
+    {
+        config(['app.registration_enabled' => true]);
+
+        $this->post(route('register.store'), [
+            'name' => 'Test User',
+            'email' => 'test@example.com',
+            'password' => 'password',
+            'password_confirmation' => 'password',
+        ]);
+
+        $this->assertDatabaseHas('widgets', ['type' => 'clock', 'x' => 0, 'y' => 0]);
+        $this->assertDatabaseHas('widgets', ['type' => 'weather', 'x' => 5, 'y' => 0]);
+    }
+
+    public function test_dashboard_only_shows_own_widgets(): void
+    {
+        $widget = Widget::factory()->create();
+        Widget::factory()->create();
+
+        $this->actingAs($widget->user)
+            ->get(route('dashboard'))
+            ->assertInertia(fn (Assert $page) => $page
+                ->has('widgets', 1)
+                ->where('widgets.0.id', $widget->id)
+                ->where('widgets.0.minW', 3));
+    }
+
+    public function test_new_widgets_fill_the_first_free_spot(): void
+    {
+        $user = User::factory()->create();
+        Widget::factory()->for($user)->create(['x' => 0, 'w' => 5, 'h' => 3]);
+
+        $this->actingAs($user)->post(route('widgets.store'), ['type' => 'weather'])->assertRedirect();
+        $this->assertDatabaseHas('widgets', ['type' => 'weather', 'x' => 5, 'y' => 0]);
+
+        $this->post(route('widgets.store'), ['type' => 'weather']);
+        $this->assertDatabaseHas('widgets', ['type' => 'weather', 'x' => 0, 'y' => 3]);
+    }
+
+    public function test_unknown_widget_types_are_rejected(): void
+    {
+        $this->actingAs(User::factory()->create())
+            ->post(route('widgets.store'), ['type' => 'unknown'])
+            ->assertSessionHasErrors('type');
+    }
+
+    public function test_settings_are_validated_per_type(): void
+    {
+        $widget = Widget::factory()->create();
+        $this->actingAs($widget->user);
+
+        $this->patch(route('widgets.update', $widget), ['settings' => ['showSeconds' => true]])->assertSessionHasNoErrors();
+        $this->assertTrue($widget->refresh()->settings['showSeconds']);
+
+        $this->patch(route('widgets.update', $widget), ['settings' => ['showSeconds' => true, 'other' => 1]])
+            ->assertSessionHasErrors('settings');
+    }
+
+    public function test_layout_is_saved(): void
+    {
+        $widget = Widget::factory()->create();
+
+        $this->actingAs($widget->user)
+            ->put(route('widgets.layout'), ['widgets' => [['id' => $widget->id, 'x' => 7, 'y' => 1, 'w' => 5, 'h' => 4]]])
+            ->assertSessionHasNoErrors();
+
+        $this->assertDatabaseHas('widgets', ['id' => $widget->id, 'x' => 7, 'y' => 1, 'w' => 5, 'h' => 4]);
+    }
+
+    /**
+     * @param  array<string, int>  $position
+     */
+    #[DataProvider('invalidPositions')]
+    public function test_positions_outside_the_grid_are_rejected(array $position): void
+    {
+        $widget = Widget::factory()->create();
+
+        $this->actingAs($widget->user)
+            ->put(route('widgets.layout'), ['widgets' => [['id' => $widget->id, 'x' => 0, 'y' => 0, 'w' => 5, 'h' => 2, ...$position]]])
+            ->assertSessionHasErrors();
+
+        $this->assertSame(0, $widget->refresh()->x);
+    }
+
+    /**
+     * @return array<string, array{array<string, int>}>
+     */
+    public static function invalidPositions(): array
+    {
+        return [
+            'too far right' => [['x' => 8]],
+            'negative' => [['x' => -1]],
+            'no width' => [['w' => 0]],
+            'too high' => [['h' => 7]],
+        ];
+    }
+
+    public function test_widgets_of_others_cannot_be_touched(): void
+    {
+        $widget = Widget::factory()->weather()->create();
+        $original = $widget->refresh()->getAttributes();
+        $this->actingAs(User::factory()->create());
+
+        $this->patch(route('widgets.update', $widget), ['settings' => ['showSeconds' => true]])->assertNotFound();
+        $this->delete(route('widgets.destroy', $widget))->assertNotFound();
+        $this->get(route('widgets.weather', $widget))->assertNotFound();
+        $this->put(route('widgets.layout'), ['widgets' => [['id' => $widget->id, 'x' => 7, 'y' => 1, 'w' => 5, 'h' => 4]]]);
+
+        $this->assertSame($original, $widget->refresh()->getAttributes());
+    }
+
+    public function test_widgets_can_be_removed(): void
+    {
+        $widget = Widget::factory()->create();
+
+        $this->actingAs($widget->user)->delete(route('widgets.destroy', $widget))->assertRedirect();
+
+        $this->assertModelMissing($widget);
+    }
+
+    public function test_widgets_are_removed_with_the_account(): void
+    {
+        $widget = Widget::factory()->create();
+
+        $widget->user->delete();
+
+        $this->assertModelMissing($widget);
+    }
+
+    public function test_guests_cannot_add_widgets(): void
+    {
+        $this->post(route('widgets.store'), ['type' => WidgetType::Clock->value])->assertRedirect(route('login'));
+    }
+}

@@ -1,0 +1,83 @@
+<script setup lang="ts">
+import { Link, router, usePage } from '@inertiajs/vue3';
+import {
+    DropdownMenuContent,
+    DropdownMenuItem,
+    DropdownMenuPortal,
+    DropdownMenuRoot,
+    DropdownMenuTrigger,
+} from 'reka-ui';
+import { computed } from 'vue';
+import { getInitials } from '@/composables/useInitials';
+import { logout } from '@/routes';
+import { edit } from '@/routes/profile';
+
+const page = usePage();
+const user = computed(() => page.props.auth.user);
+
+const submitLogout = () => {
+    router.flushAll();
+    router.post(logout());
+};
+</script>
+
+<template>
+    <DropdownMenuRoot v-if="user">
+        <DropdownMenuTrigger
+            class="user-menu__trigger"
+            :aria-label="$t('nav.userMenu', { name: user.name })"
+        >
+            {{ getInitials(user.name) }}
+        </DropdownMenuTrigger>
+
+        <DropdownMenuPortal>
+            <DropdownMenuContent class="menu" align="end" :side-offset="8">
+                <p class="user-menu__name">{{ user.name }}</p>
+
+                <DropdownMenuItem as-child>
+                    <Link :href="edit()" class="menu__item">
+                        {{ $t('nav.settings') }}
+                    </Link>
+                </DropdownMenuItem>
+
+                <DropdownMenuItem class="menu__item" @select="submitLogout">
+                    {{ $t('nav.logout') }}
+                </DropdownMenuItem>
+            </DropdownMenuContent>
+        </DropdownMenuPortal>
+    </DropdownMenuRoot>
+</template>
+
+<style lang="scss">
+@use 'mixins';
+
+.user-menu {
+    &__trigger {
+        width: 45px;
+        height: 45px;
+        padding: 0;
+        border: 0;
+        border-radius: 50%;
+        background: var(--color-accent);
+        color: var(--color-on-accent);
+        font-size: var(--text-sm);
+        font-weight: 600;
+        cursor: pointer;
+
+        @include mixins.focus-ring;
+
+        &:active {
+            background: var(--color-accent-strong);
+        }
+    }
+
+    &__name {
+        padding: 8px 12px;
+        overflow: hidden;
+        color: var(--color-text-muted);
+        font-size: var(--text-sm);
+        text-overflow: ellipsis;
+        white-space: nowrap;
+    }
+}
+</style>
