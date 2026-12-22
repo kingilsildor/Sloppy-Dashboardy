@@ -17,6 +17,7 @@ Alles wat er uiteindelijk in moet komen, verdeeld in losse features. Stand op 22
 - F2: wisselen tussen alle profielen zonder uit te loggen.
 - F3: één vaste manier om iets persoonlijk of gedeeld te maken, met de trait `BelongsToProfile`.
 - T1: TODO-lijsten met eenmalige items, persoonlijk en gedeeld, met een pagina en een widget.
+- K1: de klok wordt elke minuut mede mogelijk gemaakt door een ander merk.
 
 ## F: Fundament
 
@@ -27,12 +28,11 @@ Alles wat er uiteindelijk in moet komen, verdeeld in losse features. Stand op 22
 
 ## K: Klok
 
-| Nr  | Feature                    | Af als                                                                                 | Eerst af |
-| --- | -------------------------- | -------------------------------------------------------------------------------------- | -------- |
-| K1  | Mede mogelijk gemaakt door | De klok toont elke keer een ander merk uit een eigen lijst.                            | -        |
-| K2  | Screensaver                | Na een tijd zonder aanraking vullen klok en datum het scherm. Eén tik brengt je terug. | -        |
-| K3  | Timers                     | Er kunnen meerdere timers tegelijk lopen, met geluid op de tablet.                     | F5       |
-| K4  | Alarmen                    | Een alarm gaat af op een vast tijdstip, eenmalig of op gekozen dagen.                  | F5, K3   |
+| Nr  | Feature     | Af als                                                                                 | Eerst af |
+| --- | ----------- | -------------------------------------------------------------------------------------- | -------- |
+| K2  | Screensaver | Na een tijd zonder aanraking vullen klok en datum het scherm. Eén tik brengt je terug. | -        |
+| K3  | Timers      | Er kunnen meerdere timers tegelijk lopen, met geluid op de tablet.                     | F5       |
+| K4  | Alarmen     | Een alarm gaat af op een vast tijdstip, eenmalig of op gekozen dagen.                  | F5, K3   |
 
 ## T: Taken en huishouden
 

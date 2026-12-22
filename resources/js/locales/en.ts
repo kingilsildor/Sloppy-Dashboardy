@@ -92,6 +92,7 @@ const en: typeof nl = {
     widgets: {
         clock: {
             title: 'Clock',
+            sponsor: 'Made possible in part by {sponsor}',
             showSeconds: 'Show seconds',
         },
         tasks: {

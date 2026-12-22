@@ -90,6 +90,7 @@ export default {
     widgets: {
         clock: {
             title: 'Klok',
+            sponsor: 'Mede mogelijk gemaakt door {sponsor}',
             showSeconds: 'Seconden tonen',
         },
         tasks: {

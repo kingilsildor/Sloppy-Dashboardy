@@ -1,23 +1,16 @@
 <script setup lang="ts">
-import { computed, onUnmounted, ref } from 'vue';
+import { computed } from 'vue';
 import { useDateLocale } from '@/composables/useDateLocale';
+import { useNow } from '@/composables/useNow';
 import type { Widget } from '@/types';
+import { getSponsor } from '@/widgets/sponsors';
 
 const props = defineProps<{
     widget: Widget<'clock'>;
 }>();
 
 const dateLocale = useDateLocale();
-const now = ref(new Date());
-let timer: ReturnType<typeof setTimeout>;
-
-const tick = () => {
-    now.value = new Date();
-    timer = setTimeout(tick, 1000 - now.value.getMilliseconds());
-};
-
-tick();
-onUnmounted(() => clearTimeout(timer));
+const now = useNow();
 
 const time = computed(() =>
     now.value.toLocaleTimeString(dateLocale.value, {
@@ -48,12 +41,16 @@ const date = computed(() =>
             {{ time }}
         </time>
         <p class="clock-widget__date">{{ date }}</p>
+        <p class="clock-widget__sponsor">
+            {{ $t('widgets.clock.sponsor', { sponsor: getSponsor(now) }) }}
+        </p>
     </div>
 </template>
 
 <style lang="scss">
 .clock-widget {
     display: grid;
+    grid-template-columns: minmax(0, 1fr);
     align-content: center;
     justify-items: center;
     height: 100%;
@@ -76,6 +73,20 @@ const date = computed(() =>
 
         &::first-letter {
             text-transform: uppercase;
+        }
+    }
+
+    &__sponsor {
+        display: none;
+        margin-top: 8px;
+        overflow: hidden;
+        color: var(--color-text-muted);
+        font-size: var(--text-sm);
+        text-overflow: ellipsis;
+        white-space: nowrap;
+
+        @container widget (min-height: 140px) {
+            display: block;
         }
     }
 }
