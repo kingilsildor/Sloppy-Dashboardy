@@ -2,12 +2,12 @@
 
 namespace App\Models;
 
+use App\Concerns\BelongsToProfile;
 use App\Enums\WidgetType;
 use Database\Factories\WidgetFactory;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
-use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 /**
  * @property int $id
@@ -18,12 +18,13 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
  * @property int $w
  * @property int $h
  * @property array<string, mixed> $settings
+ * @property-read User|null $user
  */
 #[Fillable(['type', 'x', 'y', 'w', 'h', 'settings'])]
 class Widget extends Model
 {
     /** @use HasFactory<WidgetFactory> */
-    use HasFactory;
+    use BelongsToProfile, HasFactory;
 
     public const int GRID_COLUMNS = 12;
 
@@ -35,14 +36,6 @@ class Widget extends Model
             && $x + $w > $this->x
             && $y < $this->y + $this->h
             && $y + $h > $this->y;
-    }
-
-    /**
-     * @return BelongsTo<User, $this>
-     */
-    public function user(): BelongsTo
-    {
-        return $this->belongsTo(User::class);
     }
 
     /**

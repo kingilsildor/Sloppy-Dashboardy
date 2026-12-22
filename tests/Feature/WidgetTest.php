@@ -212,6 +212,16 @@ class WidgetTest extends TestCase
         $this->put(route('profile.activate'), ['user_id' => $other->id])->assertSessionHasErrors('user_id');
     }
 
+    public function test_records_are_scoped_to_a_person_or_the_household(): void
+    {
+        $personal = Widget::factory()->create();
+        $shared = Widget::factory()->household()->create();
+
+        $this->assertTrue(Widget::query()->forProfile($personal->profile())->sole()->is($personal));
+        $this->assertTrue(Widget::query()->forProfile($shared->profile())->sole()->is($shared));
+        $this->assertNull($shared->profile()->user);
+    }
+
     public function test_guests_cannot_add_widgets(): void
     {
         $this->post(route('widgets.store'), ['type' => WidgetType::Clock->value])->assertRedirect(route('login'));

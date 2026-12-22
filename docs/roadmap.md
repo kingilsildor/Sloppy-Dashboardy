@@ -15,14 +15,14 @@ Alles wat er uiteindelijk in moet komen, verdeeld in losse features. Stand op 22
 - Gedeelde huishoudtaken: herhalen, toewijzen, om de beurt en geschiedenis.
 - F1: een algemeen dashboard van het huishouden, naast dat van ieder account.
 - F2: wisselen tussen alle profielen zonder uit te loggen.
+- F3: één vaste manier om iets persoonlijk of gedeeld te maken, met de trait `BelongsToProfile`.
 
 ## F: Fundament
 
-| Nr  | Feature                       | Af als                                                                                                   | Eerst af |
-| --- | ----------------------------- | -------------------------------------------------------------------------------------------------------- | -------- |
-| F3  | Individueel en huishouden `*` | Er is één vaste manier om iets persoonlijk of gedeeld te maken, voor het eerst gebruikt in T1.           | -        |
-| F4  | Meerdere schermen             | Een dashboard kan meer dan één scherm hebben, omdat niet alles in het grid van 12x6 past.                | -        |
-| F5  | Meldingen                     | Er is een vaste plek voor meldingen op de tablet, en de server kan ze op een gepland moment klaarzetten. | -        |
+| Nr  | Feature           | Af als                                                                                                   | Eerst af |
+| --- | ----------------- | -------------------------------------------------------------------------------------------------------- | -------- |
+| F4  | Meerdere schermen | Een dashboard kan meer dan één scherm hebben, omdat niet alles in het grid van 12x6 past.                | -        |
+| F5  | Meldingen         | Er is een vaste plek voor meldingen op de tablet, en de server kan ze op een gepland moment klaarzetten. | -        |
 
 ## K: Klok
 
@@ -37,9 +37,9 @@ Alles wat er uiteindelijk in moet komen, verdeeld in losse features. Stand op 22
 
 | Nr  | Feature                                | Af als                                                                                          | Eerst af |
 | --- | -------------------------------------- | ----------------------------------------------------------------------------------------------- | -------- |
-| T1  | TODO-lijst `*`                         | Je zet eenmalige items op een persoonlijke of gedeelde lijst. De huidige taken herhalen altijd. | F3       |
+| T1  | TODO-lijst `*`                         | Je zet eenmalige items op een persoonlijke of gedeelde lijst. De huidige taken herhalen altijd. | -        |
 | T2  | Huishoudtaken per kamer (Sweepy)       | Taken horen bij een kamer, en je ziet per kamer hoe vies het is.                                | -        |
-| T3  | Huishoudtaken per persoon `*` (Sweepy) | Iedereen ziet de eigen taken apart, naast die van het huishouden.                               | F3       |
+| T3  | Huishoudtaken per persoon `*` (Sweepy) | Iedereen ziet de eigen taken apart, naast die van het huishouden.                               | -        |
 | T4  | Planten water geven                    | Elke plant heeft een schema en geeft een melding als het tijd is.                               | F5       |
 | T5  | Recepten                               | Er is een pagina met recepten en een widget die er een toont.                                   | -        |
 | T6  | Agenda                                 | De afspraken van vandaag en de komende dagen staan in een widget.                               | -        |
@@ -47,12 +47,12 @@ Alles wat er uiteindelijk in moet komen, verdeeld in losse features. Stand op 22
 
 ## P: Punten en voortgang
 
-| Nr  | Feature                             | Af als                                                                                                         | Eerst af    |
-| --- | ----------------------------------- | -------------------------------------------------------------------------------------------------------------- | ----------- |
-| P1  | Persoonlijke punten                 | Een taak heeft een zwaarte en levert punten op, berekend uit `task_completions` zodat eerdere taken meetellen. | -           |
-| P2  | Achievements en goals (bereikt) `*` | Je stelt doelen in en ziet wat er behaald is.                                                                  | F3, P1      |
-| P3  | Skill progress `*`                  | Je houdt de voortgang per skill bij.                                                                           | F3, vraag 1 |
-| P4  | Days since last accident `*`        | Een teller met een resetknop en het record.                                                                    | F3          |
+| Nr  | Feature                             | Af als                                                                                                         | Eerst af |
+| --- | ----------------------------------- | -------------------------------------------------------------------------------------------------------------- | -------- |
+| P1  | Persoonlijke punten                 | Een taak heeft een zwaarte en levert punten op, berekend uit `task_completions` zodat eerdere taken meetellen. | -        |
+| P2  | Achievements en goals (bereikt) `*` | Je stelt doelen in en ziet wat er behaald is.                                                                  | P1       |
+| P3  | Skill progress `*`                  | Je houdt de voortgang per skill bij.                                                                           | vraag 1  |
+| P4  | Days since last accident `*`        | Een teller met een resetknop en het record.                                                                    | -        |
 
 ## V: Vermaak en nieuws
 
@@ -61,15 +61,15 @@ Alles wat er uiteindelijk in moet komen, verdeeld in losse features. Stand op 22
 | V1  | Berenquote van de dag                    | Er staat elke dag een andere quote uit een eigen lijst.                                                                                                                                                           | -        |
 | V2  | Random facts of today                    | Er staan elke dag andere feitjes.                                                                                                                                                                                 | -        |
 | V3  | Nieuws                                   | De koppen uit gekozen bronnen verversen vanzelf.                                                                                                                                                                  | -        |
-| V4  | Nieuwe films, series en anime (Plex) `*` | Je ziet wat er nieuw is op Plex, voor jezelf of voor iedereen.                                                                                                                                                    | F3       |
+| V4  | Nieuwe films, series en anime (Plex) `*` | Je ziet wat er nieuw is op Plex, voor jezelf of voor iedereen.                                                                                                                                                    | -        |
 | V5  | Muziek challenge                         | Een widget toont [Muziek maand](https://voeryou.nl/muziek) in een iframe: elke dag een genre met de volgende letter van het alfabet. De pagina ververst na middernacht en het genre blijft de hele dag hetzelfde. | vraag 3  |
 
 ## O: Onderweg
 
 | Nr  | Feature     | Af als                                                          | Eerst af |
 | --- | ----------- | --------------------------------------------------------------- | -------- |
-| O1  | OV `*`      | Je ziet de vertrektijden in de buurt en op je eigen route.      | F3       |
-| O2  | Verkeer `*` | Je ziet de reistijd en drukte in de buurt en op je eigen route. | F3       |
+| O1  | OV `*`      | Je ziet de vertrektijden in de buurt en op je eigen route.      | -        |
+| O2  | Verkeer `*` | Je ziet de reistijd en drukte in de buurt en op je eigen route. | -        |
 
 ## H: Huis en apparaten (later)
 

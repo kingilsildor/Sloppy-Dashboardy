@@ -62,7 +62,7 @@ final readonly class Profile
      */
     public function widgets(): Builder
     {
-        return Widget::query()->where('user_id', $this->user?->id);
+        return Widget::query()->forProfile($this);
     }
 
     public function addWidget(WidgetType $type): Widget

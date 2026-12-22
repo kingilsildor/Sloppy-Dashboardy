@@ -42,6 +42,14 @@ SCSS staat in `resources/scss` (kleuren en maten in `_tokens.scss`) en in de `<s
 
 Het huishouden heeft een gedeeld dashboard en elk account een eigen. Bovenin wissel je met één tik tussen alle dashboards, zonder opnieuw in te loggen. Iedereen in huis kan elk dashboard bekijken en aanpassen; de accountinstellingen blijven die van de ingelogde gebruiker. De keuze blijft staan tot je weer wisselt. Een widget zonder `user_id` hoort bij het huishouden.
 
+### Individueel en huishouden
+
+Alles wat van één persoon óf van het hele huishouden kan zijn, werkt op dezelfde manier:
+
+1. Geef de tabel een `user_id` die leeg mag zijn: `$table->foreignId('user_id')->nullable()->constrained()->cascadeOnDelete()`. Leeg betekent: van het huishouden.
+2. Gebruik de trait `App\Concerns\BelongsToProfile` in het model.
+3. Haal gegevens op met `Model::query()->forProfile($profile)`. `Profile::active($request)` is het dashboard dat open staat.
+
 ### Taken
 
 Taken zijn gedeeld: iedereen met een account ziet dezelfde lijst. Zo werkt de planning:
