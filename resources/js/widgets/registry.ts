@@ -1,5 +1,6 @@
 import type { Component } from 'vue';
 import type { WidgetType } from '@/types';
+import AccidentsWidget from '@/widgets/AccidentsWidget.vue';
 import ClockSettingsForm from '@/widgets/ClockSettingsForm.vue';
 import ClockWidget from '@/widgets/ClockWidget.vue';
 import GoalsWidget from '@/widgets/GoalsWidget.vue';
@@ -52,6 +53,12 @@ export const widgetRegistry: Record<WidgetType, WidgetDefinition> = {
     recipe: {
         title: 'widgets.recipe.title',
         component: RecipeWidget,
+    },
+    accidents: {
+        title: 'widgets.accidents.title',
+        component: AccidentsWidget,
+        settingsForm: ScopeSettingsForm,
+        onlyChoosesProfile: true,
     },
     quote: {
         title: 'widgets.quote.title',

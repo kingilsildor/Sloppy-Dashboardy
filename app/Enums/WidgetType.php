@@ -17,6 +17,7 @@ enum WidgetType: string
     case Goals = 'goals';
     case Rooms = 'rooms';
     case Recipe = 'recipe';
+    case Accidents = 'accidents';
 
     /**
      * @return array{w: int, h: int, minW: int, minH: int}
@@ -35,6 +36,7 @@ enum WidgetType: string
             self::Goals => ['w' => 4, 'h' => 3, 'minW' => 3, 'minH' => 2],
             self::Rooms => ['w' => 4, 'h' => 3, 'minW' => 3, 'minH' => 2],
             self::Recipe => ['w' => 4, 'h' => 2, 'minW' => 4, 'minH' => 2],
+            self::Accidents => ['w' => 4, 'h' => 3, 'minW' => 3, 'minH' => 2],
         };
     }
 
@@ -47,7 +49,7 @@ enum WidgetType: string
             self::Clock => ['showSeconds' => false],
             self::Weather => ['location' => null],
             self::Quote, self::Timers, self::Plants, self::Points, self::Rooms, self::Recipe => [],
-            self::Tasks, self::Todos, self::Goals => ['shared' => false],
+            self::Tasks, self::Todos, self::Goals, self::Accidents => ['shared' => false],
         };
     }
 
@@ -71,7 +73,7 @@ enum WidgetType: string
             self::Quote, self::Timers, self::Plants, self::Points, self::Rooms, self::Recipe => [
                 'settings' => ['present', 'array', 'size:0'],
             ],
-            self::Tasks, self::Todos, self::Goals => [
+            self::Tasks, self::Todos, self::Goals, self::Accidents => [
                 'settings' => ['required', 'array:shared'],
                 'settings.shared' => ['required', 'boolean'],
             ],

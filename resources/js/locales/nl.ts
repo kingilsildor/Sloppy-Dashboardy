@@ -287,6 +287,20 @@ export default {
             loading: 'Recept ophalen…',
             failed: 'De recepten zijn nu niet op te halen. We proberen het zo opnieuw.',
         },
+        accidents: {
+            title: 'Dagen zonder ongeluk',
+            days: 'dagen zonder ongeluk | dag zonder ongeluk | dagen zonder ongeluk',
+            record: 'Record {record}',
+            reset: 'Ongelukje',
+            empty: 'De teller loopt nog niet.',
+            start: 'Start de teller',
+            confirmTitle: 'Was er een ongeluk?',
+            confirmDescription:
+                'De teller gaat terug naar 0. Het record blijft staan.',
+            confirm: 'Terug naar 0',
+            loading: 'Teller ophalen…',
+            failed: 'De teller is nu niet op te halen. We proberen het zo opnieuw.',
+        },
         quote: {
             title: 'Berenquote van de dag',
             source: 'Beer',

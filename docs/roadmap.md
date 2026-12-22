@@ -29,6 +29,7 @@ Alles wat er uiteindelijk in moet komen, verdeeld in losse features. Stand op 22
 - T2: taken per kamer, met per kamer hoe vies het is.
 - T3: eigen taken per persoon, naast die van het huishouden.
 - T5: recepten met ingrediënten en bereiding, en elke dag een ander recept in de widget.
+- P4: een teller voor days since last accident, met record, per persoon en voor het huishouden.
 
 ## F: Fundament
 
@@ -50,10 +51,9 @@ Alles wat er uiteindelijk in moet komen, verdeeld in losse features. Stand op 22
 
 ## P: Punten en voortgang
 
-| Nr  | Feature                      | Af als                                      | Eerst af |
-| --- | ---------------------------- | ------------------------------------------- | -------- |
-| P3  | Skill progress `*`           | Je houdt de voortgang per skill bij.        | vraag 1  |
-| P4  | Days since last accident `*` | Een teller met een resetknop en het record. | -        |
+| Nr  | Feature            | Af als                               | Eerst af |
+| --- | ------------------ | ------------------------------------ | -------- |
+| P3  | Skill progress `*` | Je houdt de voortgang per skill bij. | vraag 1  |
 
 ## V: Vermaak en nieuws
 
@@ -101,7 +101,7 @@ Deze groep wacht op Home Assistant, en dat duurt nog lang. Tot die tijd pakken w
 3. T6, zodra bekend is welke agenda jullie gebruiken.
 4. H1 t/m H8 pas als Home Assistant er is.
 
-V2 en P4 zijn klein en kunnen er altijd tussendoor.
+V2 is klein en kan er altijd tussendoor.
 
 ## Aannames
 

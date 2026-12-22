@@ -1,3 +1,4 @@
+export * from './accidents';
 export * from './alarms';
 export * from './auth';
 export * from './goals';
