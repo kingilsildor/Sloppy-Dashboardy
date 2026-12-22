@@ -22,6 +22,7 @@ Alles wat er uiteindelijk in moet komen, verdeeld in losse features. Stand op 22
 - V1: elke dag een andere berenquote, in het Nederlands en Engels.
 - F5: meldingen op elk scherm, die de server vooraf klaarzet.
 - K3: meerdere timers tegelijk, met geluid, een pagina en een widget.
+- K4: alarmen op een vast tijdstip, eenmalig of op gekozen dagen.
 
 ## F: Fundament
 
@@ -31,9 +32,8 @@ Alles wat er uiteindelijk in moet komen, verdeeld in losse features. Stand op 22
 
 ## K: Klok
 
-| Nr  | Feature | Af als                                                                | Eerst af |
-| --- | ------- | --------------------------------------------------------------------- | -------- |
-| K4  | Alarmen | Een alarm gaat af op een vast tijdstip, eenmalig of op gekozen dagen. | -        |
+| Nr  | Feature | Af als | Eerst af |
+| --- | ------- | ------ | -------- |
 
 ## T: Taken en huishouden
 

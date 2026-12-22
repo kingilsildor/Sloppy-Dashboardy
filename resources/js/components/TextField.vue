@@ -8,7 +8,7 @@ const props = withDefaults(
     defineProps<{
         name: string;
         label: string;
-        type?: 'text' | 'email' | 'password' | 'number' | 'date';
+        type?: 'text' | 'email' | 'password' | 'number' | 'date' | 'time';
         error?: string;
         defaultValue?: string;
         focus?: boolean;

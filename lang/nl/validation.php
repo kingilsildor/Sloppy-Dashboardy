@@ -50,6 +50,7 @@ return [
         'name' => 'naam',
         'password' => 'wachtwoord',
         'recurrence' => 'herhaling',
+        'time' => 'tijd',
         'title' => 'taak',
         'user_id' => 'persoon',
     ],

@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Enums\ReminderType;
+use App\Models\Alarm;
 use App\Models\Reminder;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -15,7 +16,15 @@ class TimerController extends Controller
 
     public function index(): Response
     {
-        return Inertia::render('Timers');
+        return Inertia::render('Timers', [
+            'alarms' => Alarm::query()->orderBy('time')->orderBy('id')->get()->map(fn (Alarm $alarm) => [
+                'id' => $alarm->id,
+                'title' => $alarm->title,
+                'time' => $alarm->time,
+                'weekdays' => $alarm->weekdays,
+                'isEnabled' => $alarm->is_enabled,
+            ]),
+        ]);
     }
 
     public function store(Request $request): RedirectResponse

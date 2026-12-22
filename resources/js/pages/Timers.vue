@@ -1,15 +1,23 @@
 <script setup lang="ts">
-import { Head } from '@inertiajs/vue3';
+import { Head, usePoll } from '@inertiajs/vue3';
+import AlarmPanel from '@/components/AlarmPanel.vue';
 import TimerForm from '@/components/TimerForm.vue';
 import TimerItem from '@/components/TimerItem.vue';
 import TimerPresets from '@/components/TimerPresets.vue';
 import { useRunningTimers } from '@/composables/useRunningTimers';
+import type { Alarm } from '@/types';
+
+defineProps<{
+    alarms: Alarm[];
+}>();
+
+usePoll(60_000);
 
 const timers = useRunningTimers();
 </script>
 
 <template>
-    <Head :title="$t('timers.title')" />
+    <Head :title="$t('nav.timers')" />
 
     <div class="timers-page">
         <section class="timers-page__panel">
@@ -28,6 +36,8 @@ const timers = useRunningTimers();
                 </li>
             </ul>
         </section>
+
+        <AlarmPanel :alarms="alarms" />
     </div>
 </template>
 
@@ -42,7 +52,6 @@ const timers = useRunningTimers();
         display: grid;
         grid-template-columns: minmax(0, 1fr);
         gap: 16px;
-        max-width: 750px;
         min-width: 0;
         padding: 16px;
         border-radius: var(--radius-md);

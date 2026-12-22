@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\ActiveProfileController;
+use App\Http\Controllers\AlarmController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\ReminderController;
 use App\Http\Controllers\TaskCompletionController;
@@ -31,9 +32,12 @@ Route::middleware(['auth', 'verified'])->group(function () {
 
     Route::get('timers', [TimerController::class, 'index'])->name('timers.index');
     Route::post('timers', [TimerController::class, 'store'])->name('timers.store');
+    Route::post('alarms', [AlarmController::class, 'store'])->name('alarms.store');
     Route::get('reminders', [ReminderController::class, 'index'])->name('reminders.index');
 
     Route::missing(TaskController::missing(...))->group(function () {
+        Route::patch('alarms/{alarm}', [AlarmController::class, 'update'])->whereNumber('alarm')->name('alarms.update');
+        Route::delete('alarms/{alarm}', [AlarmController::class, 'destroy'])->whereNumber('alarm')->name('alarms.destroy');
         Route::post('reminders/{reminder}/snooze', [ReminderController::class, 'snooze'])->whereNumber('reminder')->name('reminders.snooze');
         Route::delete('reminders/{reminder}', [ReminderController::class, 'destroy'])->whereNumber('reminder')->name('reminders.destroy');
 
