@@ -69,6 +69,12 @@ return [
 
     'household_timezone' => env('HOUSEHOLD_TIMEZONE', 'Europe/Amsterdam'),
 
+    'home_place' => env('HOME_PLACE_NAME') ? [
+        'name' => env('HOME_PLACE_NAME'),
+        'latitude' => (float) env('HOME_PLACE_LATITUDE'),
+        'longitude' => (float) env('HOME_PLACE_LONGITUDE'),
+    ] : null,
+
     /*
     |--------------------------------------------------------------------------
     | Application Locale Configuration

@@ -18,6 +18,7 @@ use App\Http\Controllers\TaskCompletionController;
 use App\Http\Controllers\TaskController;
 use App\Http\Controllers\TimerController;
 use App\Http\Controllers\TodoController;
+use App\Http\Controllers\TransitController;
 use App\Http\Controllers\WasteController;
 use App\Http\Controllers\WeatherController;
 use App\Http\Controllers\WidgetController;
@@ -37,6 +38,9 @@ Route::middleware(['auth', 'verified'])->group(function () {
 
     Route::get('widgets/{widget}/weather', [WeatherController::class, 'show'])->whereNumber('widget')->name('widgets.weather');
     Route::get('weather/places', [WeatherController::class, 'places'])->middleware('throttle:60,1')->name('weather.places');
+
+    Route::get('widgets/{widget}/transit', [TransitController::class, 'show'])->whereNumber('widget')->name('widgets.transit');
+    Route::get('transit/places', [TransitController::class, 'places'])->middleware('throttle:60,1')->name('transit.places');
 
     Route::get('widgets/{widget}/todos', [TodoController::class, 'widget'])->whereNumber('widget')->name('widgets.todos');
     Route::get('todos', [TodoController::class, 'index'])->name('todos.index');

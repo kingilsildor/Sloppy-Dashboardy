@@ -127,6 +127,12 @@ De widget toont https://voeryou.nl/muziek in een iframe en laadt die na midderna
 
 De koppen komen uit de RSS-feeds van NOS, NU.nl, Tweakers en BBC News en worden tien minuten bewaard. Per widget kies je de bronnen. Een bron voeg je toe in `app/Enums/NewsSource.php`, `resources/js/types/news.ts` en `resources/js/widgets/newsSources.ts`.
 
+### OV
+
+De widget toont wat er binnen 800 meter vertrekt en, als je een bestemming invult, je eigen route daarheen. Je stelt beide per widget in, dus ieder dashboard kan een eigen plek en route hebben. Een nieuwe widget begint op de plek uit `HOME_PLACE_NAME`, `HOME_PLACE_LATITUDE` en `HOME_PLACE_LONGITUDE` in `.env`.
+
+De gegevens komen van [Transitous](https://transitous.org/sources/), gratis voor opensource zonder winstoogmerk. Vertrektijden worden één minuut bewaard en routes vijf minuten. Transitous vraagt om een contactadres bij elk verzoek: zet een e-mailadres of website in `TRANSITOUS_CONTACT`.
+
 ### Een widget toevoegen
 
 1. Voeg het type toe aan `app/Enums/WidgetType.php`: afmetingen, standaardinstellingen en validatie.

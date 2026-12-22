@@ -24,6 +24,7 @@ enum WidgetType: string
     case Waste = 'waste';
     case Music = 'music';
     case Skills = 'skills';
+    case Transit = 'transit';
 
     /**
      * @return array{w: int, h: int, minW: int, minH: int}
@@ -49,6 +50,7 @@ enum WidgetType: string
             self::Waste => ['w' => 4, 'h' => 3, 'minW' => 3, 'minH' => 2],
             self::Music => ['w' => 6, 'h' => 4, 'minW' => 4, 'minH' => 3],
             self::Skills => ['w' => 4, 'h' => 3, 'minW' => 3, 'minH' => 2],
+            self::Transit => ['w' => 5, 'h' => 3, 'minW' => 4, 'minH' => 3],
         };
     }
 
@@ -60,6 +62,7 @@ enum WidgetType: string
         return match ($this) {
             self::Clock => ['showSeconds' => false],
             self::Weather => ['location' => null],
+            self::Transit => ['place' => config('app.home_place'), 'destination' => null],
             self::News => ['sources' => [NewsSource::Nos->value]],
             self::Quote, self::Timers, self::Plants, self::Points, self::Rooms, self::Recipe, self::Facts, self::Waste, self::Music => [],
             self::Tasks, self::Todos, self::Goals, self::Accidents, self::Agenda, self::Skills => ['shared' => false],
@@ -82,6 +85,17 @@ enum WidgetType: string
                 'settings.location.name' => ['required', 'string', 'max:255'],
                 'settings.location.latitude' => ['required', 'numeric', 'between:-90,90'],
                 'settings.location.longitude' => ['required', 'numeric', 'between:-180,180'],
+            ],
+            self::Transit => [
+                'settings' => ['required', 'array:place,destination'],
+                'settings.place' => ['required', 'array:name,latitude,longitude'],
+                'settings.place.name' => ['required_with:settings.place', 'string', 'max:255'],
+                'settings.place.latitude' => ['required_with:settings.place', 'numeric', 'between:-90,90'],
+                'settings.place.longitude' => ['required_with:settings.place', 'numeric', 'between:-180,180'],
+                'settings.destination' => ['present', 'nullable', 'array:name,latitude,longitude'],
+                'settings.destination.name' => ['required_with:settings.destination', 'string', 'max:255'],
+                'settings.destination.latitude' => ['required_with:settings.destination', 'numeric', 'between:-90,90'],
+                'settings.destination.longitude' => ['required_with:settings.destination', 'numeric', 'between:-180,180'],
             ],
             self::News => [
                 'settings' => ['required', 'array:sources'],

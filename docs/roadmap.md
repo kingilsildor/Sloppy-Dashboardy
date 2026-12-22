@@ -36,6 +36,7 @@ Alles wat er uiteindelijk in moet komen, verdeeld in losse features. Stand op 22
 - T6: Google Agenda's per persoon of voor het huishouden, via het geheime iCal-adres.
 - T7: de ophaaldagen van jullie containers, met een melding de avond ervoor.
 - P3: skills per persoon en voor het huishouden, met levels op basis van geoefende minuten.
+- O1: OV-vertrektijden rond een plek en een eigen route, per widget in te stellen.
 - V5: een widget met Muziek maand van voeryou.nl in een iframe.
 
 ## V: Vermaak en nieuws
@@ -48,7 +49,6 @@ Alles wat er uiteindelijk in moet komen, verdeeld in losse features. Stand op 22
 
 | Nr  | Feature     | Af als                                                          | Eerst af |
 | --- | ----------- | --------------------------------------------------------------- | -------- |
-| O1  | OV `*`      | Je ziet de vertrektijden in de buurt en op je eigen route.      | -        |
 | O2  | Verkeer `*` | Je ziet de reistijd en drukte in de buurt en op je eigen route. | -        |
 
 ## H: Huis en apparaten (later)

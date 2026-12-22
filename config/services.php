@@ -18,6 +18,10 @@ return [
         'key' => env('POSTMARK_API_KEY'),
     ],
 
+    'transitous' => [
+        'contact' => env('TRANSITOUS_CONTACT'),
+    ],
+
     'resend' => [
         'key' => env('RESEND_API_KEY'),
     ],

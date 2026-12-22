@@ -1,4 +1,5 @@
 import type { NewsSource } from '@/types/news';
+import type { TransitPlace } from '@/types/transit';
 
 export type ClockSettings = {
     showSeconds: boolean;
@@ -16,6 +17,11 @@ export type WeatherSettings = {
 
 export type NewsSettings = {
     sources: NewsSource[];
+};
+
+export type TransitSettings = {
+    place: TransitPlace | null;
+    destination: TransitPlace | null;
 };
 
 export type ScopeSettings = {
@@ -41,6 +47,7 @@ export type WidgetSettings = {
     waste: never[];
     music: never[];
     skills: ScopeSettings;
+    transit: TransitSettings;
 };
 
 export type WidgetType = keyof WidgetSettings;

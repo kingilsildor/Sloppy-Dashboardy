@@ -13,6 +13,7 @@ export * from './rooms';
 export * from './skills';
 export * from './tasks';
 export * from './todos';
+export * from './transit';
 export * from './ui';
 export * from './waste';
 export * from './widgets';

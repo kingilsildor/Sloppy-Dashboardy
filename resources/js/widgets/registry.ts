@@ -19,6 +19,8 @@ import TasksWidget from '@/widgets/TasksWidget.vue';
 import TimersWidget from '@/widgets/TimersWidget.vue';
 import ScopeSettingsForm from '@/widgets/ScopeSettingsForm.vue';
 import TodosWidget from '@/widgets/TodosWidget.vue';
+import TransitSettingsForm from '@/widgets/TransitSettingsForm.vue';
+import TransitWidget from '@/widgets/TransitWidget.vue';
 import WasteWidget from '@/widgets/WasteWidget.vue';
 import WeatherSettingsForm from '@/widgets/WeatherSettingsForm.vue';
 import WeatherWidget from '@/widgets/WeatherWidget.vue';
@@ -52,6 +54,11 @@ export const widgetRegistry: Record<WidgetType, WidgetDefinition> = {
         component: AgendaWidget,
         settingsForm: ScopeSettingsForm,
         onlyChoosesProfile: true,
+    },
+    transit: {
+        title: 'widgets.transit.title',
+        component: TransitWidget,
+        settingsForm: TransitSettingsForm,
     },
     waste: {
         title: 'widgets.waste.title',
