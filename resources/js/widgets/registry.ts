@@ -3,6 +3,7 @@ import type { WidgetType } from '@/types';
 import AccidentsWidget from '@/widgets/AccidentsWidget.vue';
 import ClockSettingsForm from '@/widgets/ClockSettingsForm.vue';
 import ClockWidget from '@/widgets/ClockWidget.vue';
+import FactsWidget from '@/widgets/FactsWidget.vue';
 import GoalsWidget from '@/widgets/GoalsWidget.vue';
 import PlantsWidget from '@/widgets/PlantsWidget.vue';
 import PointsWidget from '@/widgets/PointsWidget.vue';
@@ -59,6 +60,10 @@ export const widgetRegistry: Record<WidgetType, WidgetDefinition> = {
         component: AccidentsWidget,
         settingsForm: ScopeSettingsForm,
         onlyChoosesProfile: true,
+    },
+    facts: {
+        title: 'widgets.facts.title',
+        component: FactsWidget,
     },
     quote: {
         title: 'widgets.quote.title',

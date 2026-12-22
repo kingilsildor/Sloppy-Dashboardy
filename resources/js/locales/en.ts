@@ -301,6 +301,10 @@ const en: typeof nl = {
             loading: 'Loading counter…',
             failed: 'The counter is unavailable right now. We will try again shortly.',
         },
+        facts: {
+            title: 'Facts of today',
+            intro: 'Did you know?',
+        },
         quote: {
             title: 'Bear quote of the day',
             source: 'Bear',

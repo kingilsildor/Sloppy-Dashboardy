@@ -30,6 +30,7 @@ Alles wat er uiteindelijk in moet komen, verdeeld in losse features. Stand op 22
 - T3: eigen taken per persoon, naast die van het huishouden.
 - T5: recepten met ingrediënten en bereiding, en elke dag een ander recept in de widget.
 - P4: een teller voor days since last accident, met record, per persoon en voor het huishouden.
+- V2: elke dag twee andere feitjes, in het Nederlands en Engels.
 
 ## F: Fundament
 
@@ -59,7 +60,6 @@ Alles wat er uiteindelijk in moet komen, verdeeld in losse features. Stand op 22
 
 | Nr  | Feature                                  | Af als                                                                                                                                                                                                            | Eerst af |
 | --- | ---------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------- |
-| V2  | Random facts of today                    | Er staan elke dag andere feitjes.                                                                                                                                                                                 | -        |
 | V3  | Nieuws                                   | De koppen uit gekozen bronnen verversen vanzelf.                                                                                                                                                                  | -        |
 | V4  | Nieuwe films, series en anime (Plex) `*` | Je ziet wat er nieuw is op Plex, voor jezelf of voor iedereen.                                                                                                                                                    | -        |
 | V5  | Muziek challenge                         | Een widget toont [Muziek maand](https://voeryou.nl/muziek) in een iframe: elke dag een genre met de volgende letter van het alfabet. De pagina ververst na middernacht en het genre blijft de hele dag hetzelfde. | vraag 3  |
@@ -100,8 +100,6 @@ Deze groep wacht op Home Assistant, en dat duurt nog lang. Tot die tijd pakken w
 2. T7, zodra de bron voor jullie gemeente bekend is.
 3. T6, zodra bekend is welke agenda jullie gebruiken.
 4. H1 t/m H8 pas als Home Assistant er is.
-
-V2 is klein en kan er altijd tussendoor.
 
 ## Aannames
 

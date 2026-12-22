@@ -301,6 +301,10 @@ export default {
             loading: 'Teller ophalen…',
             failed: 'De teller is nu niet op te halen. We proberen het zo opnieuw.',
         },
+        facts: {
+            title: 'Feitjes van vandaag',
+            intro: 'Wist je dat?',
+        },
         quote: {
             title: 'Berenquote van de dag',
             source: 'Beer',

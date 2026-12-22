@@ -29,6 +29,7 @@ export type WidgetSettings = {
     rooms: never[];
     recipe: never[];
     accidents: ScopeSettings;
+    facts: never[];
 };
 
 export type WidgetType = keyof WidgetSettings;
