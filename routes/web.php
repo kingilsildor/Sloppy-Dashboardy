@@ -4,6 +4,7 @@ use App\Http\Controllers\ActiveProfileController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\TaskCompletionController;
 use App\Http\Controllers\TaskController;
+use App\Http\Controllers\TodoController;
 use App\Http\Controllers\WeatherController;
 use App\Http\Controllers\WidgetController;
 use Illuminate\Support\Facades\Route;
@@ -22,7 +23,14 @@ Route::middleware(['auth', 'verified'])->group(function () {
     Route::get('widgets/{widget}/weather', [WeatherController::class, 'show'])->whereNumber('widget')->name('widgets.weather');
     Route::get('weather/places', [WeatherController::class, 'places'])->middleware('throttle:60,1')->name('weather.places');
 
+    Route::get('widgets/{widget}/todos', [TodoController::class, 'widget'])->whereNumber('widget')->name('widgets.todos');
+    Route::get('todos', [TodoController::class, 'index'])->name('todos.index');
+    Route::post('todos', [TodoController::class, 'store'])->name('todos.store');
+
     Route::missing(TaskController::missing(...))->group(function () {
+        Route::patch('todos/{todo}', [TodoController::class, 'update'])->whereNumber('todo')->name('todos.update');
+        Route::delete('todos/{todo}', [TodoController::class, 'destroy'])->whereNumber('todo')->name('todos.destroy');
+
         Route::get('tasks', [TaskController::class, 'index'])->name('tasks.index');
         Route::get('tasks/today', [TaskController::class, 'today'])->name('tasks.today');
         Route::post('tasks', [TaskController::class, 'store'])->name('tasks.store');

@@ -13,6 +13,7 @@ export default {
     nav: {
         dashboard: 'Dashboard',
         tasks: 'Taken',
+        todos: 'TODO',
         settings: 'Instellingen',
         logout: 'Uitloggen',
         userMenu: 'Accountmenu van {name}',
@@ -20,6 +21,7 @@ export default {
     profiles: {
         label: 'Dashboard kiezen',
         household: 'Huishouden',
+        personal: 'Persoonlijk',
     },
     dashboard: {
         title: 'Dashboard',
@@ -78,6 +80,13 @@ export default {
             assignee: 'Welke persoon?',
         },
     },
+    todos: {
+        title: 'TODO',
+        new: 'Nieuw op de lijst',
+        add: 'Toevoegen',
+        remove: '{todo} verwijderen',
+        empty: 'Er staat niets op deze lijst.',
+    },
     widgets: {
         clock: {
             title: 'Klok',
@@ -90,6 +99,14 @@ export default {
             done: 'Alles is gedaan voor vandaag.',
             loading: 'Taken ophalen…',
             failed: 'De taken zijn nu niet op te halen. We proberen het zo opnieuw.',
+        },
+        todos: {
+            title: 'TODO',
+            all: 'Alle lijsten',
+            more: 'Nog 1 | Nog {count}',
+            scope: 'Welke lijst?',
+            loading: 'Lijst ophalen…',
+            failed: 'De lijst is nu niet op te halen. We proberen het zo opnieuw.',
         },
         weather: {
             title: 'Weer',

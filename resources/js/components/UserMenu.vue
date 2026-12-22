@@ -12,6 +12,7 @@ import { getInitials } from '@/composables/useInitials';
 import { logout } from '@/routes';
 import { edit } from '@/routes/profile';
 import { index as tasks } from '@/routes/tasks';
+import { index as todos } from '@/routes/todos';
 
 const page = usePage();
 const user = computed(() => page.props.auth.user);
@@ -38,6 +39,12 @@ const submitLogout = () => {
                 <DropdownMenuItem as-child>
                     <Link :href="tasks()" class="menu__item">
                         {{ $t('nav.tasks') }}
+                    </Link>
+                </DropdownMenuItem>
+
+                <DropdownMenuItem as-child>
+                    <Link :href="todos()" class="menu__item">
+                        {{ $t('nav.todos') }}
                     </Link>
                 </DropdownMenuItem>
 

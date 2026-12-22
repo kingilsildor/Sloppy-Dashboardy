@@ -1,10 +1,9 @@
 <script setup lang="ts">
-import { Link } from '@inertiajs/vue3';
-import { ChevronRight } from '@lucide/vue';
 import { computed, ref, useTemplateRef } from 'vue';
 import TaskCompletionDialog from '@/components/TaskCompletionDialog.vue';
 import TaskCompletionItem from '@/components/TaskCompletionItem.vue';
 import TaskItem from '@/components/TaskItem.vue';
+import WidgetHeader from '@/components/WidgetHeader.vue';
 import { useElementSize } from '@/composables/useElementSize';
 import { usePolledJson } from '@/composables/usePolledJson';
 import { index, today } from '@/routes/tasks';
@@ -51,17 +50,15 @@ const completingTask = ref<Task | null>(null);
 
 <template>
     <div class="tasks-widget">
-        <Link :href="index()" class="tasks-widget__header">
-            <h2>{{ $t('widgets.tasks.title') }}</h2>
-            <span class="tasks-widget__more">
-                {{
-                    hiddenCount > 0
-                        ? $t('widgets.tasks.more', hiddenCount)
-                        : $t('widgets.tasks.all')
-                }}
-                <ChevronRight :size="20" aria-hidden="true" />
-            </span>
-        </Link>
+        <WidgetHeader
+            :href="index.url()"
+            :title="$t('widgets.tasks.title')"
+            :link-text="
+                hiddenCount > 0
+                    ? $t('widgets.tasks.more', hiddenCount)
+                    : $t('widgets.tasks.all')
+            "
+        />
 
         <p v-if="hasFailed" class="tasks-widget__message">
             {{ $t('widgets.tasks.failed') }}
@@ -108,8 +105,6 @@ const completingTask = ref<Task | null>(null);
 </template>
 
 <style lang="scss">
-@use 'mixins';
-
 .tasks-widget {
     display: flex;
     flex-direction: column;
@@ -117,38 +112,6 @@ const completingTask = ref<Task | null>(null);
 
     .widget-frame.is-editing & {
         pointer-events: none;
-    }
-
-    &__header {
-        display: flex;
-        flex-shrink: 0;
-        align-items: center;
-        justify-content: space-between;
-        gap: 12px;
-        height: 45px;
-        padding: 0 8px;
-        border-radius: var(--radius-sm);
-        color: var(--color-text);
-        text-decoration: none;
-
-        @include mixins.focus-ring;
-
-        @include mixins.hover {
-            background: var(--color-background);
-        }
-
-        &:active {
-            background: var(--color-border);
-        }
-    }
-
-    &__more {
-        display: flex;
-        align-items: center;
-        gap: 4px;
-        color: var(--color-accent);
-        font-size: var(--text-sm);
-        font-weight: 600;
     }
 
     &__message {

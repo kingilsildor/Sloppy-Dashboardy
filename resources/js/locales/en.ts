@@ -15,6 +15,7 @@ const en: typeof nl = {
     nav: {
         dashboard: 'Dashboard',
         tasks: 'Tasks',
+        todos: 'To-do',
         settings: 'Settings',
         logout: 'Log out',
         userMenu: 'Account menu for {name}',
@@ -22,6 +23,7 @@ const en: typeof nl = {
     profiles: {
         label: 'Choose a dashboard',
         household: 'Household',
+        personal: 'Personal',
     },
     dashboard: {
         title: 'Dashboard',
@@ -80,6 +82,13 @@ const en: typeof nl = {
             assignee: 'Which person?',
         },
     },
+    todos: {
+        title: 'To-do',
+        new: 'New on the list',
+        add: 'Add',
+        remove: 'Remove {todo}',
+        empty: 'There is nothing on this list.',
+    },
     widgets: {
         clock: {
             title: 'Clock',
@@ -92,6 +101,14 @@ const en: typeof nl = {
             done: 'Everything is done for today.',
             loading: 'Loading tasks…',
             failed: 'The tasks are unavailable right now. We will try again shortly.',
+        },
+        todos: {
+            title: 'To-do',
+            all: 'All lists',
+            more: '1 more | {count} more',
+            scope: 'Which list?',
+            loading: 'Loading list…',
+            failed: 'The list is unavailable right now. We will try again shortly.',
         },
         weather: {
             title: 'Weather',

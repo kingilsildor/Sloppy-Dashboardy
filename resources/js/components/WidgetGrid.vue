@@ -20,6 +20,7 @@ const props = defineProps<{
     columns: number;
     rows: number;
     isEditing: boolean;
+    isHousehold: boolean;
 }>();
 
 const grid = useTemplateRef('grid');
@@ -201,6 +202,7 @@ const saveSettings = (settings: WidgetSettings[Widget['type']]) => {
                 <WidgetFrame
                     :widget="widget"
                     :is-editing="isEditing"
+                    :is-household="isHousehold"
                     @configure="configuredId = widget.id"
                     @remove="removeWidget(widget)"
                 />
@@ -217,6 +219,7 @@ const saveSettings = (settings: WidgetSettings[Widget['type']]) => {
                 <WidgetFrame
                     :widget="widget"
                     :is-editing="isEditing"
+                    :is-household="isHousehold"
                     @configure="configuredId = widget.id"
                     @remove="removeWidget(widget)"
                 />

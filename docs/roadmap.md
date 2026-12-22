@@ -16,6 +16,7 @@ Alles wat er uiteindelijk in moet komen, verdeeld in losse features. Stand op 22
 - F1: een algemeen dashboard van het huishouden, naast dat van ieder account.
 - F2: wisselen tussen alle profielen zonder uit te loggen.
 - F3: één vaste manier om iets persoonlijk of gedeeld te maken, met de trait `BelongsToProfile`.
+- T1: TODO-lijsten met eenmalige items, persoonlijk en gedeeld, met een pagina en een widget.
 
 ## F: Fundament
 
@@ -35,15 +36,14 @@ Alles wat er uiteindelijk in moet komen, verdeeld in losse features. Stand op 22
 
 ## T: Taken en huishouden
 
-| Nr  | Feature                                | Af als                                                                                          | Eerst af |
-| --- | -------------------------------------- | ----------------------------------------------------------------------------------------------- | -------- |
-| T1  | TODO-lijst `*`                         | Je zet eenmalige items op een persoonlijke of gedeelde lijst. De huidige taken herhalen altijd. | -        |
-| T2  | Huishoudtaken per kamer (Sweepy)       | Taken horen bij een kamer, en je ziet per kamer hoe vies het is.                                | -        |
-| T3  | Huishoudtaken per persoon `*` (Sweepy) | Iedereen ziet de eigen taken apart, naast die van het huishouden.                               | -        |
-| T4  | Planten water geven                    | Elke plant heeft een schema en geeft een melding als het tijd is.                               | F5       |
-| T5  | Recepten                               | Er is een pagina met recepten en een widget die er een toont.                                   | -        |
-| T6  | Agenda                                 | De afspraken van vandaag en de komende dagen staan in een widget.                               | -        |
-| T7  | Afval(wijzer)                          | Je ziet welke bak wanneer buiten moet, met een melding de avond ervoor.                         | F5       |
+| Nr  | Feature                                | Af als                                                                  | Eerst af |
+| --- | -------------------------------------- | ----------------------------------------------------------------------- | -------- |
+| T2  | Huishoudtaken per kamer (Sweepy)       | Taken horen bij een kamer, en je ziet per kamer hoe vies het is.        | -        |
+| T3  | Huishoudtaken per persoon `*` (Sweepy) | Iedereen ziet de eigen taken apart, naast die van het huishouden.       | -        |
+| T4  | Planten water geven                    | Elke plant heeft een schema en geeft een melding als het tijd is.       | F5       |
+| T5  | Recepten                               | Er is een pagina met recepten en een widget die er een toont.           | -        |
+| T6  | Agenda                                 | De afspraken van vandaag en de komende dagen staan in een widget.       | -        |
+| T7  | Afval(wijzer)                          | Je ziet welke bak wanneer buiten moet, met een melding de avond ervoor. | F5       |
 
 ## P: Punten en voortgang
 

@@ -1,8 +1,8 @@
 <script setup lang="ts">
 import { router } from '@inertiajs/vue3';
 import { House } from '@lucide/vue';
-import { useI18n } from 'vue-i18n';
 import { getInitials } from '@/composables/useInitials';
+import { useProfileName } from '@/composables/useProfileName';
 import { activate } from '@/routes/profile';
 import type { Profile } from '@/types';
 
@@ -11,9 +11,7 @@ const props = defineProps<{
     active: Profile;
 }>();
 
-const { t } = useI18n();
-
-const getName = (profile: Profile) => profile.name ?? t('profiles.household');
+const getName = useProfileName();
 
 const switchTo = (profile: Profile) => {
     if (profile.id === props.active.id) {

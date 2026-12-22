@@ -3,6 +3,8 @@ import type { WidgetType } from '@/types';
 import ClockSettingsForm from '@/widgets/ClockSettingsForm.vue';
 import ClockWidget from '@/widgets/ClockWidget.vue';
 import TasksWidget from '@/widgets/TasksWidget.vue';
+import TodosSettingsForm from '@/widgets/TodosSettingsForm.vue';
+import TodosWidget from '@/widgets/TodosWidget.vue';
 import WeatherSettingsForm from '@/widgets/WeatherSettingsForm.vue';
 import WeatherWidget from '@/widgets/WeatherWidget.vue';
 
@@ -10,6 +12,7 @@ type WidgetDefinition = {
     title: string;
     component: Component;
     settingsForm?: Component;
+    onlyChoosesProfile?: boolean;
 };
 
 export const widgetRegistry: Record<WidgetType, WidgetDefinition> = {
@@ -26,5 +29,11 @@ export const widgetRegistry: Record<WidgetType, WidgetDefinition> = {
     tasks: {
         title: 'widgets.tasks.title',
         component: TasksWidget,
+    },
+    todos: {
+        title: 'widgets.todos.title',
+        component: TodosWidget,
+        settingsForm: TodosSettingsForm,
+        onlyChoosesProfile: true,
     },
 };

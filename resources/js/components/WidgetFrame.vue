@@ -1,17 +1,26 @@
 <script setup lang="ts">
 import { Settings, X } from '@lucide/vue';
+import { computed } from 'vue';
 import type { Widget } from '@/types';
 import { widgetRegistry } from '@/widgets/registry';
 
-defineProps<{
+const props = defineProps<{
     widget: Widget;
     isEditing: boolean;
+    isHousehold: boolean;
 }>();
 
 const emit = defineEmits<{
     configure: [];
     remove: [];
 }>();
+
+const canBeConfigured = computed(() => {
+    const { settingsForm, onlyChoosesProfile } =
+        widgetRegistry[props.widget.type];
+
+    return Boolean(settingsForm) && !(props.isHousehold && onlyChoosesProfile);
+});
 </script>
 
 <template>
@@ -30,7 +39,7 @@ const emit = defineEmits<{
 
         <div v-if="isEditing" class="widget-frame__actions">
             <button
-                v-if="widgetRegistry[widget.type].settingsForm"
+                v-if="canBeConfigured"
                 type="button"
                 class="widget-frame__action"
                 :aria-label="

@@ -59,6 +59,10 @@ Taken zijn gedeeld: iedereen met een account ziet dezelfde lijst. Zo werkt de pl
 - Bij 'om de beurt' is degene aan de beurt die de taak het langst niet heeft gedaan.
 - Alleen de laatste keer van een taak kun je ongedaan maken. De geschiedenis staat in `task_completions` en blijft bewaard als je een taak of account verwijdert.
 
+### TODO-lijsten
+
+TODO's zijn eenmalig, taken herhalen. Ieder account heeft een eigen lijst en het huishouden een gedeelde. Afgevinkte items blijven tot het einde van de dag zichtbaar. Op een persoonlijk dashboard kies je bij de widget welke lijst je ziet.
+
 ### Een widget toevoegen
 
 1. Voeg het type toe aan `app/Enums/WidgetType.php`: afmetingen, standaardinstellingen en validatie.

@@ -100,6 +100,7 @@ const addWidget = (type: WidgetType) =>
             :columns="columns"
             :rows="rows"
             :is-editing="isEditing"
+            :is-household="activeProfile.id === null"
         />
     </div>
 </template>

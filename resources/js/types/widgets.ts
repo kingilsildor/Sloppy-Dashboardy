@@ -12,10 +12,15 @@ export type WeatherSettings = {
     location: WeatherLocation | null;
 };
 
+export type TodosSettings = {
+    shared: boolean;
+};
+
 export type WidgetSettings = {
     clock: ClockSettings;
     weather: WeatherSettings;
     tasks: never[];
+    todos: TodosSettings;
 };
 
 export type WidgetType = keyof WidgetSettings;
