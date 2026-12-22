@@ -2,6 +2,7 @@ import type { Component } from 'vue';
 import type { WidgetType } from '@/types';
 import ClockSettingsForm from '@/widgets/ClockSettingsForm.vue';
 import ClockWidget from '@/widgets/ClockWidget.vue';
+import PlantsWidget from '@/widgets/PlantsWidget.vue';
 import QuoteWidget from '@/widgets/QuoteWidget.vue';
 import TasksWidget from '@/widgets/TasksWidget.vue';
 import TimersWidget from '@/widgets/TimersWidget.vue';
@@ -45,5 +46,9 @@ export const widgetRegistry: Record<WidgetType, WidgetDefinition> = {
     timers: {
         title: 'widgets.timers.title',
         component: TimersWidget,
+    },
+    plants: {
+        title: 'widgets.plants.title',
+        component: PlantsWidget,
     },
 };

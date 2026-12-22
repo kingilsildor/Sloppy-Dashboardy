@@ -10,6 +10,7 @@ import {
 import { computed } from 'vue';
 import { getInitials } from '@/composables/useInitials';
 import { logout } from '@/routes';
+import { index as plants } from '@/routes/plants';
 import { edit } from '@/routes/profile';
 import { index as tasks } from '@/routes/tasks';
 import { index as timers } from '@/routes/timers';
@@ -52,6 +53,12 @@ const submitLogout = () => {
                 <DropdownMenuItem as-child>
                     <Link :href="timers()" class="menu__item">
                         {{ $t('nav.timers') }}
+                    </Link>
+                </DropdownMenuItem>
+
+                <DropdownMenuItem as-child>
+                    <Link :href="plants()" class="menu__item">
+                        {{ $t('nav.plants') }}
                     </Link>
                 </DropdownMenuItem>
 

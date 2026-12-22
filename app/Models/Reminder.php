@@ -56,8 +56,10 @@ class Reminder extends Model
 
     public function snooze(): void
     {
+        $minutes = $this->type->snoozeMinutes() ?? abort(422);
+
         $this->update([
-            'remind_at' => $this->remind_at->max(CarbonImmutable::now())->addMinutes($this->type->snoozeMinutes()),
+            'remind_at' => $this->remind_at->max(CarbonImmutable::now())->addMinutes($minutes),
             'dismissed_at' => null,
         ]);
     }

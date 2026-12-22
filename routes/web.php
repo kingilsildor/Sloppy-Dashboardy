@@ -3,6 +3,7 @@
 use App\Http\Controllers\ActiveProfileController;
 use App\Http\Controllers\AlarmController;
 use App\Http\Controllers\DashboardController;
+use App\Http\Controllers\PlantController;
 use App\Http\Controllers\ReminderController;
 use App\Http\Controllers\TaskCompletionController;
 use App\Http\Controllers\TaskController;
@@ -33,11 +34,17 @@ Route::middleware(['auth', 'verified'])->group(function () {
     Route::get('timers', [TimerController::class, 'index'])->name('timers.index');
     Route::post('timers', [TimerController::class, 'store'])->name('timers.store');
     Route::post('alarms', [AlarmController::class, 'store'])->name('alarms.store');
+    Route::get('plants', [PlantController::class, 'index'])->name('plants.index');
+    Route::get('plants/list', [PlantController::class, 'list'])->name('plants.list');
+    Route::post('plants', [PlantController::class, 'store'])->name('plants.store');
     Route::get('reminders', [ReminderController::class, 'index'])->name('reminders.index');
 
     Route::missing(TaskController::missing(...))->group(function () {
         Route::patch('alarms/{alarm}', [AlarmController::class, 'update'])->whereNumber('alarm')->name('alarms.update');
         Route::delete('alarms/{alarm}', [AlarmController::class, 'destroy'])->whereNumber('alarm')->name('alarms.destroy');
+        Route::patch('plants/{plant}', [PlantController::class, 'update'])->whereNumber('plant')->name('plants.update');
+        Route::delete('plants/{plant}', [PlantController::class, 'destroy'])->whereNumber('plant')->name('plants.destroy');
+        Route::post('plants/{plant}/water', [PlantController::class, 'water'])->whereNumber('plant')->name('plants.water');
         Route::post('reminders/{reminder}/snooze', [ReminderController::class, 'snooze'])->whereNumber('reminder')->name('reminders.snooze');
         Route::delete('reminders/{reminder}', [ReminderController::class, 'destroy'])->whereNumber('reminder')->name('reminders.destroy');
 

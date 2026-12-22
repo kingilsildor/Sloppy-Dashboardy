@@ -1,4 +1,4 @@
-export type ReminderType = 'timer' | 'alarm';
+export type ReminderType = 'timer' | 'alarm' | 'plants';
 
 export type ReminderResponse = {
     id: number;

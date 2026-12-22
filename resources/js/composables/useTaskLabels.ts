@@ -2,8 +2,10 @@ import { useI18n } from 'vue-i18n';
 import { useDateLocale } from '@/composables/useDateLocale';
 import type { Task } from '@/types';
 
+type Due = Pick<Task, 'dueOn' | 'daysUntilDue'>;
+
 export type UseTaskLabelsReturn = {
-    getDueLabel: (task: Task) => string;
+    getDueLabel: (due: Due) => string;
     getRecurrenceLabel: (task: Task) => string;
     getAssigneeLabel: (task: Task) => string;
 };
@@ -12,13 +14,16 @@ export function useTaskLabels(): UseTaskLabelsReturn {
     const { t } = useI18n();
     const dateLocale = useDateLocale();
 
-    const formatDueOn = (task: Task, options: Intl.DateTimeFormatOptions) =>
+    const formatDueOn = (
+        task: Pick<Due, 'dueOn'>,
+        options: Intl.DateTimeFormatOptions,
+    ) =>
         new Date(`${task.dueOn}T12:00`).toLocaleDateString(
             dateLocale.value,
             options,
         );
 
-    const getDueLabel = (task: Task) => {
+    const getDueLabel = (task: Due) => {
         if (task.daysUntilDue < 0) {
             return t('tasks.due.late', -task.daysUntilDue);
         }
