@@ -1,6 +1,13 @@
 {
     "Profile updated.": "Profiel opgeslagen.",
     "Password updated.": "Wachtwoord gewijzigd.",
+    "Task saved.": "Taak opgeslagen.",
+    "Task deleted.": "Taak verwijderd.",
+    "Done by :name.": "Gedaan door :name.",
+    "This task was already updated. Check whether it still needs doing.": "Deze taak was al bijgewerkt. Kijk even of hij nog open staat.",
+    "The task is open again.": "De taak staat weer open.",
+    "Only the last time a task was done can be undone.": "Alleen de laatste keer van een taak kun je ongedaan maken.",
+    "This is no longer here. The list has been refreshed.": "Dit bestaat niet meer. De lijst is bijgewerkt.",
     "The page expired, please try again.": "De pagina was verlopen, probeer het opnieuw.",
     "Reset Password Notification": "Wachtwoord opnieuw instellen",
     "Reset Password": "Wachtwoord opnieuw instellen",

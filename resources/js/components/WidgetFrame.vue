@@ -30,6 +30,7 @@ const emit = defineEmits<{
 
         <div v-if="isEditing" class="widget-frame__actions">
             <button
+                v-if="widgetRegistry[widget.type].settingsForm"
                 type="button"
                 class="widget-frame__action"
                 :aria-label="

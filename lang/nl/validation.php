@@ -1,11 +1,16 @@
 <?php
 
 return [
+    'between' => [
+        'numeric' => 'Het veld :attribute moet tussen :min en :max liggen.',
+    ],
     'boolean' => 'Het veld :attribute moet ja of nee zijn.',
     'confirmed' => 'De herhaling van :attribute komt niet overeen.',
     'current_password' => 'Het wachtwoord is onjuist.',
     'date' => 'Het veld :attribute moet een geldige datum zijn.',
+    'date_format' => 'Het veld :attribute moet een geldige datum zijn.',
     'email' => 'Het veld :attribute moet een geldig e-mailadres zijn.',
+    'enum' => 'De gekozen waarde voor :attribute is ongeldig.',
     'exists' => 'De gekozen waarde voor :attribute bestaat niet.',
     'in' => 'De gekozen waarde voor :attribute is ongeldig.',
     'integer' => 'Het veld :attribute moet een geheel getal zijn.',
@@ -35,9 +40,16 @@ return [
     'unique' => 'Dit :attribute is al in gebruik.',
 
     'attributes' => [
+        'assigned_user_id' => 'persoon',
+        'assignment' => 'toewijzing',
         'current_password' => 'huidig wachtwoord',
+        'due_on' => 'volgende keer',
         'email' => 'e-mailadres',
+        'interval_days' => 'aantal dagen',
         'name' => 'naam',
         'password' => 'wachtwoord',
+        'recurrence' => 'herhaling',
+        'title' => 'taak',
+        'user_id' => 'persoon',
     ],
 ];

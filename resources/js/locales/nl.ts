@@ -1,6 +1,7 @@
 export default {
     common: {
         cancel: 'Annuleren',
+        delete: 'Verwijderen',
         save: 'Opslaan',
         email: 'E-mailadres',
         name: 'Naam',
@@ -11,6 +12,7 @@ export default {
     },
     nav: {
         dashboard: 'Dashboard',
+        tasks: 'Taken',
         settings: 'Instellingen',
         logout: 'Uitloggen',
         userMenu: 'Accountmenu van {name}',
@@ -24,10 +26,64 @@ export default {
         configure: '{widget} instellen',
         remove: '{widget} verwijderen',
     },
+    tasks: {
+        title: 'Taken',
+        add: 'Taak toevoegen',
+        edit: 'Taak wijzigen',
+        editTask: '{task} wijzigen',
+        empty: 'Er zijn nog geen taken. Voeg de eerste toe.',
+        completeTask: '{task} afvinken',
+        doneForToday: '{task} is vandaag gedaan',
+        whoDidIt: 'Wie heeft het gedaan?',
+        recent: 'Laatst gedaan',
+        noCompletions: 'Er is nog niets afgevinkt.',
+        undo: 'Herstel',
+        undoTask: '{task} herstellen',
+        removeTitle: '{task} verwijderen?',
+        removeDescription:
+            'De taak verdwijnt van de lijst. Wat al gedaan is, blijft bewaard.',
+        due: {
+            late: '1 dag te laat | {count} dagen te laat',
+            today: 'Vandaag',
+            tomorrow: 'Morgen',
+        },
+        recurrenceLabel: {
+            daily: 'elke dag',
+            weekly: 'elke {weekday}',
+            interval: 'om de {days} dagen',
+        },
+        assigneeLabel: {
+            anyone: 'Wie tijd heeft',
+            rotation: 'Beurt van {name}',
+        },
+        form: {
+            title: 'Wat moet er gebeuren?',
+            recurrence: 'Hoe vaak?',
+            daily: 'Dagelijks',
+            weekly: 'Wekelijks',
+            interval: 'Om de zoveel dagen',
+            intervalDays: 'Om de hoeveel dagen?',
+            dueOn: 'Volgende keer',
+            dueOnWeekly: 'Volgende keer (daarna elke week op deze dag)',
+            assignment: 'Wie doet het?',
+            anyone: 'Wie tijd heeft',
+            rotation: 'Om de beurt',
+            person: 'Eén persoon',
+            assignee: 'Welke persoon?',
+        },
+    },
     widgets: {
         clock: {
             title: 'Klok',
             showSeconds: 'Seconden tonen',
+        },
+        tasks: {
+            title: 'Taken',
+            all: 'Alle taken',
+            more: 'Nog 1 taak | Nog {count} taken',
+            done: 'Alles is gedaan voor vandaag.',
+            loading: 'Taken ophalen…',
+            failed: 'De taken zijn nu niet op te halen. We proberen het zo opnieuw.',
         },
         weather: {
             title: 'Weer',
@@ -109,7 +165,7 @@ export default {
         deleteAccount: {
             title: 'Account verwijderen',
             description:
-                'Je account en alle bijbehorende gegevens worden definitief verwijderd.',
+                'Je account en je dashboard worden definitief verwijderd. Je naam blijft staan bij taken die je hebt gedaan.',
             confirmTitle: 'Account definitief verwijderen?',
             confirmDescription:
                 'Dit kan niet ongedaan worden gemaakt. Vul je wachtwoord in om te bevestigen.',

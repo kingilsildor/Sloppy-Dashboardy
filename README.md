@@ -36,11 +36,20 @@ Registreren staat standaard uit. Zet `REGISTRATION_ENABLED=true` in `.env`, maak
 
 SCSS staat in `resources/scss` (kleuren en maten in `_tokens.scss`) en in de `<style lang="scss">` van elk Vue-component. Vertalingen staan in `resources/js/locales` en `lang`.
 
+### Taken
+
+Taken zijn gedeeld: iedereen met een account ziet dezelfde lijst. Zo werkt de planning:
+
+- Een taak is te laat vanaf de dag na de geplande dag. De dag volgt `HOUSEHOLD_TIMEZONE` uit `.env` (standaard `Europe/Amsterdam`).
+- Een wekelijkse taak houdt zijn vaste weekdag, ook als je hem te laat doet. Bij 'om de zoveel dagen' telt de app vanaf de dag dat je hem doet.
+- Bij 'om de beurt' is degene aan de beurt die de taak het langst niet heeft gedaan.
+- Alleen de laatste keer van een taak kun je ongedaan maken. De geschiedenis staat in `task_completions` en blijft bewaard als je een taak of account verwijdert.
+
 ### Een widget toevoegen
 
 1. Voeg het type toe aan `app/Enums/WidgetType.php`: afmetingen, standaardinstellingen en validatie.
 2. Voeg de instellingen toe aan `WidgetSettings` in `resources/js/types/widgets.ts`.
-3. Maak in `resources/js/widgets` een component voor de widget en een formulier voor de instellingen, en registreer beide in `registry.ts`.
+3. Maak in `resources/js/widgets` een component voor de widget en, als er iets in te stellen valt, een formulier voor de instellingen. Registreer ze in `registry.ts`.
 4. Zet de titel en teksten in `resources/js/locales`.
 
 Het weer komt van [Open-Meteo](https://open-meteo.com/) (gratis voor niet-commercieel gebruik, met bronvermelding).

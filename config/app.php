@@ -67,6 +67,8 @@ return [
 
     'timezone' => 'UTC',
 
+    'household_timezone' => env('HOUSEHOLD_TIMEZONE', 'Europe/Amsterdam'),
+
     /*
     |--------------------------------------------------------------------------
     | Application Locale Configuration

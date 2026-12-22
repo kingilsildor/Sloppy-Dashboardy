@@ -11,6 +11,7 @@ import { computed } from 'vue';
 import { getInitials } from '@/composables/useInitials';
 import { logout } from '@/routes';
 import { edit } from '@/routes/profile';
+import { index as tasks } from '@/routes/tasks';
 
 const page = usePage();
 const user = computed(() => page.props.auth.user);
@@ -33,6 +34,12 @@ const submitLogout = () => {
         <DropdownMenuPortal>
             <DropdownMenuContent class="menu" align="end" :side-offset="8">
                 <p class="user-menu__name">{{ user.name }}</p>
+
+                <DropdownMenuItem as-child>
+                    <Link :href="tasks()" class="menu__item">
+                        {{ $t('nav.tasks') }}
+                    </Link>
+                </DropdownMenuItem>
 
                 <DropdownMenuItem as-child>
                     <Link :href="edit()" class="menu__item">

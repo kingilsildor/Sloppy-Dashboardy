@@ -73,6 +73,16 @@ class WidgetTest extends TestCase
             ->assertSessionHasErrors('settings');
     }
 
+    public function test_tasks_widget_has_no_settings(): void
+    {
+        $user = User::factory()->create();
+
+        $this->actingAs($user)->post(route('widgets.store'), ['type' => 'tasks'])->assertSessionHasNoErrors();
+
+        $this->patch(route('widgets.update', $user->widgets()->sole()), ['settings' => ['other' => 1]])
+            ->assertSessionHasErrors('settings');
+    }
+
     public function test_layout_is_saved(): void
     {
         $widget = Widget::factory()->create();

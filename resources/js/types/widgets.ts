@@ -15,6 +15,7 @@ export type WeatherSettings = {
 export type WidgetSettings = {
     clock: ClockSettings;
     weather: WeatherSettings;
+    tasks: never[];
 };
 
 export type WidgetType = keyof WidgetSettings;

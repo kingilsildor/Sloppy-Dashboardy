@@ -3,6 +3,7 @@ import type nl from './nl';
 const en: typeof nl = {
     common: {
         cancel: 'Cancel',
+        delete: 'Delete',
         save: 'Save',
         email: 'Email address',
         name: 'Name',
@@ -13,6 +14,7 @@ const en: typeof nl = {
     },
     nav: {
         dashboard: 'Dashboard',
+        tasks: 'Tasks',
         settings: 'Settings',
         logout: 'Log out',
         userMenu: 'Account menu for {name}',
@@ -26,10 +28,64 @@ const en: typeof nl = {
         configure: 'Configure {widget}',
         remove: 'Remove {widget}',
     },
+    tasks: {
+        title: 'Tasks',
+        add: 'Add task',
+        edit: 'Edit task',
+        editTask: 'Edit {task}',
+        empty: 'There are no tasks yet. Add the first one.',
+        completeTask: 'Mark {task} as done',
+        doneForToday: '{task} is done for today',
+        whoDidIt: 'Who did it?',
+        recent: 'Recently done',
+        noCompletions: 'Nothing has been done yet.',
+        undo: 'Undo',
+        undoTask: 'Undo {task}',
+        removeTitle: 'Delete {task}?',
+        removeDescription:
+            'The task disappears from the list. What was already done is kept.',
+        due: {
+            late: '1 day late | {count} days late',
+            today: 'Today',
+            tomorrow: 'Tomorrow',
+        },
+        recurrenceLabel: {
+            daily: 'every day',
+            weekly: 'every {weekday}',
+            interval: 'every {days} days',
+        },
+        assigneeLabel: {
+            anyone: 'Whoever has time',
+            rotation: "{name}'s turn",
+        },
+        form: {
+            title: 'What needs to be done?',
+            recurrence: 'How often?',
+            daily: 'Daily',
+            weekly: 'Weekly',
+            interval: 'Every few days',
+            intervalDays: 'Every how many days?',
+            dueOn: 'Next time',
+            dueOnWeekly: 'Next time (then every week on this day)',
+            assignment: 'Who does it?',
+            anyone: 'Whoever has time',
+            rotation: 'Take turns',
+            person: 'One person',
+            assignee: 'Which person?',
+        },
+    },
     widgets: {
         clock: {
             title: 'Clock',
             showSeconds: 'Show seconds',
+        },
+        tasks: {
+            title: 'Tasks',
+            all: 'All tasks',
+            more: '1 more task | {count} more tasks',
+            done: 'Everything is done for today.',
+            loading: 'Loading tasks…',
+            failed: 'The tasks are unavailable right now. We will try again shortly.',
         },
         weather: {
             title: 'Weather',
@@ -111,7 +167,7 @@ const en: typeof nl = {
         deleteAccount: {
             title: 'Delete account',
             description:
-                'Your account and all related data will be permanently deleted.',
+                'Your account and dashboard will be permanently deleted. Your name stays with the tasks you have done.',
             confirmTitle: 'Permanently delete account?',
             confirmDescription:
                 'This cannot be undone. Enter your password to confirm.',
