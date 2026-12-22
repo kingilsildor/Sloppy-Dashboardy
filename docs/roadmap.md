@@ -26,6 +26,7 @@ Alles wat er uiteindelijk in moet komen, verdeeld in losse features. Stand op 22
 - T4: planten met een eigen schema en één melding per dag.
 - P1: punten per persoon, naar de zwaarte van taken en inclusief de geschiedenis.
 - P2: doelen en achievements, per persoon en voor het huishouden.
+- T2: taken per kamer, met per kamer hoe vies het is.
 
 ## F: Fundament
 
@@ -42,7 +43,6 @@ Alles wat er uiteindelijk in moet komen, verdeeld in losse features. Stand op 22
 
 | Nr  | Feature                                | Af als                                                                  | Eerst af |
 | --- | -------------------------------------- | ----------------------------------------------------------------------- | -------- |
-| T2  | Huishoudtaken per kamer (Sweepy)       | Taken horen bij een kamer, en je ziet per kamer hoe vies het is.        | -        |
 | T3  | Huishoudtaken per persoon `*` (Sweepy) | Iedereen ziet de eigen taken apart, naast die van het huishouden.       | -        |
 | T5  | Recepten                               | Er is een pagina met recepten en een widget die er een toont.           | -        |
 | T6  | Agenda                                 | De afspraken van vandaag en de komende dagen staan in een widget.       | -        |

@@ -23,6 +23,7 @@ class TaskRequest extends FormRequest
             'interval_days' => ['exclude_unless:recurrence,interval', 'required', 'integer', 'between:2,365'],
             'due_on' => ['required', 'date_format:Y-m-d'],
             'weight' => ['required', Rule::enum(TaskWeight::class)],
+            'room_id' => ['nullable', 'integer', 'exists:rooms,id'],
             'assignment' => ['required', Rule::enum(TaskAssignment::class)],
             'assigned_user_id' => ['exclude_unless:assignment,person', 'required', 'integer', 'exists:users,id'],
         ];
@@ -36,6 +37,7 @@ class TaskRequest extends FormRequest
         return [
             'interval_days' => null,
             'assigned_user_id' => null,
+            'room_id' => null,
             ...$this->validated(),
         ];
     }

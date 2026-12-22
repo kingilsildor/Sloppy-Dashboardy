@@ -1,3 +1,5 @@
+import type { Room } from '@/types/rooms';
+
 export type HouseholdMember = {
     id: number;
     name: string;
@@ -19,6 +21,7 @@ export type Task = {
     isDoneForToday: boolean;
     assignment: TaskAssignment;
     weight: TaskWeight;
+    room: Pick<Room, 'id' | 'name'> | null;
     assignee: HouseholdMember | null;
 };
 

@@ -13,6 +13,7 @@ export default {
     nav: {
         dashboard: 'Dashboard',
         tasks: 'Taken',
+        rooms: 'Kamers',
         todos: 'TODO',
         timers: 'Timers en alarmen',
         plants: 'Planten',
@@ -165,6 +166,8 @@ export default {
             dueOn: 'Volgende keer',
             dueOnWeekly: 'Volgende keer (daarna elke week op deze dag)',
             weight: 'Hoe zwaar is het? (punten)',
+            room: 'Welke kamer?',
+            noRoom: 'Geen kamer',
             light: 'Licht (1)',
             normal: 'Normaal (3)',
             heavy: 'Zwaar (5)',
@@ -173,6 +176,25 @@ export default {
             rotation: 'Om de beurt',
             person: 'Eén persoon',
             assignee: 'Welke persoon?',
+        },
+    },
+    rooms: {
+        title: 'Kamers',
+        add: 'Kamer toevoegen',
+        edit: 'Kamer wijzigen',
+        editRoom: '{room} wijzigen',
+        name: 'Welke kamer?',
+        empty: 'Er zijn nog geen kamers.',
+        noTasks: 'Deze kamer heeft nog geen taken.',
+        dirtiness: 'Hoe vies {room} is',
+        removeTitle: '{room} verwijderen?',
+        removeDescription:
+            'De taken blijven bestaan, maar horen dan bij geen kamer.',
+        levels: {
+            clean: 'Schoon',
+            fair: 'Gaat nog',
+            dirty: 'Vies',
+            noTasks: 'Geen taken',
         },
     },
     todos: {
@@ -195,6 +217,13 @@ export default {
             done: 'Alles is gedaan voor vandaag.',
             loading: 'Taken ophalen…',
             failed: 'De taken zijn nu niet op te halen. We proberen het zo opnieuw.',
+        },
+        rooms: {
+            title: 'Kamers',
+            all: 'Alle kamers',
+            more: 'Nog 1 | Nog {count}',
+            loading: 'Kamers ophalen…',
+            failed: 'De kamers zijn nu niet op te halen. We proberen het zo opnieuw.',
         },
         todos: {
             title: 'TODO',

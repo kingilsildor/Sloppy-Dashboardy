@@ -63,6 +63,10 @@ Taken zijn gedeeld: iedereen met een account ziet dezelfde lijst. Zo werkt de pl
 - Bij 'om de beurt' is degene aan de beurt die de taak het langst niet heeft gedaan.
 - Alleen de laatste keer van een taak kun je ongedaan maken. De geschiedenis staat in `task_completions` en blijft bewaard als je een taak of account verwijdert.
 
+### Kamers
+
+Een taak kan bij een kamer horen. Hoe vies een kamer is, wordt niet opgeslagen maar berekend uit de taken: een taak is schoon als hij net gedaan is en vies op de dag dat hij weer moet. Zware taken tellen zwaarder mee, met dezelfde punten als bij het scorebord.
+
 ### Punten
 
 Een taak is licht (1 punt), normaal (3) of zwaar (5). De punten worden vastgelegd in `task_completions` op het moment dat iemand de taak doet, dus een andere zwaarte verandert de geschiedenis niet. Taken van voor de punten tellen als normaal. De week begint op maandag.

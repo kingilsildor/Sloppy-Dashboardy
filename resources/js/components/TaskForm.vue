@@ -8,6 +8,7 @@ import TextField from '@/components/TextField.vue';
 import { store, update } from '@/routes/tasks';
 import type {
     HouseholdMember,
+    Room,
     Task,
     TaskAssignment,
     TaskRecurrence,
@@ -17,6 +18,8 @@ import type {
 const props = defineProps<{
     task?: Task;
     members: HouseholdMember[];
+    rooms: Room[];
+    roomId?: number;
     today: string;
 }>();
 
@@ -31,6 +34,7 @@ const page = usePage();
 const recurrence = ref<TaskRecurrence>(props.task?.recurrence ?? 'daily');
 const weight = ref<TaskWeight>(props.task?.weight ?? 'normal');
 const assignment = ref<TaskAssignment>(props.task?.assignment ?? 'anyone');
+const selectedRoomId = ref(String(props.task?.room?.id ?? props.roomId ?? ''));
 const assignedUserId = ref(
     String(props.task?.assignee?.id ?? page.props.auth.user.id),
 );
@@ -56,6 +60,11 @@ const assignmentOptions = computed<{ value: TaskAssignment; label: string }[]>(
         { value: 'person', label: t('tasks.form.person') },
     ],
 );
+
+const roomOptions = computed(() => [
+    { value: '', label: t('tasks.form.noRoom') },
+    ...props.rooms.map(({ id, name }) => ({ value: String(id), label: name })),
+]);
 
 const memberOptions = computed(() =>
     props.members.map(({ id, name }) => ({ value: String(id), label: name })),
@@ -120,6 +129,14 @@ const memberOptions = computed(() =>
             name="weight"
             :legend="$t('tasks.form.weight')"
             :options="weightOptions"
+        />
+
+        <ChoiceGroup
+            v-if="rooms.length > 0"
+            v-model="selectedRoomId"
+            name="room_id"
+            :legend="$t('tasks.form.room')"
+            :options="roomOptions"
         />
 
         <ChoiceGroup

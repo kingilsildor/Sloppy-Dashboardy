@@ -9,12 +9,13 @@ import TaskCompletionItem from '@/components/TaskCompletionItem.vue';
 import TaskForm from '@/components/TaskForm.vue';
 import TaskItem from '@/components/TaskItem.vue';
 import { destroy } from '@/routes/tasks';
-import type { HouseholdMember, Task, TaskCompletion } from '@/types';
+import type { HouseholdMember, Room, Task, TaskCompletion } from '@/types';
 
 defineProps<{
     tasks: Task[];
     completions: TaskCompletion[];
     members: HouseholdMember[];
+    rooms: Room[];
     today: string;
 }>();
 
@@ -107,6 +108,7 @@ const removeTask = (task: Task) =>
         <BaseDialog v-model:open="isAdding" :title="$t('tasks.add')" wide>
             <TaskForm
                 :members="members"
+                :rooms="rooms"
                 :today="today"
                 @saved="isAdding = false"
             />
@@ -122,6 +124,7 @@ const removeTask = (task: Task) =>
             <TaskForm
                 :task="editedTask"
                 :members="members"
+                :rooms="rooms"
                 :today="today"
                 @saved="editedTask = null"
                 @remove="askToRemove"

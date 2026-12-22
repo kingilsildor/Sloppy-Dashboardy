@@ -25,6 +25,7 @@ class TaskController extends Controller
             'tasks' => $overview->allTasks(),
             'completions' => $overview->recentCompletions(),
             'members' => $overview->members(),
+            'rooms' => $overview->rooms(),
             'today' => Task::today()->toDateString(),
         ]);
     }

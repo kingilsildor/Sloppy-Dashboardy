@@ -7,6 +7,7 @@ use App\Http\Controllers\GoalController;
 use App\Http\Controllers\PlantController;
 use App\Http\Controllers\PointController;
 use App\Http\Controllers\ReminderController;
+use App\Http\Controllers\RoomController;
 use App\Http\Controllers\TaskCompletionController;
 use App\Http\Controllers\TaskController;
 use App\Http\Controllers\TimerController;
@@ -44,6 +45,9 @@ Route::middleware(['auth', 'verified'])->group(function () {
     Route::get('widgets/{widget}/goals', [GoalController::class, 'widget'])->whereNumber('widget')->name('widgets.goals');
     Route::get('goals', [GoalController::class, 'index'])->name('goals.index');
     Route::post('goals', [GoalController::class, 'store'])->name('goals.store');
+    Route::get('rooms', [RoomController::class, 'index'])->name('rooms.index');
+    Route::get('rooms/list', [RoomController::class, 'list'])->name('rooms.list');
+    Route::post('rooms', [RoomController::class, 'store'])->name('rooms.store');
     Route::get('reminders', [ReminderController::class, 'index'])->name('reminders.index');
 
     Route::missing(TaskController::missing(...))->group(function () {
@@ -52,6 +56,8 @@ Route::middleware(['auth', 'verified'])->group(function () {
         Route::patch('plants/{plant}', [PlantController::class, 'update'])->whereNumber('plant')->name('plants.update');
         Route::delete('plants/{plant}', [PlantController::class, 'destroy'])->whereNumber('plant')->name('plants.destroy');
         Route::post('plants/{plant}/water', [PlantController::class, 'water'])->whereNumber('plant')->name('plants.water');
+        Route::patch('rooms/{room}', [RoomController::class, 'update'])->whereNumber('room')->name('rooms.update');
+        Route::delete('rooms/{room}', [RoomController::class, 'destroy'])->whereNumber('room')->name('rooms.destroy');
         Route::patch('goals/{goal}', [GoalController::class, 'update'])->whereNumber('goal')->name('goals.update');
         Route::delete('goals/{goal}', [GoalController::class, 'destroy'])->whereNumber('goal')->name('goals.destroy');
         Route::post('reminders/{reminder}/snooze', [ReminderController::class, 'snooze'])->whereNumber('reminder')->name('reminders.snooze');

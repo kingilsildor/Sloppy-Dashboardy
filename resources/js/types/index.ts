@@ -5,6 +5,7 @@ export * from './plants';
 export * from './points';
 export * from './profiles';
 export * from './reminders';
+export * from './rooms';
 export * from './tasks';
 export * from './todos';
 export * from './ui';

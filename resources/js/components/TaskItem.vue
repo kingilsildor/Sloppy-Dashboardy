@@ -6,6 +6,7 @@ import type { Task } from '@/types';
 defineProps<{
     task: Task;
     withRecurrence?: boolean;
+    withoutRoom?: boolean;
 }>();
 
 const emit = defineEmits<{
@@ -37,6 +38,9 @@ const { getDueLabel, getRecurrenceLabel, getAssigneeLabel } = useTaskLabels();
         <span class="task-item__text">
             <span class="task-item__title">{{ task.title }}</span>
             <span class="task-item__details">
+                <template v-if="task.room && !withoutRoom">
+                    {{ task.room.name }} ·
+                </template>
                 {{ getAssigneeLabel(task) }}
                 <template v-if="withRecurrence">
                     · {{ getRecurrenceLabel(task) }}

@@ -6,6 +6,7 @@ import GoalsWidget from '@/widgets/GoalsWidget.vue';
 import PlantsWidget from '@/widgets/PlantsWidget.vue';
 import PointsWidget from '@/widgets/PointsWidget.vue';
 import QuoteWidget from '@/widgets/QuoteWidget.vue';
+import RoomsWidget from '@/widgets/RoomsWidget.vue';
 import TasksWidget from '@/widgets/TasksWidget.vue';
 import TimersWidget from '@/widgets/TimersWidget.vue';
 import ScopeSettingsForm from '@/widgets/ScopeSettingsForm.vue';
@@ -34,6 +35,10 @@ export const widgetRegistry: Record<WidgetType, WidgetDefinition> = {
     tasks: {
         title: 'widgets.tasks.title',
         component: TasksWidget,
+    },
+    rooms: {
+        title: 'widgets.rooms.title',
+        component: RoomsWidget,
     },
     todos: {
         title: 'widgets.todos.title',

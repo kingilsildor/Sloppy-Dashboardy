@@ -2,6 +2,7 @@
 
 namespace App\Services;
 
+use App\Models\Room;
 use App\Models\Task;
 use App\Models\TaskCompletion;
 use App\Models\User;
@@ -26,6 +27,18 @@ class TaskOverview
     public function members(): array
     {
         return array_values($this->members->map($this->summarizeMember(...))->all());
+    }
+
+    /**
+     * @return list<array{id: int, name: string, dirtiness: int|null}>
+     */
+    public function rooms(): array
+    {
+        return array_values(Room::query()->with('tasks')->orderBy('name')->get()->map(fn (Room $room) => [
+            'id' => $room->id,
+            'name' => $room->name,
+            'dirtiness' => $room->dirtiness(),
+        ])->all());
     }
 
     /**
@@ -68,7 +81,7 @@ class TaskOverview
      */
     private function summarizeTasks(Builder $query): array
     {
-        $tasks = $query->with(['assignedUser', 'latestCompletion'])->orderBy('due_on')->orderBy('title')->get();
+        $tasks = $query->with(['assignedUser', 'latestCompletion', 'room'])->orderBy('due_on')->orderBy('title')->get();
 
         return array_values($tasks->map(function (Task $task) {
             $assignee = $task->assignee($this->members);
@@ -83,6 +96,7 @@ class TaskOverview
                 'isDoneForToday' => $task->isDoneForToday(),
                 'assignment' => $task->assignment,
                 'weight' => $task->weight,
+                'room' => $task->room?->only(['id', 'name']),
                 'assignee' => $assignee ? $this->summarizeMember($assignee) : null,
             ];
         })->all());

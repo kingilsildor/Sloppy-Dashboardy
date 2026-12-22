@@ -25,10 +25,12 @@ use Illuminate\Support\Facades\DB;
  * @property TaskAssignment $assignment
  * @property TaskWeight $weight
  * @property int|null $assigned_user_id
+ * @property int|null $room_id
+ * @property-read Room|null $room
  * @property-read User|null $assignedUser
  * @property-read TaskCompletion|null $latestCompletion
  */
-#[Fillable(['title', 'recurrence', 'interval_days', 'due_on', 'assignment', 'assigned_user_id', 'weight'])]
+#[Fillable(['title', 'recurrence', 'interval_days', 'due_on', 'assignment', 'assigned_user_id', 'weight', 'room_id'])]
 class Task extends Model
 {
     /** @use HasFactory<TaskFactory> */
@@ -42,6 +44,11 @@ class Task extends Model
     public function daysUntilDue(): int
     {
         return (int) self::today()->diffInDays($this->due_on);
+    }
+
+    public function dirtiness(): float
+    {
+        return max(0.0, min(1.0, 1 - $this->daysUntilDue() / $this->recurrence->days($this->interval_days)));
     }
 
     public function isDoneForToday(): bool
@@ -92,6 +99,14 @@ class Task extends Model
     public function assignedUser(): BelongsTo
     {
         return $this->belongsTo(User::class, 'assigned_user_id');
+    }
+
+    /**
+     * @return BelongsTo<Room, $this>
+     */
+    public function room(): BelongsTo
+    {
+        return $this->belongsTo(Room::class);
     }
 
     /**
