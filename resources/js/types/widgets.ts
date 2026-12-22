@@ -21,6 +21,7 @@ export type WidgetSettings = {
     weather: WeatherSettings;
     tasks: never[];
     todos: TodosSettings;
+    quote: never[];
 };
 
 export type WidgetType = keyof WidgetSettings;

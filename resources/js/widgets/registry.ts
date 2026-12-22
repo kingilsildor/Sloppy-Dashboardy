@@ -2,6 +2,7 @@ import type { Component } from 'vue';
 import type { WidgetType } from '@/types';
 import ClockSettingsForm from '@/widgets/ClockSettingsForm.vue';
 import ClockWidget from '@/widgets/ClockWidget.vue';
+import QuoteWidget from '@/widgets/QuoteWidget.vue';
 import TasksWidget from '@/widgets/TasksWidget.vue';
 import TodosSettingsForm from '@/widgets/TodosSettingsForm.vue';
 import TodosWidget from '@/widgets/TodosWidget.vue';
@@ -35,5 +36,9 @@ export const widgetRegistry: Record<WidgetType, WidgetDefinition> = {
         component: TodosWidget,
         settingsForm: TodosSettingsForm,
         onlyChoosesProfile: true,
+    },
+    quote: {
+        title: 'widgets.quote.title',
+        component: QuoteWidget,
     },
 };

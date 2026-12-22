@@ -73,14 +73,23 @@ class WidgetTest extends TestCase
             ->assertSessionHasErrors('settings');
     }
 
-    public function test_tasks_widget_has_no_settings(): void
+    #[DataProvider('typesWithoutSettings')]
+    public function test_some_widgets_have_no_settings(string $type): void
     {
         $user = User::factory()->create();
 
-        $this->actingAs($user)->post(route('widgets.store'), ['type' => 'tasks'])->assertSessionHasNoErrors();
+        $this->actingAs($user)->post(route('widgets.store'), ['type' => $type])->assertSessionHasNoErrors();
 
         $this->patch(route('widgets.update', $user->widgets()->sole()), ['settings' => ['other' => 1]])
             ->assertSessionHasErrors('settings');
+    }
+
+    /**
+     * @return array<string, array{string}>
+     */
+    public static function typesWithoutSettings(): array
+    {
+        return ['tasks' => ['tasks'], 'quote' => ['quote']];
     }
 
     public function test_layout_is_saved(): void

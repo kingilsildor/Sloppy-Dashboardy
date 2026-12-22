@@ -2,7 +2,7 @@
 
 Alles wat er uiteindelijk in moet komen, verdeeld in losse features. Stand op 22 december 2026.
 
-- Elke feature is apart op te pakken, met een eigen branch.
+- Elke feature is apart op te pakken, met een eigen commit op `inspiration`.
 - Een `*` betekent: zowel individueel als voor het hele huishouden.
 - 'Eerst af' noemt de features die er al moeten zijn. Een streepje betekent dat je meteen kunt beginnen.
 - Diensten en koppelingen staan er niet als keuze in: die zoeken we per feature uit.
@@ -19,6 +19,7 @@ Alles wat er uiteindelijk in moet komen, verdeeld in losse features. Stand op 22
 - T1: TODO-lijsten met eenmalige items, persoonlijk en gedeeld, met een pagina en een widget.
 - K1: de klok wordt elke minuut mede mogelijk gemaakt door een ander merk.
 - K2: een screensaver met klok en datum, per apparaat in te stellen.
+- V1: elke dag een andere berenquote, in het Nederlands en Engels.
 
 ## F: Fundament
 
@@ -58,7 +59,6 @@ Alles wat er uiteindelijk in moet komen, verdeeld in losse features. Stand op 22
 
 | Nr  | Feature                                  | Af als                                                                                                                                                                                                            | Eerst af |
 | --- | ---------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------- |
-| V1  | Berenquote van de dag                    | Er staat elke dag een andere quote uit een eigen lijst.                                                                                                                                                           | -        |
 | V2  | Random facts of today                    | Er staan elke dag andere feitjes.                                                                                                                                                                                 | -        |
 | V3  | Nieuws                                   | De koppen uit gekozen bronnen verversen vanzelf.                                                                                                                                                                  | -        |
 | V4  | Nieuwe films, series en anime (Plex) `*` | Je ziet wat er nieuw is op Plex, voor jezelf of voor iedereen.                                                                                                                                                    | -        |
@@ -96,12 +96,11 @@ Deze groep wacht op Home Assistant, en dat duurt nog lang. Tot die tijd pakken w
 
 ## Voorgestelde volgorde
 
-1. F1, F2 en F3: de meeste features met een `*` wachten op F3.
-2. T1 en F5, daarna K3, T4 en T7.
-3. P1 en P2, omdat de geschiedenis van taken er al is.
-4. H1 t/m H8 pas als Home Assistant er is.
+1. F5, daarna K3, K4, T4 en T7.
+2. P1 en P2, omdat de geschiedenis van taken er al is.
+3. H1 t/m H8 pas als Home Assistant er is.
 
-K1, K2, V1 en V2 zijn klein en kunnen er altijd tussendoor. F4 is nodig zodra het scherm vol raakt.
+V2 en P4 zijn klein en kunnen er altijd tussendoor. F4 is nodig zodra het scherm vol raakt.
 
 ## Aannames
 

@@ -114,6 +114,10 @@ const en: typeof nl = {
             loading: 'Loading list…',
             failed: 'The list is unavailable right now. We will try again shortly.',
         },
+        quote: {
+            title: 'Bear quote of the day',
+            source: 'Bear',
+        },
         weather: {
             title: 'Weather',
             noLocation: 'Which place do you want the weather for?',

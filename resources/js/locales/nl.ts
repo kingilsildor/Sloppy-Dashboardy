@@ -112,6 +112,10 @@ export default {
             loading: 'Lijst ophalen…',
             failed: 'De lijst is nu niet op te halen. We proberen het zo opnieuw.',
         },
+        quote: {
+            title: 'Berenquote van de dag',
+            source: 'Beer',
+        },
         weather: {
             title: 'Weer',
             noLocation: 'Voor welke plaats wil je het weer zien?',

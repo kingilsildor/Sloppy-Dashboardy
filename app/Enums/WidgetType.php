@@ -10,6 +10,7 @@ enum WidgetType: string
     case Weather = 'weather';
     case Tasks = 'tasks';
     case Todos = 'todos';
+    case Quote = 'quote';
 
     /**
      * @return array{w: int, h: int, minW: int, minH: int}
@@ -21,6 +22,7 @@ enum WidgetType: string
             self::Weather => ['w' => 7, 'h' => 3, 'minW' => 3, 'minH' => 2],
             self::Tasks => ['w' => 6, 'h' => 3, 'minW' => 4, 'minH' => 3],
             self::Todos => ['w' => 4, 'h' => 3, 'minW' => 3, 'minH' => 2],
+            self::Quote => ['w' => 4, 'h' => 2, 'minW' => 3, 'minH' => 2],
         };
     }
 
@@ -32,7 +34,7 @@ enum WidgetType: string
         return match ($this) {
             self::Clock => ['showSeconds' => false],
             self::Weather => ['location' => null],
-            self::Tasks => [],
+            self::Tasks, self::Quote => [],
             self::Todos => ['shared' => false],
         };
     }
@@ -54,7 +56,7 @@ enum WidgetType: string
                 'settings.location.latitude' => ['required', 'numeric', 'between:-90,90'],
                 'settings.location.longitude' => ['required', 'numeric', 'between:-180,180'],
             ],
-            self::Tasks => [
+            self::Tasks, self::Quote => [
                 'settings' => ['present', 'array', 'size:0'],
             ],
             self::Todos => [
